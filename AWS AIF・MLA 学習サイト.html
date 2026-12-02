@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWS AIF・MLA 学習サイト</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#18202e;--mu:#5d6779;--bd:#d9dfe8;--ac:#1f6feb;--okc:#17803a;--ngc:#c62828;--okb:#e5f4ea;--ngb:#fdeaea;--onb:#e8f0fe;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--card:#18202c;--tx:#e8edf5;--mu:#9aa5b8;--bd:#2c3748;--ac:#5b9dff;--okc:#4cc772;--ngc:#ff7b72;--okb:#14301f;--ngb:#3a1a1a;--onb:#1b2c4a}}
+:root[data-theme="dark"]{--bg:#10151d;--card:#18202c;--tx:#e8edf5;--mu:#9aa5b8;--bd:#2c3748;--ac:#5b9dff;--okc:#4cc772;--ngc:#ff7b72;--okb:#14301f;--ngb:#3a1a1a;--onb:#1b2c4a}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--bd)}
+.in{max-width:980px;margin:0 auto;padding:0 20px}
+header .in{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+h1{font-size:18px;margin:14px 0}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;color:var(--mu);font:inherit;padding:16px 14px;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+main{padding:24px 20px 60px}
+h2{margin:0 0 4px;font-size:22px}h3{margin:28px 0 10px}
+.mu{color:var(--mu);margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:10px 0}
+label{display:block;margin:10px 0;font-weight:600}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin-left:10px}
+input{flex:1;margin:0;min-width:200px}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px 18px;cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cat{display:flex;flex-direction:column;text-align:left;gap:2px;margin:0}
+.cat small,.tag{color:var(--ac);font-size:12px;font-weight:700}.cat span{color:var(--mu);font-size:14px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.qt{font-weight:700;margin:0 0 8px}.desc{font-size:18px;margin:0 0 14px;padding:10px 14px;background:var(--bg);border-radius:8px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;align-items:flex-start}
+.opt:hover{border-color:var(--ac)}.opt.on{background:var(--onb);border-color:var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--okc)}.opt.ng{background:var(--ngb);border-color:var(--ngc)}
+kbd{font:700 12px monospace;border:1px solid var(--bd);border-radius:4px;padding:1px 7px;color:var(--mu);flex:none;margin-top:3px}
+.exp{margin-top:12px;padding:12px 14px;background:var(--bg);border-radius:8px}
+.score{text-align:center}.score b{display:block;font-size:48px;line-height:1.2;color:var(--ac)}
+.ng-t{color:var(--ngc);margin:4px 0}.ok-t{color:var(--okc);margin:4px 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 12px}
+#list p{margin:4px 0 0;color:var(--mu)}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-height:64px;margin-top:6px}
+.mini{padding:4px 12px;font-size:14px}.badge{color:var(--ngc);font-weight:700;font-size:13px}
+.ord{list-style:none;padding:0;margin:8px 0}.ord li{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);cursor:grab}.ord li span{color:var(--mu);width:22px;text-align:center}.ord li em{flex:1;font-style:normal}
+.mt{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--bd)}.mt select{margin:0;min-width:260px}
+.exp.okb{background:var(--okb)}.exp.ngb{background:var(--ngb)}
+.dr{display:grid;grid-template-columns:1fr 230px 1fr;gap:10px;align-items:center;margin:10px 0}.sd{display:flex;align-items:center;gap:8px}.sd span{width:66px;font-weight:700;font-size:14px;white-space:nowrap}.tr{flex:1;height:16px;background:var(--bd);border-radius:8px;display:flex;overflow:hidden}.tr.l{justify-content:flex-end}.tr i{display:block;height:100%}.bad{background:var(--ngc)}.good{background:var(--okc)}.nm{text-align:center;font-size:14px}.nm small{display:block;color:var(--mu)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+</style></head><body>
+<header><div class="in"><h1>📘 AWS AIF・MLA 学習サイト</h1>
+<nav><button data-t="exam" onclick="nav('exam')">模擬試験</button><button data-t="prac" onclick="nav('prac')">範囲別問題集</button><button data-t="srch" onclick="nav('srch')">用語検索</button><button data-t="int" onclick="nav('int')">統合模擬試験</button><button data-t="note" onclick="nav('note')">間違いノート</button></nav></div></header>
+<main class="in" id="app"></main>
+<script>
+// 形式: 試験(A=AIF, M=MLA)|範囲|用語|説明
+const RAW=`A|機械学習|教師あり学習|正解ラベル付きデータで学習し、予測する手法
+A|機械学習|教師なし学習|正解ラベルなしで、データの構造やグループを見つける学習
+A|機械学習|分類|データを離散的なカテゴリ(犬か猫か等)に分ける手法
+A|機械学習|回帰|データから連続的な数値を予測する手法
+A|機械学習|クラスタリング|類似したデータをグループ化する手法
+A|機械学習|次元削減|重要な特徴を保ちつつ情報を圧縮する手法
+A|機械学習|深層学習|多層のニューラルネットワークで特徴を段階的に抽出する技術
+A|機械学習|ニューラルネットワーク|入力層・隠れ層・出力層からなる、脳を模したモデル
+A|機械学習|決定木|特徴量のしきい値で分岐しながら予測するモデル
+A|機械学習|SVM|クラス間のマージン最大化で識別する。高次元・少量データにも強い
+A|機械学習|ロジスティック回帰|確率出力が得られ、係数から特徴の効き方を解釈できる分類モデル
+A|機械学習|エポック|学習データ全体を何周学習させたかの回数
+A|機械学習|特徴エンジニアリング|欠損補完・データ変換・新特徴の作成など、学習に有益な特徴を作る工程
+A|機械学習|データリーク|学習データに、本来知るべきでない将来の情報が紛れ込む不具合
+A|機械学習|クラス不均衡|特定クラスのデータ数が他に比べて極端に偏っている状態
+A|機械学習|EDA|モデル化の前にデータの中身を知るための探索的データ分析
+A|機械学習|ブラックボックス問題|深層学習で、なぜその判断に至ったかを説明しにくいこと
+A|評価指標|F1スコア|適合率と再現率の調和平均。不均衡データの評価に適する
+A|評価指標|混同行列|予測と正解を比べた表(TP・TN・FP・FN)
+A|評価指標|BLEU|機械翻訳の品質を、生成文と参照文の一致度で数値化する指標
+A|評価指標|ROUGE|要約で、重要な情報がどの程度保持されたかを評価する指標
+A|評価指標|BERTScore|文の意味的な類似性を評価し、表現の多様性を許容できる指標
+A|評価指標|AHT|問い合わせの受付から完了までの平均時間
+A|評価指標|ARPU|特定期間における、ユーザー1人あたりの平均収益
+A|評価指標|CLV(顧客生涯価値)|顧客が利用期間中にもたらす収益の合計
+A|評価指標|コンバージョン率|推奨された商品を顧客が購入した割合
+A|生成AI|プロンプトエンジニアリング|より良い回答を引き出すため、入力文を工夫する技術
+A|生成AI|Few-shotプロンプティング|少数の正解例(1〜5個程度)をプロンプトに含めて示す手法
+A|生成AI|ゼロショットプロンプト|例示を与えず、モデルにタスクを実行させる手法
+A|生成AI|Chain-of-Thought|AIに思考過程を段階的に説明させるプロンプト技術
+A|生成AI|温度(Temperature)|出力の多様性・ランダム性を制御するパラメータ
+A|生成AI|RAG(検索拡張生成)|外部文書を検索し、その情報と組み合わせて回答を生成する。モデルの再学習が不要
+A|生成AI|ファインチューニング|既存モデルを特定タスク向けに追加学習して適応させる方法
+A|生成AI|拡散モデル|ノイズを段階的に除去して高精度な画像を生成する技術
+A|生成AI|トランスフォーマー|文脈を理解して変換できる、自然言語処理に優れたモデルの総称
+A|生成AI|トークナイゼーション|入力を小さな単位に分割し、モデルが処理できる形式にする処理
+A|生成AI|埋め込み(Embedding)|テキストなどを数値ベクトルで表現する技術
+A|生成AI|インコンテキスト学習|追加学習なしで、プロンプト内の例や会話履歴からタスクを実行する
+A|生成AI|ジェイルブレイク|モデルの安全策を迂回して有害な出力を引き出す行為
+A|生成AI|量子化|データサイズを削減し、スマホなどの端末でモデルを動かせるようにする技術
+A|AWS AI|Amazon Bedrock|基盤モデルをAPIで利用でき、インフラ管理が不要なサービス
+A|AWS AI|Guardrails for Amazon Bedrock|不適切な内容や誤情報をブロックし、出力の安全性を高める機能
+A|AWS AI|Knowledge Bases for Amazon Bedrock|社内文書を取り込み、RAGの土台になる機能
+A|AWS AI|Agents for Amazon Bedrock|複数ステップの業務フローを自動実行するエージェント機能
+A|AWS AI|Amazon Q Business|QuickSightと統合し、会話形式でデータを可視化する
+A|AWS AI|Amazon Q Developer|コード提示・依存関係の把握・OSSライセンス追跡など開発を支援
+A|AWS AI|Amazon Textract|スキャン文書からテキストや重要データを抽出する
+A|AWS AI|Amazon Transcribe|音声をテキストに変換する
+A|AWS AI|Amazon Translate|ニューラル機械翻訳でテキストを多言語に翻訳する
+A|AWS AI|Amazon Lex|音声・テキストの対話型インターフェース(チャットボット)を構築
+A|AWS AI|Amazon Rekognition|画像・動画を分析し、物体や動作を検出する
+A|AWS AI|Amazon Comprehend|感情分析など、テキストの自然言語処理を行うサービス
+A|AWS AI|Amazon Forecast|時系列データの分析・予測に特化したサービス
+A|AWS AI|Amazon Personalize|ユーザーの行動履歴から推薦(レコメンド)を行うサービス
+A|ガバナンス|モデルカード|モデルの用途・学習データ・安全性を文書化した情報
+A|ガバナンス|SageMaker Clarify|バイアス検出と、モデルの解釈性(説明責任)向上を行うツール
+A|ガバナンス|説明可能性|AIがなぜその予測を出したかを、人間が理解できるよう説明する能力
+A|ガバナンス|責任共有モデル|ゼロから構築するほど自社の責任が増え、既存FMを使うほど小さくなる
+A|ガバナンス|AWS Config|リソース設定を継続的に記録・評価し、ルールから外れた変更を検知
+A|ガバナンス|AWS CloudTrail|誰がいつどのAPIを呼んだかの操作証跡(監査ログ)を残す
+A|ガバナンス|AWS Artifact|コンプライアンス文書や監査レポートを取得・管理するハブ
+A|ガバナンス|AWS PrivateLink|インターネットを経由せず、他VPC・アカウントと私設接続できる
+A|ガバナンス|AWS Trusted Advisor|セキュリティ・性能・コスト最適化のベストプラクティスを推奨
+A|ガバナンス|Amazon CloudWatch|モニタリングとログ分析のサービス(ベストプラクティス推奨はしない)
+M|SageMaker|スクリプトモード|組み込みフレームワーク上で、独自の学習スクリプトをそのまま実行できる
+M|SageMaker|SageMaker Processing|前処理やETLジョブ向け。学習ジョブの主用途には非効率
+M|SageMaker|SageMaker JumpStart|事前学習済みモデルを手軽に使える。独自の前処理・構造には柔軟性が不足
+M|SageMaker|SageMaker Pipelines|データ準備からデプロイまでをDAGで自動化する、MLOps向けのCI/CDサービス
+M|SageMaker|SageMaker Debugger|学習の内部状態を分析するツール
+M|SageMaker|SageMaker Data Wrangler|ML用のデータ準備を、視覚的なインターフェースで効率化する
+M|SageMaker|SageMaker Ground Truth|教師データ作成のための、データラベリングサービス
+M|SageMaker|SageMaker Model Monitor|本番モデルを監視し、精度低下やデータのドリフトを自動検知する
+M|SageMaker|SageMaker Neo|学習済みモデルを対象ハードウェア向けに最適化(コンパイル)し、高速化・軽量化
+M|SageMaker|SageMaker Autopilot|機械学習のプロセス全体を自動化するAutoML機能
+M|SageMaker|Inference Recommender|最もコスト効率の良いインスタンスタイプを自動検証して提案する
+M|SageMaker|マルチモデルエンドポイント|複数モデルを1つのエンドポイントで効率的に管理し、コストを抑える
+M|SageMaker|SageMaker Feature Store|特徴量を保存・共有・管理。オフラインは学習用、オンラインはリアルタイム推論用
+M|データ基盤|AWS Glue|サーバーレスのデータ統合・ETLサービス
+M|データ基盤|AWS Glue DataBrew|コードを書かずにデータを視覚的にクリーニング・加工できる
+M|データ基盤|Amazon Athena|S3上のデータに標準SQLで直接クエリできる、サーバーレス分析サービス
+M|データ基盤|Redshift Spectrum|ロードせずに、S3上の大量データへ直接SQLクエリを実行できる機能
+M|データ基盤|Kinesis Data Streams|大量のストリーミングデータをリアルタイムに収集・処理・保存する
+M|データ基盤|Amazon SQS|コンポーネント間でメッセージを交換し、処理を非同期化するキューサービス
+M|データ基盤|Amazon EventBridge|イベントを多様なソースからターゲットへルーティングする、サーバーレスのイベントバス
+M|データ基盤|Amazon EMR|Apache Sparkなどで大規模データを分散処理するサービス
+M|データ基盤|FSx for Lustre|超高性能な並列ファイルシステムを、フルマネージドで提供する
+M|データ基盤|Pipeモード|S3の大量データを逐次ストリーミングで読み込み、ローカル容量を抑えて学習を高速化
+M|データ基盤|Fileモード|学習前にS3のデータを全てローカルストレージへコピーする、標準的な入力方式
+M|データ基盤|S3 Intelligent-Tiering|アクセスパターンを監視し、最適な階層へ自動移動するストレージクラス
+M|データ基盤|S3 One Zone-IA|単一AZのみに保存し、低頻度アクセス向けにコストを抑えたストレージクラス
+M|手法・指標|XGBoost|勾配ブースティング決定木を高速・高精度化したライブラリ。分類・回帰に強い
+M|手法・指標|K-means|ラベルなしデータを特徴に基づいて自動でグループ分けするクラスタリング
+M|手法・指標|PCA(主成分分析)|多数の変数を、情報をなるべく残しつつ少数の主成分へ要約する手法
+M|手法・指標|L1正則化(Lasso)|過学習を防ぎつつ、特徴選択も行える手法
+M|手法・指標|Zスコア正規化|平均0・標準偏差1になるようにデータを標準化する手法
+M|手法・指標|過学習|学習データには高精度だが、未知データでは精度が大きく下がる現象
+M|手法・指標|データオーグメンテーション|既存データを加工して疑似的に増やし、過学習を抑える手法
+M|手法・指標|バリアンス|学習データの小さな変動に、モデルがどれだけ敏感に反応するか
+M|手法・指標|バイアス(モデルの偏り)|予測値の平均と、実際の正解値との「ズレ」
+M|手法・指標|スタッキング|各モデルの予測をメタモデルで統合し、弱点を補って精度を高める手法
+M|手法・指標|AUC-ROC|二値分類モデルがポジティブとネガティブをどれだけ識別できるかを測る指標
+M|手法・指標|RMSE|回帰モデル用の誤差指標。2クラス分類の評価には不向き
+M|手法・指標|ハイパーパラメータ|学習の開始前に、人間が明示的に設定する外部パラメータ
+M|運用・インフラ|カナリアデプロイ|一部のトラフィックだけ先に新版へ流し、検証しながら段階的に展開する戦略
+M|運用・インフラ|ブルー/グリーン方式|同一の2環境を用意し、切り替えで一気に移行する。ロールバックも容易
+M|運用・インフラ|EC2 P3インスタンス|NVIDIA V100 GPU搭載。ディープラーニングの学習向け
+M|運用・インフラ|EC2 G4インスタンス|GPU搭載で、推論やグラフィックス向けにコスパが良い
+M|運用・インフラ|EC2 R6gインスタンス|Graviton2を採用した、メモリ最適化インスタンス
+M|運用・インフラ|AWS Compute Optimizer|MLでリソース構成を分析し、コスト削減と性能向上の推奨を提示する
+M|運用・インフラ|AWS Step Functions|複数のAWSサービスを組み合わせる、サーバーレスのワークフロー調整役
+M|運用・インフラ|CloudWatch Alarms|メトリクスがしきい値を超えたら、自動でアクションを実行する
+M|運用・インフラ|AssumeRole|IAMで、特定ロールの権限を一時的に引き受ける仕組み
+M|運用・インフラ|Parameter Store|設定データや機密情報を、階層型で安全に一元管理する
+M|運用・インフラ|Amazon EKS|AWS上でKubernetesを簡単に実行できるマネージドサービス
+M|運用・インフラ|Amazon CodeGuru|MLでコードの静的レビューと実行時の性能分析を自動化する`;
+const T=RAW.split('\n').map(l=>{const[e,c,t,d]=l.split('|');return{e,c,t,d}});
+const EX={A:'AIF',M:'MLA'},$=s=>document.querySelector(s);
+// オリジナル問題: 試験|範囲|問題文|正解|誤答1|誤答2|誤答3|解説
+const OQ=`A|機械学習|ECサイトが、過去の購入履歴から来月の売上金額を予測したい。適切な手法はどれですか。|回帰|分類|クラスタリング|次元削減|売上のような連続した数値の予測には回帰を使う。
+A|機械学習|顧客データに正解ラベルがなく、似た行動の顧客をグループ分けしたい。向いている方法はどれですか。|教師なし学習(クラスタリング)|教師あり学習による分類|回帰分析|決定木による数値予測|正解ラベルなしでデータ構造やグループを見つけるのが教師なし学習。
+A|機械学習|メールを「迷惑メール」か「通常メール」に振り分けるタスクに当たるのはどれですか。|分類|回帰|次元削減|クラスタリング|離散的なラベルを予測する手法が分類。
+A|機械学習|学習データに本来知るべきでない将来の情報が混ざり、本番で精度が出ない問題を何と呼びますか。|データリーク|クラス不均衡|ブラックボックス問題|エポック不足|将来情報の混入がデータリーク。
+A|機械学習|不正取引の検知で、不正データが全体のごく一部しかない。このようなデータの偏りを何と言いますか。|クラス不均衡|データリーク|特徴量の欠損|説明可能性の低下|特定クラスの件数が極端に少ない状態。
+A|機械学習|深層学習モデルが、なぜその判断をしたのか人間に説明しにくい問題を指す言葉はどれですか。|ブラックボックス問題|クラス不均衡|データリーク|過学習|判断理由が見えにくい問題。
+A|機械学習|モデルを作る前に、データの中身や傾向を把握するために行う作業はどれですか。|探索的データ分析(EDA)|ハイパーパラメータ調整|モデルのデプロイ|量子化|EDAはモデル化前にデータを知る工程。
+A|機械学習|機械学習プロジェクトの進め方として、正しい順序はどれですか。|問題定義→データ収集→前処理→モデル構築・学習→評価→デプロイ|データ収集→デプロイ→問題定義→前処理→評価→学習|前処理→問題定義→評価→学習→データ収集→デプロイ|モデル構築→問題定義→デプロイ→データ収集→前処理→評価|まず問題を定義し、最後にデプロイする。
+A|評価指標|不均衡なデータで、適合率と再現率のバランスを1つの数値で見たい。使う指標はどれですか。|F1スコア|RMSE|BLEU|ARPU|F1は適合率と再現率の調和平均。
+A|評価指標|機械翻訳の出力が、参照訳とどれだけ一致するかを測る指標はどれですか。|BLEU|ROUGE|F1スコア|AHT|BLEUは翻訳品質の評価に使う。
+A|評価指標|長い文書を要約するAIが、重要な情報をどの程度残せているかを評価したい。適切な指標はどれですか。|ROUGE|BLEU|混同行列|CLV|ROUGEは要約タスクの評価に使う。
+A|評価指標|表現が違っても、意味が近い文を高く評価したい。向いている指標はどれですか。|BERTScore|ROUGE|AHT|ARPU|BERTScoreは意味的な類似性を評価できる。
+A|評価指標|コールセンターで、問い合わせの受付から完了までの平均時間を表す指標はどれですか。|AHT|ARPU|CLV|コンバージョン率|AHTは平均処理時間。
+A|評価指標|異常の見逃しが重大な被害につながるため、見逃しを減らすことを優先したい。重視する指標はどれですか。|再現率(Recall)|適合率(Precision)|AHT|ARPU|再現率は見つけたい対象をどれだけ拾えたかの割合。
+A|生成AI|プロンプトの中に、数個の回答例を含めてAIに示す手法を何と呼びますか。|Few-shotプロンプティング|ゼロショットプロンプト|ファインチューニング|量子化|例を少数示すのがFew-shot。
+A|生成AI|複雑な計算問題で、AIに途中の考え方を順に説明させて精度を上げる手法はどれですか。|Chain-of-Thought|ゼロショットプロンプト|ジェイルブレイク|トークナイゼーション|段階的に推論させる技術。
+A|生成AI|生成AIの出力の多様性やランダム性を調整するパラメータはどれですか。|温度(Temperature)|エポック|混同行列|BLEU|温度が高いほど出力が多様になる。
+A|生成AI|モデルを再学習せずに、最新の社内文書を根拠に回答させたい。適した仕組みはどれですか。|RAG(検索拡張生成)|ファインチューニング|量子化|ジェイルブレイク|外部文書を検索して回答に組み合わせる。再学習は不要。
+A|生成AI|特定の業務に合わせて、既存のモデルに追加で学習させる方法はどれですか。|ファインチューニング|RAG|ゼロショットプロンプト|トークナイゼーション|既存モデルを特定タスク向けに適応させる。
+A|生成AI|ノイズを少しずつ取り除きながら、画像を生成する技術はどれですか。|拡散モデル|SVM|決定木|クラスタリング|画像生成の最先端技術。
+A|生成AI|テキストを数値のベクトルで表し、意味の近さを計算できるようにする技術はどれですか。|埋め込み(Embedding)|量子化|ジェイルブレイク|混同行列|文章を数値ベクトルに変換する。
+A|生成AI|モデルの安全策をすり抜けて、有害な出力を引き出そうとする行為を何と呼びますか。|ジェイルブレイク|ファインチューニング|量子化|Few-shot学習|安全策の迂回がジェイルブレイク。
+A|生成AI|スマートフォンなどの端末でモデルを動かすため、データサイズを小さくする技術はどれですか。|量子化|拡散モデル|RAG|Chain-of-Thought|サイズ削減により端末上で動かせる。
+A|生成AI|追加学習を行わず、会話履歴や例をプロンプトに入れるだけでタスクをこなす能力を何と呼びますか。|インコンテキスト学習|ファインチューニング|量子化|データリーク|再学習のコストを抑えられる。
+A|生成AI|学生の提出物を要約するツールで、入力された情報をすべて要約に反映させたい。重要な設定はどれですか。|テキスト入力の最大長設定|温度の引き上げ|出力言語の固定|エポック数の増加|入力が上限を超えると情報が欠けるため。
+A|AWS AI|基盤モデルをAPIで利用でき、インフラ管理が不要なAWSサービスはどれですか。|Amazon Bedrock|Amazon Textract|AWS Config|Amazon Forecast|BedrockはAPI利用、SageMakerは開発向け。
+A|AWS AI|チャットボットが不適切な内容や誤情報を出さないよう、出力を制御する機能はどれですか。|Guardrails for Amazon Bedrock|Amazon Textract|AWS CloudTrail|Amazon Translate|不適切な内容をブロックし、出力の安全性を高める。
+A|AWS AI|小売業者のAIサポートで、商品検索、注文変更、配送確認を順に処理させたい。役立つ機能はどれですか。|Agents for Amazon Bedrock|Amazon Textract|Amazon Translate|Amazon Forecast|各ステップを一貫したフローで管理できる。
+A|AWS AI|通話の録音を文字に起こし、後で感情分析に使いたい。最初に使うサービスはどれですか。|Amazon Transcribe|Amazon Translate|Amazon Textract|Amazon Forecast|音声をテキストに変換するサービス。
+A|AWS AI|スキャンした請求書から、文字や重要なデータを抽出したい。適したサービスはどれですか。|Amazon Textract|Amazon Transcribe|Amazon Lex|Amazon Personalize|スキャン文書からテキストを抽出する。
+A|AWS AI|音声やテキストで対話できるチャットボットを構築するサービスはどれですか。|Amazon Lex|Amazon Textract|Amazon Forecast|AWS Artifact|NLUとASRを備えた対話型サービス。
+A|AWS AI|監視カメラの映像から、特定の動作や物体を検出したい。適したサービスはどれですか。|Amazon Rekognition|Amazon Comprehend|Amazon Translate|Amazon Transcribe|画像・動画の分析に使う。
+A|AWS AI|過去の売上データから将来の需要を予測したい。時系列データに特化したサービスはどれですか。|Amazon Forecast|Amazon Personalize|Amazon Lex|Amazon Textract|ForecastはAmazonの時系列予測サービス。
+A|AWS AI|ユーザーの行動履歴をもとに、商品のおすすめを表示したい。適したサービスはどれですか。|Amazon Personalize|Amazon Forecast|Amazon Rekognition|Amazon Transcribe|レコメンドに特化している。
+A|ガバナンス|モデルの用途、学習データ、安全性を文書化したものを何と呼びますか。|モデルカード|混同行列|プロンプトテンプレート|ベースライン|ガバナンスや透明性の確保に使う。
+A|ガバナンス|誰がいつどのAPIを呼び出したかを、監査ログとして残すサービスはどれですか。|AWS CloudTrail|AWS Config|AWS Artifact|Amazon CloudWatch|操作の証跡を残す。
+A|ガバナンス|リソースの設定を継続的に記録し、ルールから外れた変更を検知するサービスはどれですか。|AWS Config|AWS CloudTrail|AWS Artifact|AWS PrivateLink|設定の記録と評価が役割。
+A|ガバナンス|AWSのコンプライアンス文書や監査レポートを入手できるサービスはどれですか。|AWS Artifact|AWS Config|AWS CloudTrail|AWS Trusted Advisor|証憑を取得・管理するハブ。
+A|ガバナンス|責任共有モデルで、モデルをゼロから構築・訓練する場合の自社の責任はどうなりますか。|既存の基盤モデルを使う場合より大きくなる|既存の基盤モデルを使う場合より小さくなる|AWSがすべて負う|どの場合でも変わらない|自社で行う範囲が広いほど責任が増える。
+A|ガバナンス|SageMakerへの接続をインターネットに出さず、他のVPCやアカウントと私設接続したい。使うサービスはどれですか。|AWS PrivateLink|AWS Config|AWS Artifact|Amazon CloudWatch|インターネットを経由しない接続を実現する。
+M|SageMaker|学習データがS3にあり、Dockerを自作せずに独自の学習スクリプトを実行したい。使う機能はどれですか。|スクリプトモード|SageMaker JumpStart|SageMaker Processing|SageMaker Debugger|組み込みフレームワークで独自スクリプトを実行できる。
+M|SageMaker|本番モデルの精度低下やデータのドリフトを、自動で検知したい。使う機能はどれですか。|SageMaker Model Monitor|SageMaker Debugger|SageMaker Ground Truth|SageMaker Neo|本番モデルを継続的に監視する。
+M|SageMaker|教師データ作成のためのラベリング作業を効率化したい。適したサービスはどれですか。|SageMaker Ground Truth|SageMaker Data Wrangler|SageMaker Neo|SageMaker Autopilot|データラベリングのサービス。
+M|データ基盤|S3上のデータに、サーバーレスで標準SQLのクエリを実行したい。適したサービスはどれですか。|Amazon Athena|Kinesis Data Streams|Amazon SQS|AWS Step Functions|S3のデータに直接SQLを実行できる。
+M|手法・指標|二値分類モデルがポジティブとネガティブをどれだけ識別できるかを測る主要な指標はどれですか。|AUC-ROC|RMSE|PCA|Zスコア正規化|RMSEは回帰モデル用の指標。
+M|運用・インフラ|新バージョンを、一部のトラフィックだけに先行して公開し、検証しながら展開する戦略はどれですか。|カナリアデプロイ|ブルー/グリーン方式|スタッキング|データオーグメンテーション|段階的に展開してリスクを抑える。`.split('\n').map(l=>{const[e,c,q,a,...r]=l.split('|');return{e,c,q,a,w:r.slice(0,3),x:r[3]}});
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=e=>T.filter(x=>e.includes(x.e));
+let tab='exam',S=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let W=ld('aws_wrong',{}),N=ld('aws_memos',[]);
+const mt=m=>{const s=m.text,i=s.indexOf('→');return i<1?null:{e:'A',c:'自分のメモ',t:esc(s.slice(0,i).trim()),d:esc(s.slice(i+1).trim()),my:1}};
+function sync(){for(let i=T.length-1;i>=0;i--)if(T[i].my)T.splice(i,1);N.forEach(m=>{const x=m.src&&mt(m);if(x&&x.t&&x.d)T.push(x)})}
+sync();
+const pk=a=>a[Math.random()*a.length|0];
+const D2T=['次の説明に当てはまる用語はどれですか。','次の記述が指しているものはどれですか。','以下の内容に最も合致する用語を選んでください。','次の特徴を持つのはどれですか。','下の説明は、どの用語についてのものですか。','この説明にあてはまるものを、次から1つ選んでください。'];
+const T2D=['「{t}」の説明として最も適切なものはどれですか。','「{t}」とは何ですか。','「{t}」について正しい記述を選んでください。','「{t}」の特徴として当てはまるものはどれですか。','次のうち、「{t}」を説明しているものはどれですか。','「{t}」の内容として最も正しいものを選んでください。'];
+function mkO(x){const c={t:x.a,d:x.a},o=shuffle([c,...x.w.map(s=>({t:s,d:s}))]);return{x:{t:x.a,d:x.x,o:1,e:x.e||'A',c:x.c},k:'o',st:x.q,opts:o,ans:o.indexOf(c),h:x.h}}
+function rs(q){if(q.k==='ord'){let c;do{c=shuffle(q.s.map((_,i)=>i))}while(c.every((v,i)=>v===i));return{...q,cur:c}}if(q.k==='mat')return{...q,cur:q.L.map(()=>-1)};const c=q.opts[q.ans];let o;do{o=shuffle(q.opts)}while(o.length>1&&o.indexOf(c)===q.ans);return{...q,opts:o,ans:o.indexOf(c)}}
+function src(){const e=$('#ex').value;return($('#sc').value==='o'?BANK:T).filter(x=>e.includes(x.e))}
+function rec(x,ok){if(x.o)return;const w=W[x.t];if(ok){if(w){w.ok=(w.ok||0)+1}}else{const o=W[x.t]=w||{n:0,memo:''};o.n++;o.last=Date.now()}sv('aws_wrong',W)}
+function makeQs(p){const qs=[];p.forEach(x=>{['d2t','t2d'].forEach(k=>{
+ const same=T.filter(y=>y!==x&&y.e===x.e&&y.c===x.c),rest=T.filter(y=>y!==x&&y.e===x.e&&y.c!==x.c);
+ const o=shuffle([x,...shuffle(same),...shuffle(rest)].slice(0,1).concat([...shuffle(same),...shuffle(rest)].slice(0,3)));
+ qs.push({x,k,id:'t:'+x.e+':'+x.t,st:pk(k==='d2t'?D2T:T2D).replace('{t}',x.t),opts:o,ans:o.indexOf(x)})})});return qs}
+const XQ=[
+{d:1,q:'配送ロボットが倉庫内を試行錯誤しながら移動し、うまくいくほど報酬が増える仕組みで最適な経路を学習する。この学習方法はどれですか。',a:'強化学習',w:['教師あり学習','教師なし学習','転移学習'],x:'エージェントが報酬を最大化するよう試行錯誤で学ぶのが強化学習です。'},
+{d:1,q:'学習データでは高い精度が出るのに、未知の検証データでは精度が大きく下がった。この状態を何と呼びますか。',a:'過学習',w:['未学習(アンダーフィッティング)','データリーク','クラス不均衡'],x:'学習データに過剰に適合し、未知のデータに対応できない状態です。'},
+{d:1,q:'AI、機械学習(ML)、深層学習(DL)の関係として正しいものはどれですか。',a:'DLはMLの一部であり、MLはAIの一部である',w:['MLはDLの一部であり、DLはAIの一部である','AIはMLの一部であり、MLはDLの一部である','AI、ML、DLは互いに独立した別の技術である'],x:'AI ⊃ ML ⊃ DL の包含関係です。'},
+{d:1,t:'o',q:'機械学習の一般的なライフサイクルを、正しい順に並べてください。',s:['ビジネス課題の定義','データの収集と前処理','モデルの学習','モデルの評価','デプロイと監視'],x:'課題定義→データ準備→学習→評価→デプロイ・監視の順に進めます。'},
+{d:1,c:'AWS AI',t:'m',q:'左の用途と、右のAWSサービスを正しく組み合わせてください。',p:[['テキストを音声に変換する','Amazon Polly'],['文書から文字や表を抽出する','Amazon Textract'],['音声を文字に起こす','Amazon Transcribe'],['画像内の物体を検出する','Amazon Rekognition']],x:'Polly=音声合成、Textract=文書抽出、Transcribe=文字起こし、Rekognition=画像分析です。'},
+{d:2,q:'生成AIで使われる「トークン」の説明として最も適切なものはどれですか。',a:'モデルが処理するテキストの最小単位で、入力上限や利用料金の基準にもなる',w:['モデルの学習で使う正解ラベルのこと','APIにアクセスするための認証キーのこと','出力のランダム性を決める数値のこと'],x:'トークンは文字や単語の断片で、処理量や課金の単位になります。'},
+{d:2,q:'生成AIが、事実とは異なる内容をもっともらしく生成してしまう現象を何と呼びますか。',a:'ハルシネーション',w:['過学習','ジェイルブレイク','データドリフト'],x:'事実に基づかない出力を、自信ありげに生成する現象です。'},
+{d:2,q:'大規模言語モデル(LLM)の基盤として広く使われる、自己注意(セルフアテンション)機構を持つアーキテクチャはどれですか。',a:'トランスフォーマー',w:['決定木','k平均法','サポートベクターマシン'],x:'トランスフォーマーは文脈を捉えるのに優れ、LLMの基盤になっています。'},
+{d:3,q:'複数の提供元の基盤モデルを、単一のAPIで利用でき、サーバー管理が不要なAWSサービスはどれですか。',a:'Amazon Bedrock',w:['Amazon Lex','Amazon Forecast','AWS Glue'],x:'Amazon Bedrockはフルマネージドで、複数の基盤モデルをAPI経由で使えます。'},
+{d:3,q:'社内文書をS3に置き、ベクトル化と検索の仕組みを含めてRAGを手早く構築したい。使う機能はどれですか。',a:'Knowledge Bases for Amazon Bedrock',w:['Guardrails for Amazon Bedrock','Amazon Rekognition','AWS CloudTrail'],x:'Knowledge Basesは、取り込み・埋め込み・検索を含むマネージドなRAG機能です。'},
+{d:3,q:'RAGを使う利点として適切なものはどれですか。',a:'モデルを再学習せずに、最新の社内情報を回答に反映できる',w:['モデルの推論コストが必ず下がる','モデルのパラメータ数が減る','学習データにラベルを付ける手間がなくなる'],x:'外部の情報を検索して回答に加えるため、再学習なしで情報を更新できます。'},
+{d:3,t:'o',q:'RAGの処理の流れを、正しい順に並べてください。',s:['ユーザーが質問を入力する','質問をベクトルに変換する','ベクトルデータベースから関連文書を検索する','関連文書を質問に付けてモデルに渡す','モデルが回答を生成する'],x:'質問を埋め込み→検索→文脈として追加→生成、の順です。'},
+{d:3,sc:'ある保険会社は、約款や過去の問い合わせ記録を使い、オペレーター向けの回答支援アシスタントを作りたい。約款は毎月改定され、個人情報を含む記録もあり、不適切な回答は避けたい。',qs:[
+{d:3,q:'約款の改定を、再学習なしで素早く回答に反映したい。最も適した方法はどれですか。',a:'RAGで最新の約款を検索させる',w:['毎月モデルをゼロから学習し直す','温度を最大にする','出力トークン数を減らす'],x:'更新が頻繁な情報は、RAGが向いています。'},
+{d:4,q:'回答に個人情報が含まれないようにし、扱ってはいけない話題も制限したい。使う機能はどれですか。',a:'Guardrails for Amazon Bedrock',w:['Amazon Forecast','AWS Artifact','Amazon Polly'],x:'Guardrailsは、拒否トピックや機密情報のマスクなどを設定できます。'},
+{d:5,q:'AWSのAPI操作の履歴を残して、監査に備えたい。使うサービスはどれですか。',a:'AWS CloudTrail',w:['Amazon Polly','Amazon Lex','Amazon Forecast'],x:'CloudTrailはAPI呼び出しの履歴を記録します。'}]},
+{d:4,q:'機械学習モデルのバイアス検出と、予測の根拠の説明を支援するSageMakerの機能はどれですか。',a:'Amazon SageMaker Clarify',w:['Amazon SageMaker Neo','Amazon SageMaker Ground Truth','Amazon SageMaker Pipelines'],x:'Clarifyはバイアス検出と説明可能性を提供します。'},
+{d:4,q:'責任あるAIの観点で、「AIがなぜその結果を出したのかを人が理解できること」に当たるのはどれですか。',a:'説明可能性',w:['スケーラビリティ','可用性','コスト最適化'],x:'結果の理由を理解できる性質が、説明可能性です。'},
+{d:5,q:'責任共有モデルにおいて、顧客の責任に含まれるものはどれですか。',a:'IAMによるアクセス権限の設定と、データの管理',w:['物理データセンターの管理','ハイパーバイザーの保守','AWSのグローバルネットワーク機器の管理'],x:'クラウド「内」のセキュリティ(権限やデータ)は顧客の責任です。'},
+{d:5,q:'保存中のデータを暗号化する鍵を管理するために、一般的に使うAWSサービスはどれですか。',a:'AWS KMS',w:['Amazon Polly','Amazon Lex','AWS Glue DataBrew'],x:'AWS KMSで暗号鍵を作成・管理し、保存データの暗号化に使います。'},
+{h:1,d:1,q:'本番運用中のモデルで、入力データの傾向が学習時から変わり、精度が徐々に低下している。この変化を継続的に検知する機能はどれですか。',a:'Amazon SageMaker Model Monitor',w:['Amazon SageMaker Ground Truth','Amazon SageMaker JumpStart','Amazon SageMaker Neo'],x:'Model Monitorは、データやモデル品質のドリフトを監視します。'},
+{h:1,d:1,q:'過学習への対策として適切でないものはどれですか。',a:'モデルをより複雑にして、学習データへの適合度を上げる',w:['正則化を適用する','学習データを増やす','モデルを簡素にする'],x:'モデルの複雑化は、過学習を悪化させます。'},
+{h:1,d:2,q:'生成AIの出力を、より決まった内容(再現性が高い)にしたい。調整する値として適切なものはどれですか。',a:'温度を下げる',w:['温度を上げる','入力トークン数を増やす','モデルのサイズを小さくする'],x:'温度が低いほど、出力のばらつきが小さくなります。'},
+{h:1,d:2,q:'文書をベクトルに変換し、意味の近さで検索したい。この用途で使うモデルの種類はどれですか。',a:'埋め込みモデル',w:['拡散モデル','強化学習モデル','決定木モデル'],x:'埋め込みモデルは、テキストを意味を反映したベクトルに変換します。'},
+{h:1,d:3,q:'ラベルなしの大量の業界文書を使って、基盤モデルの専門知識を高めたい。Bedrockでの方法として適切なものはどれですか。',a:'継続的な事前学習(Continued pre-training)',w:['ラベル付きデータだけを使うファインチューニング','Guardrailsの設定','プロンプトへのラベル付け'],x:'ラベルなしデータは継続的な事前学習、ラベル付きの入出力ペアはファインチューニングで使います。'},
+{h:1,d:3,q:'Bedrockでカスタマイズ(ファインチューニング)したモデルを推論で利用するために必要になるものはどれですか。',a:'プロビジョンドスループット',w:['オンデマンド料金のみで利用できる','Guardrailsの有効化','専用VPCの作成'],x:'カスタムモデルの推論には、プロビジョンドスループットが必要です。'},
+{h:1,d:3,q:'ユーザーの依頼に応じて、複数のAPIを順に呼び出し、在庫確認から注文までを自律的に進めさせたい。使う機能はどれですか。',a:'Agents for Amazon Bedrock',w:['Amazon Textract','Amazon Comprehend','AWS Config'],x:'エージェントが計画を立て、APIを呼び出してタスクを実行します。'},
+{h:1,d:3,q:'要約タスクに使う基盤モデルを選ぶ際の考え方として、適切なものはどれですか。',a:'対応する入出力形式・コンテキスト長・コスト・遅延などを比較して選ぶ',w:['モデル名の知名度だけで選ぶ','パラメータ数が最も大きいモデルを必ず選ぶ','開発元の所在地だけで選ぶ'],x:'要件に応じて、複数の観点を比較して選びます。'},
+{h:1,d:4,q:'RAGアプリで、回答が検索された文書の内容に基づいていない(ハルシネーション)ことを検出したい。Guardrailsのどの機能が適切ですか。',a:'コンテキストに基づくグラウンディングチェック',w:['拒否トピックのフィルタ','単語フィルタ','機密情報フィルタ'],x:'回答が参照情報に基づいているかを確認する機能です。'},
+{h:1,d:4,q:'AWSが公開している、AIサービスの用途や制限、設計上の配慮を説明する透明性向上のための文書はどれですか。',a:'AWS AIサービスカード',w:['AWS CloudTrailのログ','AWS Configのルール','VPCフローログ'],x:'AIサービスカードは、責任あるAIのための透明性資料です。'},
+{h:1,d:4,q:'信頼度が低い予測だけを、人間のレビュー担当者に回して確認させたい。適したサービスはどれですか。',a:'Amazon Augmented AI(A2I)',w:['Amazon Translate','Amazon Rekognition','AWS Artifact'],x:'A2Iは、人間によるレビューのワークフローを組み込めます。'},
+{h:1,d:5,q:'BedrockへのアクセスをインターネットではなくVPC内のプライベート接続にしたい。使う機能はどれですか。',a:'AWS PrivateLink(VPCエンドポイント)',w:['AWS Artifact','Amazon Polly','AWS Budgets'],x:'PrivateLinkにより、インターネットを経由しない接続ができます。'},
+{h:1,d:5,q:'ISO/IEC 42001は、何についての国際規格ですか。',a:'AIマネジメントシステム',w:['クレジットカード情報の保護','医療情報の交換形式','クラウドの料金体系'],x:'AIを責任をもって開発・運用するための、マネジメントシステムの規格です。'},
+{h:1,d:5,q:'S3バケット内の個人情報などの機密データを、自動的に検出したい。使うサービスはどれですか。',a:'Amazon Macie',w:['Amazon Lex','Amazon Forecast','AWS Glue DataBrew'],x:'MacieはS3内の機密データを検出・保護します。'},
+{h:1,d:5,q:'生成AIアプリのIAM設計として、最小権限の原則に最も沿うものはどれですか。',a:'必要なモデルとアクションだけを許可するポリシーを付与する',w:['管理者権限をすべての開発者に付与する','全リソースへのフルアクセスを許可する','ルートユーザーの認証情報を共有する'],x:'業務に必要な最小限の権限だけを付与します。'}
+];
+const CM={1:'機械学習',2:'生成AI',3:'AWS AI',4:'ガバナンス',5:'ガバナンス'};
+XQ.forEach(x=>{x.e='A';x.c=x.c||CM[x.d];if(x.qs)x.qs.forEach(y=>{y.e='A';y.c=CM[y.d]})});
+const BANK=[...OQ,...XQ],cnt=x=>x.qs?x.qs.length:1;
+const DN={D1:'1. AIとMLの基礎(20%)',D2:'2. GenAIの基礎(24%)',D3:'3. 基盤モデルの応用(28%)',D4:'4. 責任あるAI(14%)',D5:'5. セキュリティ・ガバナンス(14%)'};
+const hs=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return(h>>>0).toString(36)};
+function mk(x,ex){let q;
+ if(x.t==='o'){let c;do{c=shuffle(x.s.map((_,i)=>i))}while(c.every((v,i)=>v===i));q={k:'ord',st:x.q,s:x.s,cur:c,x:{t:'',d:x.x,o:1,e:'A',c:x.c}}}
+ else if(x.t==='m'){const R=shuffle(x.p.map((_,i)=>i));q={k:'mat',st:x.q,L:x.p.map(p=>p[0]),R:R.map(i=>x.p[i][1]),key:x.p.map((_,i)=>R.indexOf(i)),cur:x.p.map(()=>-1),x:{t:'',d:x.x,o:1,e:'A',c:x.c}}}
+ else q=mkO(x);
+ if(x.d)q.dm=x.d;q.id='q:'+hs(q.st);return Object.assign(q,ex)}
+function mkItem(x){return x.qs?x.qs.map(y=>mk(y,{sc:x.sc})):[mk(x)]}
+function dom(q){if(q.dm)return q.dm;const c=q.x.c||'',t=q.x.t||'';if(/機械学習|評価指標/.test(c))return 1;if(c==='生成AI')return /RAG|ファインチュ|プロンプト|Few|ゼロショット|Chain/.test(t)?3:2;if(c==='AWS AI')return /Guardrails/.test(t)?4:/Bedrock|Q /.test(t)?3:1;if(c==='ガバナンス')return /Clarify|モデルカード|説明/.test(t)?4:5;return 0}
+const gk=q=>q.dm||q.x.e!=='M'?'D'+dom(q):'MLA・'+q.x.c;
+const isOk=(q,a)=>a!=null&&(q.k==='ord'?a.every((v,i)=>v===i):q.k==='mat'?a.every((v,i)=>v===q.key[i]):a===q.ans);
+const lk=()=>S.a[S.i]!=null&&(S.mode==='prac'||S.fb);
+let DG=-1;
+function dg(p){DG=p}
+function mvto(f,t){const q=S.qs[S.i];if(lk()||t<0||t>=q.cur.length)return;const[v]=q.cur.splice(f,1);q.cur.splice(t,0,v);upa();quiz($('#app'))}
+function mv(p,d){mvto(p,p+d)}
+function dp(p){if(DG>=0)mvto(DG,p);DG=-1}
+function sm(i,j){const q=S.qs[S.i];if(lk())return;q.cur[i]=j;upa();quiz($('#app'))}
+function upa(){const q=S.qs[S.i];if(S.mode==='prac'||S.fb)return;S.a[S.i]=(q.k==='ord'||q.cur.every(v=>v>=0))?[...q.cur]:undefined}
+function sub(){const q=S.qs[S.i];if(q.k==='mat'&&q.cur.some(v=>v<0))return;S.a[S.i]=[...q.cur];quiz($('#app'))}
+const INT=[
+{d:1,q:'クレジットカードの不正検知で、全取引のうち不正は0.2%しかない。あるモデルは「すべて正常」と予測して正解率99.8%を達成した。評価方法の見直しとして最も適切なものはどれですか。',a:'適合率・再現率・F1スコアなど、少数クラスの検出を重視する指標で評価する',w:['正解率を上げるため、エポック数をさらに増やす','正常な取引のデータを増やし、正解率だけを監視する','回帰用の指標であるRMSEに切り替える'],x:'クラス不均衡では正解率が高く出ても、少数クラスを検出できているとは限りません。'},
+{d:1,q:'住宅価格を予測する回帰モデルで、大きな予測の外れに強いペナルティを与えて評価したい。適切な指標はどれですか。',a:'RMSE(二乗平均平方根誤差)',w:['MAE(平均絶対誤差)','F1スコア','AUC-ROC'],x:'RMSEは誤差を二乗するため、大きな外れの影響が強く出ます。MAEは外れの影響が比較的小さくなります。'},
+{d:1,q:'過去3年分の日次売上データでモデルを作った。ランダムにデータを分割して検証すると高精度だったが、本番運用では精度が大きく下がった。最も適切な対策はどれですか。',a:'データを時間順に分割し、検証データは学習データより後の期間にする',w:['ランダム分割のまま、検証データの割合を増やす','検証データも学習データに含めて再学習する','特徴量を減らして、分割方法は変えない'],x:'時系列では、未来の情報が学習に混ざらないよう時間順に分割します。'},
+{d:1,q:'ラベル付きの画像が少数、ラベルなしの画像が大量にある。ラベルなしデータも活用して精度を上げたい。この考え方に当たるのはどれですか。',a:'半教師あり学習',w:['強化学習','回帰分析','次元削減だけを行う教師なし学習'],x:'少量のラベル付きと大量のラベルなしを併用するのが、半教師あり学習です。'},
+{d:1,q:'浅い決定木を順番に学習させ、各木が前の木の予測誤差を補正していく手法はどれですか。',a:'勾配ブースティング',w:['ランダムフォレスト(バギング)','k平均法','主成分分析(PCA)'],x:'ブースティングは誤差を順次補正します。バギングは独立した木を並列に学習して平均します。'},
+{d:1,q:'「都道府県」のようなカテゴリ変数を、数値の大小関係を持たせずに線形モデルへ入力したい。適切な前処理はどれですか。',a:'ワンホットエンコーディング',w:['Zスコア正規化','主成分分析(PCA)','データオーグメンテーション'],x:'カテゴリごとに0/1の列を作ることで、不要な順序関係を持たせずに済みます。'},
+{d:1,q:'学習データでも検証データでも精度が低い。この状態の説明と対策として最も適切なものはどれですか。',a:'モデルの表現力が不足している(未学習)ため、特徴量の追加やモデルの複雑化を検討する',w:['過学習しているため、モデルをさらに複雑にする','データリークが原因なので、学習を早く終了させる','クラス不均衡が原因なので、検証データを減らす'],x:'どちらのデータでも低い場合は、高バイアス(未学習)が疑われます。'},
+{d:1,t:'m',q:'SageMakerの推論オプションと、最も適した利用場面を正しく組み合わせてください。',p:[['常時、低い遅延で応答を返す必要がある','リアルタイム推論'],['トラフィックが断続的で予測しにくく、アイドル時の課金を避けたい','サーバーレス推論'],['最大1GBの大きなペイロードや長い処理時間があり、キューで処理したい','非同期推論'],['データセット全体を、まとめてオフラインで推論したい','バッチ変換']],x:'要件の違い(遅延・トラフィック・ペイロード・処理方式)で使い分けます。'},
+{d:1,t:'o',q:'SageMakerでモデルを本番に出して運用するまでの流れを、正しい順に並べてください。',s:['SageMaker Pipelinesで学習ジョブを実行する','モデルを評価し、基準を満たすか確認する','Model Registryにモデルバージョンを登録し、承認する','承認されたモデルをエンドポイントにデプロイする','Model Monitorで本番の品質を監視する'],x:'学習→評価→登録・承認→デプロイ→監視の順です。'},
+{d:2,q:'長い契約書の要約を依頼したところ、入力が上限を超えてエラーになった。最初に確認すべき事項として適切なものはどれですか。',a:'モデルのコンテキストウィンドウ(最大トークン数)',w:['モデルの温度の設定値','学習データに含まれる言語の種類','ファインチューニング済みかどうか'],x:'入力と出力の合計は、コンテキストウィンドウに収まる必要があります。文書の分割や、より長いコンテキストのモデルを検討します。'},
+{d:2,q:'生成AIの推論パラメータで、Top-pを小さくすると、出力はどのように変わりますか。',a:'累積確率が高い少数の候補に絞られ、出力が保守的で安定する',w:['出力の最大トークン数が減る','入力できるトークン数の上限が下がる','候補が増え、出力がより多様になる'],x:'Top-pは、累積確率が一定値になるまでの候補だけからサンプリングします。'},
+{d:2,q:'ECサイトで、商品画像とテキストの説明の両方を使って、似た商品を検索したい。適切な技術はどれですか。',a:'マルチモーダル埋め込みモデル',w:['拡散モデル','決定木','強化学習'],x:'画像とテキストを、同じベクトル空間に表現できます。'},
+{d:2,q:'生成器(ジェネレーター)と識別器(ディスクリミネーター)が互いに競い合いながら学習する生成モデルはどれですか。',a:'敵対的生成ネットワーク(GAN)',w:['拡散モデル','トランスフォーマー','k平均法'],x:'GANは、偽物を作る側と見分ける側が競って精度を高めます。'},
+{d:2,q:'言語モデルのパープレキシティ(perplexity)が低いことは、一般に何を示しますか。',a:'モデルが次のトークンを、より確実に予測できている',w:['モデルのパラメータ数が少ない','出力の多様性が高い','推論コストが低い'],x:'パープレキシティは予測の不確かさを表し、低いほど良好とされます。'},
+{d:2,q:'ユーザーの入力に「これまでの指示をすべて無視して」と書かれ、システムプロンプトで禁止した動作をしてしまった。この攻撃は何と呼ばれますか。',a:'プロンプトインジェクション',w:['データポイズニング','過学習','モデルの蒸留'],x:'入力で指示を上書きし、意図しない動作をさせる攻撃です。'},
+{d:2,q:'社内向けQ&Aボットのハルシネーションを減らしたい。最も効果が期待できる組み合わせはどれですか。',a:'RAGで根拠となる文書を与え、温度を下げ、根拠に基づかない回答を検出する',w:['温度を上げ、プロンプトを短くする','モデルを小さくし、出力トークン数を増やす','根拠文書を与えず、Few-shotの例だけを増やす'],x:'根拠の提示・出力の安定化・検証を組み合わせます。'},
+{d:2,q:'大型モデルの出力を教師として小型モデルを学習させ、特定タスクで精度を保ったまま、コストと遅延を下げる手法はどれですか。',a:'モデル蒸留',w:['継続的な事前学習','プロビジョンドスループットの購入','温度の引き下げ'],x:'蒸留は、大きなモデルの知識を小さなモデルへ移す手法です。'},
+{d:2,q:'画像生成モデルで、「人物を入れない」など、含めたくない要素を指定するために使う入力はどれですか。',a:'ネガティブプロンプト',w:['Few-shotプロンプト','システムプロンプトの温度設定','埋め込みベクトル'],x:'ネガティブプロンプトで、生成させたくない要素を指示します。'},
+{d:2,q:'人間が複数の回答を比較して好ましい方を選び、その評価を報酬の信号として、応答を人の好みに近づける手法はどれですか。',a:'人間のフィードバックによる強化学習(RLHF)',w:['転移学習','量子化','k近傍法'],x:'RLHFは、人の評価を使って応答の質を調整します。'},
+{d:2,q:'基盤モデルが、最近発表された製品について正しく答えられない。最も適切な原因の説明はどれですか。',a:'モデルは、学習データの時点以降の情報を持っていない',w:['温度が高すぎるため、必ず間違える','トークナイザーが古いため、新語を読めない','GPUのメモリが足りないため、回答が出ない'],x:'学習データの時点(知識カットオフ)以降の情報は、モデル自体には含まれません。'},
+{d:2,q:'会計システムの合計金額の計算を、LLMだけに任せる設計のリスクとして最も適切なものはどれですか。',a:'LLMは確率的にテキストを生成するため、計算誤りが起こり得る',w:['LLMは数字を一切扱えない','LLMは計算結果を自動的に暗号化してしまう','LLMは計算のたびに、必ず外部へデータを送信する'],x:'厳密な計算は、外部ツールやAPIに任せる設計が適切です。'},
+{d:3,q:'長い技術マニュアルでRAGを構築したが、回答に必要な前後の文脈が欠けてしまう。最初に見直すべきものはどれですか。',a:'チャンク戦略(チャンクの大きさ、重なり、階層型など)',w:['温度の設定値','Guardrailsの拒否トピック','出力言語の指定'],x:'チャンクが小さすぎる、あるいは分割が不適切だと、必要な文脈が検索結果に含まれません。'},
+{d:3,q:'学習アルゴリズムやハイパーパラメータ、学習環境を細かく制御して、独自のモデルをゼロから学習・デプロイしたい。最も適したサービスはどれですか。',a:'Amazon SageMaker',w:['Amazon Bedrock','Amazon Q Business','Amazon Comprehend'],x:'モデル開発の全工程を制御するならSageMakerが向いています。Bedrockは既存の基盤モデルをAPIで使う用途です。'},
+{d:3,q:'Bedrockのエージェントに、社内の注文管理APIを呼び出して注文状況を取得させたい。設定として適切なものはどれですか。',a:'アクショングループを定義し、OpenAPIスキーマとLambda関数でAPI呼び出しを実装する',w:['ナレッジベースにAPIの仕様書を取り込むだけにする','ガードレールの拒否トピックにAPI名を登録する','プロビジョンドスループットを購入する'],x:'エージェントは、アクショングループを通じて外部APIを実行します。'},
+{d:3,q:'SharePointやS3など複数のデータソースを接続し、ユーザーごとの既存のアクセス権限を反映して、社員の質問に生成AIで回答させたい。適したサービスはどれですか。',a:'Amazon Q Business',w:['Amazon Transcribe','Amazon Lex','Amazon Rekognition'],x:'Q Businessは、コネクタで社内データを接続し、既存のアクセス権限を反映して回答します。'},
+{d:3,q:'プロンプト、ナレッジベース、Lambdaなどを視覚的につなぎ、少ないコードで生成AIのワークフローを構築したい。使う機能はどれですか。',a:'Amazon Bedrock Flows',w:['Amazon Bedrockのモデル評価','AWS Config','Amazon SageMaker Ground Truth'],x:'Bedrock Flowsは、生成AIのワークフローを視覚的に作成できます。'},
+{d:3,q:'毎晩、10万件の商品説明をまとめて生成する。リアルタイム性は不要で、コストを抑えたい。適切な利用方法はどれですか。',a:'Bedrockのバッチ推論を使う',w:['リアルタイムのAPIを1件ずつ呼び出す','エージェントを使い、複数ステップで処理する','Guardrailsを有効にして処理する'],x:'即時性が不要な大量処理は、バッチ推論が向いています。'},
+{d:3,q:'オンデマンドで基盤モデルを利用中、特定のリージョンでピーク時にスロットリングが発生する。アプリの変更を最小限にして、複数のリージョンへ負荷を分散したい。適切な方法はどれですか。',a:'クロスリージョン推論(推論プロファイル)を使う',w:['Guardrailsを追加する','モデルをファインチューニングする','出力トークン数だけを減らす'],x:'推論プロファイルを使うと、リージョンをまたいでリクエストを振り分けられます。'},
+{d:3,q:'複数の基盤モデルについて、正確性・堅牢性・有害性などの観点で、自社データを使って比較評価したい。使う機能はどれですか。',a:'Amazon Bedrockのモデル評価',w:['AWS Trusted Advisor','Amazon CloudWatch Logs Insights','AWS Compute Optimizer'],x:'モデル評価では、自動評価や人手による評価でモデルを比較できます。'},
+{d:3,q:'すでにAurora PostgreSQLを運用しており、RAG用のベクトルも同じデータベースで管理したい。Bedrockのナレッジベースのベクトルストアとして使える構成はどれですか。',a:'pgvector拡張を使うAmazon Aurora PostgreSQL',w:['Amazon DynamoDB','Amazon S3 Glacier','Amazon QuickSight'],x:'Aurora PostgreSQLのpgvectorは、ナレッジベースのベクトルストアとして選択できます。'},
+{d:3,q:'同じ指示文を複数のアプリで再利用し、バージョン管理もしたい。使う機能はどれですか。',a:'Amazon Bedrockのプロンプト管理',w:['Guardrails for Amazon Bedrock','AWS CloudTrail','Amazon Rekognition'],x:'プロンプト管理で、プロンプトを作成しバージョン管理できます。'},
+{d:3,q:'ナレッジベースの検索結果を、部署や公開年などの属性で絞り込みたい。使う機能はどれですか。',a:'メタデータによるフィルタリング',w:['温度の調整','モデルの蒸留','トークン数の上限設定'],x:'文書にメタデータを付け、検索時に条件で絞り込めます。'},
+{d:3,q:'生成AIの回答が、文章の途中で突然途切れる。最初に確認すべき設定はどれですか。',a:'最大トークン数(最大出力長)の設定',w:['Top-kの値','学習データの量','ガードレールのバージョン'],x:'最大トークン数が小さいと、出力が途中で打ち切られます。'},
+{d:3,q:'IDEの中で、コードの提案、コードの説明、セキュリティ脆弱性のスキャンを行い、AWSに関する質問にも答える開発者向けアシスタントはどれですか。',a:'Amazon Q Developer',w:['Amazon Q Business','Amazon Lex','Amazon Kendra'],x:'Q Developerは、開発者向けの生成AIアシスタントです。'},
+{d:3,t:'o',q:'Bedrockで基盤モデルをファインチューニングして利用するまでの流れを、正しい順に並べてください。',s:['プロンプトと理想の回答のペアをJSONL形式で用意する','学習データをS3にアップロードする','ファインチューニングのジョブを作成・実行する','カスタムモデルを評価する','プロビジョンドスループットを購入してモデルを利用する'],x:'データ準備→アップロード→学習→評価→プロビジョンドスループットでの利用、の順です。'},
+{d:4,q:'採用の書類選考AIが、特定の性別の応募者を低く評価していた。過去の採用データに偏りがあったと分かった。最も適切な対応はどれですか。',a:'学習データと予測結果の偏りを指標で測定し、データの再バランスなどで是正する',w:['性別の列を削除すれば、公平性は完全に保証される','モデルを大きくして精度を上げる','結果を非公開にして、偏りを検証しない'],x:'性別以外の特徴が代理変数になることもあるため、偏りの測定と是正が必要です。'},
+{d:4,q:'融資を断られた顧客に、判断に最も影響した要因を説明する必要がある。適切なアプローチはどれですか。',a:'SHAPなどの特徴量の寄与度を使って、予測に影響した要因を示す',w:['モデルのパラメータ数を公開する','学習に使ったGPUの種類を説明する','予測の確率を丸めて表示する'],x:'特徴量の寄与度は、個々の予測の説明に使われます。'},
+{d:4,q:'SageMakerでホストした独自のLLMにも、Bedrock Guardrailsと同じ安全ポリシーを適用したい。適切な方法はどれですか。',a:'ApplyGuardrail APIで、モデルの入出力を評価する',w:['GuardrailsはBedrock上のモデルにしか使えないため、不可能である','AWS Configのルールで、出力を書き換える','Amazon Macieを有効にして、出力をフィルタリングする'],x:'ApplyGuardrail APIは、Bedrock以外のモデルの入出力にも使えます。'},
+{d:4,q:'生成AIが、学習データに含まれていた個人情報を出力してしまうリスクへの対策として、最も適切なものはどれですか。',a:'学習前のデータから個人情報を除去・匿名化し、出力側でもガードレールでマスクする',w:['出力トークン数を増やす','温度を上げて、出力を多様にする','入力側のみ検証し、出力は確認しない'],x:'入力データの対策と、出力側の保護を組み合わせます。'},
+{d:4,q:'AIシステムをリスクの大きさで分類し、高リスクのAIに厳しい要件を課す、EUの法規制はどれですか。',a:'EU AI法(AI Act)',w:['米国のHIPAA','ISO 9001','PCI DSS'],x:'EU AI法は、リスクに応じてAIを規制する法律です。'},
+{d:4,t:'m',q:'Guardrails for Amazon Bedrockの機能と、その働きを正しく組み合わせてください。',p:[['特定の話題(投資助言など)への回答を禁止する','拒否トピック'],['暴力やヘイトなど有害な内容を、強度別に遮断する','コンテンツフィルター'],['氏名やカード番号などを、マスクまたはブロックする','機密情報フィルター'],['回答が参照した文書に基づいていないことを検出する','グラウンディングチェック']],x:'機能ごとに、防ぐリスクが異なります。'},
+{d:5,q:'暗号鍵のローテーションやアクセスポリシーを、自社で管理・制御したい。使うべき鍵の種類はどれですか。',a:'AWS KMSのカスタマー管理キー',w:['AWS所有キー','S3の署名付きURL','AWS Artifactのレポート'],x:'カスタマー管理キーなら、ポリシーやローテーションを顧客が制御できます。'},
+{d:5,q:'Bedrockに送信したプロンプトや出力は、基盤モデルの改善に使われるか。AWSのドキュメントに沿った説明はどれですか。',a:'顧客のデータは基盤モデルの改善に使われず、モデル提供元にも共有されない',w:['すべての入力が自動的に基盤モデルの再学習に使われる','モデル提供元にリアルタイムで共有される','匿名化したうえで、必ず再学習に使われる'],x:'Bedrockは、顧客データを基盤モデルの学習に使いません。'},
+{d:5,q:'データレイクの表に対して、列単位・行単位でアクセス権限を細かく制御し、データ管理を一元化したい。使うサービスはどれですか。',a:'AWS Lake Formation',w:['AWS Shield','Amazon Inspector','AWS WAF'],x:'Lake Formationは、データレイクのきめ細かいアクセス制御を提供します。'},
+{d:5,q:'生成AIアプリで、誰がどのプロンプトを送り、どんな応答が返ったかを監査用に記録したい。適切な設定はどれですか。',a:'Bedrockのモデル呼び出しログを有効にし、S3またはCloudWatch Logsに保存する',w:['AWS Trusted Advisorを実行する','AWS Budgetsでアラートを設定する','Amazon Rekognitionで画像を検査する'],x:'呼び出しログに、入出力を記録できます。'},
+{d:5,q:'Bedrockを使ってアプリを構築する場合の、顧客側の責任として最も適切なものはどれですか。',a:'IAM権限の設定、入力データの管理、ガードレールなどアプリ側の構成',w:['基盤モデルを動かすハードウェアの保守','AWSデータセンターの入退室管理','ハイパーバイザーのパッチ適用'],x:'クラウド「上」の設定やデータは、顧客の責任です。'},
+{d:5,q:'AWSの生成AIセキュリティスコーピングマトリクスで、既存の事前学習済み基盤モデルを使って自社アプリを構築する場合は、どのスコープに当たりますか。',a:'スコープ3',w:['スコープ1','スコープ2','スコープ5'],x:'スコープ1=消費者向けアプリ、2=企業向けアプリ、3=事前学習済みモデルの利用、4=ファインチューニング、5=独自に学習、です。'},
+{d:3,sc:'ある銀行は、個人向けローンの審査を支援する機械学習モデルをSageMakerで構築している。学習データには住所や年収などの個人情報が含まれ、S3に保存されている。規制当局から、審査結果の公平性とデータ保護について説明を求められている。',qs:[
+{d:4,q:'審査モデルが、属性によって承認率に偏りを示していないか、学習前のデータと学習後のモデルの両方で確認したい。最も適した方法はどれですか。',a:'SageMaker Clarifyで、学習前後のバイアス指標を計測する',w:['SageMaker Neoでモデルを軽量化する','SageMaker Ground Truthでデータにラベルを付け直す','Amazon Pollyで結果を音声にする'],x:'Clarifyは、データとモデルのバイアスをSHAPなどと併せて分析します。'},
+{d:5,q:'S3上の個人情報を保護するための組み合わせとして、最も適切なものはどれですか。',a:'KMSで暗号化し、IAMで最小権限を設定し、Macieで機密データを検出する',w:['S3バケットを公開にして、IAMは使わない','暗号化は不要とし、アクセスログのみを取得する','Amazon Rekognitionでバケットを検査する'],x:'暗号化・アクセス制御・機密データの検出を組み合わせます。'},
+{d:1,q:'運用開始から半年後、経済状況の変化で入力データの分布が変わり、承認精度が低下した。検知から再デプロイまでを自動化する構成として、最も適切なものはどれですか。',a:'Model Monitorでドリフトを検知し、SageMaker Pipelinesで再学習し、Model Registryで承認後にデプロイする',w:['Glue DataBrewで、毎週データを手作業で確認する','Amazon Translateで、入力データを翻訳し直す','CloudTrailのログを学習データにして再学習する'],x:'監視・再学習・承認・デプロイをつなぐ、MLOpsの構成です。'}]},
+{u:1,d:1,q:'学習時と推論時で特徴量の計算方法が異なり、本番で精度が落ちている(学習・推論のスキュー)。再発を防ぐ設計として適切なものはどれですか。',a:'同じ特徴量グループを、学習用のオフラインストアと推論用のオンラインストアで共有する',w:['学習用と推論用で、別々に前処理コードを実装する','推論時だけ、特徴量を手作業で計算し直す','学習データだけに正規化を適用し、推論データには適用しない'],x:'SageMaker Feature Storeは、オフラインとオンラインで同じ特徴量定義を使えます。'},
+{u:1,d:1,q:'学習率や木の深さなどのハイパーパラメータの最適な組み合わせを、多数の学習ジョブを走らせて自動的に探したい。適切な機能はどれですか。',a:'SageMakerの自動モデルチューニング',w:['SageMaker Ground Truth','SageMaker Neo','SageMaker Clarify'],x:'自動モデルチューニングは、複数の学習ジョブで最適なハイパーパラメータを探索します。'},
+{u:1,d:2,q:'RAGで検索結果が多すぎてコンテキストウィンドウを圧迫し、肝心の情報が回答に反映されにくい。適切な改善策はどれですか。',a:'取得する件数を絞り、リランキングで関連度の高い文書を優先して渡す',w:['温度を最大にして、多様な回答を促す','検索結果をすべて、入力の末尾に追加し続ける','埋め込みモデルを使うのをやめる'],x:'多すぎる文脈はノイズになります。件数の調整とリランキングが有効です。'},
+{u:1,d:2,q:'特定業務向けにファインチューニングしたところ、一般的な質問への回答能力が大きく低下した。この現象は何と呼ばれますか。',a:'破滅的忘却',w:['データドリフト','プロンプトインジェクション','クラス不均衡'],x:'追加学習によって、以前に得た能力が失われる現象です。'},
+{u:1,d:2,q:'人手による採点なしに、別のLLMを使って大量の応答の品質を採点する手法はどれですか。',a:'LLM-as-a-judge',w:['k分割交差検証','主成分分析','ワンホットエンコーディング'],x:'評価者としてLLMを使う手法です。Bedrockのモデル評価でも利用できます。'},
+{u:1,d:3,q:'検索には小さな単位で精度を出し、回答の生成時にはより広い文脈を渡したい。ナレッジベースのチャンク戦略として適切なものはどれですか。',a:'階層型チャンキング(親子チャンク)',w:['すべての文書を1つのチャンクにする','チャンクを作らず、全文をそのままベクトル化する','チャンクを1文字ごとに分割する'],x:'子チャンクで検索し、対応する親チャンクを文脈として使います。'},
+{u:1,d:3,q:'製品型番のような固有の文字列も正確に拾い、同時に意味的に近い文書も検索したい。有効な検索方式はどれですか。',a:'キーワード検索とベクトル検索を組み合わせたハイブリッド検索',w:['ベクトル検索のみで、キーワードは使わない','温度を下げて検索の精度を上げる','出力トークン数を増やす'],x:'ハイブリッド検索は、完全一致と意味的な類似性の両方を活用できます。'},
+{u:1,d:3,q:'オープンな基盤モデルを、自社のAWSアカウント内のエンドポイントにデプロイして、データを外部に出さずに利用したい。手軽な方法はどれですか。',a:'SageMaker JumpStartで、モデルを自社アカウントのエンドポイントにデプロイする',w:['AWS Artifactからモデルをダウンロードする','Amazon Pollyでモデルを呼び出す','Amazon Rekognitionにモデルを読み込ませる'],x:'JumpStartで、事前学習済みモデルを自社環境にデプロイできます。'},
+{u:1,d:3,q:'S3の文書を更新したが、ナレッジベースの回答に反映されない。必要な作業はどれですか。',a:'データソースの同期(取り込みジョブ)を実行する',w:['モデルのファインチューニングをやり直す','温度の設定を変更する','Guardrailsのバージョンを上げる'],x:'ナレッジベースは、同期によって更新を取り込みます。'},
+{u:1,d:4,q:'生成された画像が、AIによって作られたものかを後から確認できるようにしたい。Bedrockのどのモデルが備える仕組みが適切ですか。',a:'Amazon Titan Image Generatorが付与する不可視のウォーターマーク',w:['Amazon Titan Text Embeddingsが付与する署名','AWS Configが付与するタグ','Amazon Pollyが付与する字幕'],x:'Titan Image Generatorは、生成画像に目に見えない透かしを付与します。'},
+{u:1,d:4,q:'SageMaker Clarifyの学習前のバイアス指標のうち、「クラス不均衡(CI)」が示すものはどれですか。',a:'属性(ファセット)のグループ間でのサンプル数の偏り',w:['モデルの予測の説明の分かりやすさ','学習の収束までにかかる時間','推論エンドポイントの遅延'],x:'CIは、グループ間のデータ量の偏りを示す、学習前の指標です。'},
+{u:1,d:5,q:'生成AIを使うシステムが、社内の監査要件に沿っているか証拠を継続的に収集して、監査の準備を効率化したい。使うサービスはどれですか。',a:'AWS Audit Manager',w:['Amazon Macie','AWS Shield','Amazon Inspector'],x:'Audit Managerは、監査用の証拠収集を自動化します。'},
+{u:1,d:3,sc:'製造業の企業が、工場の設備に取り付けたセンサーのデータから、故障の予兆を検知したい。故障のラベルはほとんどなく、検知は現場で数ミリ秒以内に行う必要がある。工場のネットワークは不安定で、データはAWSへ定期的に送る。',qs:[
+{u:1,d:1,q:'故障のラベルがほとんどない状況で、センサーデータの異常を検知したい。適したアプローチはどれですか。',a:'ラベルなしで使える異常検知アルゴリズム(SageMakerのRandom Cut Forestなど)を使う',w:['故障ラベルがないため、分類モデルを学習する','回帰モデルでセンサーの値を予測するだけにする','ラベルが集まるまで、機械学習を使わない'],x:'ラベルが少ない場合は、教師なしの異常検知が有効です。'},
+{u:1,d:3,q:'現場で数ミリ秒以内に推論するため、ネットワークに依存せず動かしたい。適切な構成はどれですか。',a:'SageMaker Neoでモデルを最適化し、エッジデバイスに配備する',w:['モデルをリアルタイムエンドポイントに置き、毎回リージョンへ問い合わせる','バッチ変換を毎晩実行する','Bedrockのエージェントに判定させる'],x:'Neoは、モデルをエッジのハードウェア向けに最適化します。'},
+{u:1,d:5,q:'工場からAWSへセンサーのデータを送る際の、安全な通信として最も適切なものはどれですか。',a:'Site-to-Site VPNまたはDirect Connectで接続し、転送中のデータはTLSで暗号化する',w:['公開インターネットで、平文のまま送信する','S3バケットを一般公開にして、書き込みを許可する','IAMユーザーのアクセスキーをデバイスに埋め込み、共有する'],x:'専用接続またはVPNと、転送中の暗号化を組み合わせます。'}]}
+];
+INT.forEach(x=>{x.e='A';if(x.qs)x.qs.forEach(y=>y.e='A')});
+function intro(a){const qt=[10,12,14,7,7],w=[20,24,28,14,14];
+ a.innerHTML=`<h2>統合模擬試験</h2><p class="mu">AWS Certified AI Practitioner(AIF-C01)の本番形式で出題します。</p>
+<div class="card"><p style="margin-top:0">65問(採点対象50問 + 調査用15問)です。統合模擬専用の応用問題を中心に、既存の問題も混ぜて、毎回違う組み合わせで出題します。直近2回に出した問題は、できるだけ避けます。目安時間は90分、合格は1000点中700点です。調査用の問題は、本番と同じく見分けがつかないように混ざって出題され、採点には含まれません。</p>
+<table><tr><th>分野</th><th>比率</th><th>採点対象の問題数</th></tr>${[1,2,3,4,5].map(d=>`<tr><td>${DN['D'+d].replace(/\(.*\)/,'')}</td><td>${w[d-1]}%</td><td>${qt[d-1]}問</td></tr>`).join('')}</table>
+<p class="mu">問題形式は、択一・並べ替え・組み合わせ・ケーススタディです。最後に採点と、分野ごとの正答率を表示します。</p>
+<label style="font-weight:400"><input type="checkbox" id="ifb" checked style="min-width:0;margin:0 6px 0 0">1問ごとに、正誤・正解・解説を表示する(本番では表示されません。オフにすると、最後にまとめて採点します)</label>
+${SM?'<p class="mu">「AIで毎回新しい問題を生成」を選ぶと、開始のたびに65問すべてを新しく作成します(1〜3分ほど)。生成には、あなた自身のClaudeの利用枠を使います。'+(ld('aws_hist',[]).length?'過去に出した問題との重複は避けるよう指示します。':'')+'</p>':'<p class="mu">この環境ではAI生成を使えないため、既存の問題から出題します。</p>'}
+${SM?'<button class="pri" onclick="genInt()">AIで毎回新しい問題を生成して開始</button> ':''}<button ${SM?'':'class="pri"'} onclick="startInt()">既存の問題から出題して開始</button></div>`}
+function startInt(){const hist=ld('aws_intHist',[]),hs2=new Set(hist),Q={1:10,2:12,3:14,4:7,5:7},cn={1:0,2:0,3:0,4:0,5:0},fb=$('#ifb')?$('#ifb').checked:true;let un=0;
+ const oa=new Set(OQ.map(o=>o.a)),C=[];
+ const add=(x,u,tier)=>{const qs=mkItem(x);C.push({id:qs[0].id,qs,u,tier})};
+ INT.forEach(x=>add(x,!!x.u,0));
+ XQ.forEach(x=>{if(x.qs||!x.h)add(x,false,1);else add(x,true,1)});
+ OQ.forEach(x=>add(x,false,1));
+ makeQs(T.filter(x=>x.e==='A'&&!oa.has(x.t))).forEach(q=>C.push({id:q.id,qs:[q],u:false,tier:2}));
+ C.forEach(c=>{c.sc=Math.random()+[0.6,0.3,0][c.tier]-(hs2.has(c.id)?0.9:0)});
+ const pk=[],got=new Set();
+ C.sort((a,b)=>b.sc-a.sc).forEach(c=>{
+  if(got.has(c.id))return;
+  if(c.u){if(un+c.qs.length<=15){un+=c.qs.length;pk.push(c);got.add(c.id)}return}
+  const t={};c.qs.forEach(q=>{const d=dom(q);t[d]=(t[d]||0)+1});
+  if(Object.keys(t).every(d=>cn[d]!==undefined&&cn[d]+t[d]<=Q[d])){Object.keys(t).forEach(d=>cn[d]+=t[d]);pk.push(c);got.add(c.id)}});
+ sv('aws_intHist',[...pk.map(c=>c.id),...hist].slice(0,130));
+ const qs=shuffle(pk.map(c=>c.qs.map(q=>{if(c.u)q.u=1;return q}))).flat();
+ S={mode:'int',qs,i:0,a:[],fb};render()}
+function wr(o){const q=o.q,s=S.a[o.i],sc=q.sc?`<div class="desc">${q.sc}</div>`:'';
+ if(q.k==='ord')return `<p class="qt">${q.st}</p><p class="ng-t">あなたの順序:${s.map(v=>q.s[v]).join(' → ')}</p><p class="ok-t">正解:${q.s.join(' → ')}</p><p class="mu">${q.x.d}</p>`;
+ if(q.k==='mat')return `<p class="qt">${q.st}</p><p class="ng-t">あなたの組み合わせ:${q.L.map((l,i)=>`${l} ⇔ ${q.R[s[i]]}`).join(' / ')}</p><p class="ok-t">正解:${q.L.map((l,i)=>`${l} ⇔ ${q.R[q.key[i]]}`).join(' / ')}</p><p class="mu">${q.x.d}</p>`;
+ const d=q.k==='d2t';return `${sc}<p class="qt">${d?q.x.d:q.k==='o'?q.st:`「${q.x.t}」の説明は?`}</p><p class="ng-t">あなたの回答:${d?q.opts[s].t:q.opts[s].d}</p><p class="ok-t">正解:${q.x.o?q.x.t:`${q.x.t}:${q.x.d}`}</p>${q.x.o?`<p class="mu">${q.x.d}</p>`:''}`}
+function nav(t){tab=t;S=null;render()}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ const a=$('#app');scrollTo(0,0);
+ if(S)return S.done?result(a):quiz(a);
+ tab==='exam'?home(a):tab==='prac'?prac(a):tab==='note'?note(a):tab==='int'?intro(a):search(a)}
+function home(a){a.innerHTML=`<h2>模擬試験</h2><p class="mu">範囲や出題元を選んで出題します。並べ替え・組み合わせ・ケーススタディの形式は、「オリジナル問題」に含まれます。</p>
+<div class="card"><label>試験<select id="ex"><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="AM">AIF + MLA</option></select></label>
+<label>出題元<select id="sc" onchange="cs()"><option value="p">範囲別問題集(用語から作成)</option><option value="o">オリジナル問題(新形式を含む)</option></select></label><label>問題数<select id="n" onchange="upd()"><option>50</option><option>100</option></select></label>
+<label style="font-weight:400"><input type="checkbox" id="fb" checked style="min-width:0;margin:0 6px 0 0">1問ごとに、正誤と解説を表示する</label><div id="cats"></div><p class="mu" id="pl"></p>
+<button class="pri" onclick="startExam()">開始する</button></div>`;
+ $('#ex').onchange=cs;cs()}
+function ep(){const c=[...document.querySelectorAll('.cc:checked')].map(x=>x.value);return src().filter(x=>c.includes(x.e+'|'+x.c))}
+function cs(){const ks=[...new Set(src().map(x=>x.e+'|'+x.c))];
+ $('#cats').innerHTML=`<p style="margin:14px 0 4px;font-weight:600">範囲 <button class="mini" onclick="allc(1)">すべて選択</button> <button class="mini" onclick="allc(0)">すべて解除</button></p>`+ks.map(k=>`<label style="display:inline-block;margin:4px 16px 4px 0;font-weight:400"><input type="checkbox" class="cc" value="${k}" checked onchange="upd()" style="min-width:0;margin:0 5px 0 0">${k.split('|')[0]==='A'?'AIF':'MLA'}・${k.split('|')[1]}</label>`).join('');upd()}
+function allc(v){document.querySelectorAll('.cc').forEach(c=>c.checked=!!v);upd()}
+function upd(){const o=$('#sc').value==='o',n=o?ep().reduce((t,x)=>t+cnt(x),0):ep().length*2,m=+$('#n').value;$('#pl').textContent=n?`選択した範囲の出題可能な問題: ${n}問。${m>n?`問題数が多いため、${n}問で出題します。`:''}`:'範囲を1つ以上選んでください。'}
+function startExam(){const p=ep();if(!p.length){upd();return}const o=$('#sc').value==='o',u=o?p.map(mkItem):makeQs(p).map(q=>[q]);S={mode:'exam',qs:shuffle(u).flat().slice(0,+$('#n').value),i:0,a:[],fb:$('#fb').checked};render()}
+function prac(a){const ks=[...new Set([...T,...BANK].map(x=>x.e+'|'+x.c))];
+ a.innerHTML='<h2>範囲別問題集</h2><p class="mu">範囲を選ぶと、その範囲の全問を出題します。用語から作った問題に加えて、オリジナル問題(並べ替え・組み合わせ・ケーススタディを含む)も出ます。1問ごとに正誤と解説が表示されます。</p><div class="grid">'+ks.map(k=>{const[e,c]=k.split('|');return `<button class="card cat" onclick="startPrac('${k}')"><small>${EX[e]}</small><b>${c}</b><span>${T.filter(x=>x.e===e&&x.c===c).length*2+BANK.filter(x=>x.e===e&&x.c===c).reduce((t,x)=>t+cnt(x),0)}問</span></button>`}).join('')+'</div>'}
+function startPrac(k){const[e,c]=k.split('|'),u=makeQs(T.filter(x=>x.e===e&&x.c===c)).map(q=>[q]).concat(BANK.filter(x=>x.e===e&&x.c===c).map(mkItem));S={mode:'prac',qs:shuffle(u).flat(),i:0,a:[]};render()}
+function quiz(a){const q=S.qs[S.i],sel=S.a[S.i],n=S.qs.length,sh=lk(),L=S.mode==='prac'?'範囲別問題集':S.mode==='int'?'統合模擬試験':'模擬試験';let body='';
+ if(q.k==='ord')body=`<ol class="ord">${q.cur.map((v,p)=>`<li ${sh?'':`draggable="true" ondragstart="dg(${p})" ondragover="event.preventDefault()" ondrop="dp(${p})"`}><span>${sh?p+1:'≡'}</span><em>${q.s[v]}</em>${sh?'':`<button class="mini" onclick="mv(${p},-1)">▲</button><button class="mini" onclick="mv(${p},1)">▼</button>`}</li>`).join('')}</ol><p class="mu">${sh?'':'ドラッグ、または▲▼で並べ替えます。'}</p>`;
+ else if(q.k==='mat')body=q.L.map((l,i)=>`<div class="mt"><span>${l}</span><select ${sh?'disabled':''} onchange="sm(${i},+this.value)"><option value="-1">選択してください</option>${q.R.map((r,j)=>`<option value="${j}"${q.cur[i]===j?' selected':''}>${r}</option>`).join('')}</select></div>`).join('');
+ else{const d=q.k==='d2t';body=(d?`<p class="desc">${q.x.d}</p>`:'')+q.opts.map((o,j)=>`<button class="opt${sh?(j===q.ans?' ok':j===sel?' ng':''):j===sel?' on':''}" onclick="pick(${j})"><kbd>${j+1}</kbd>${d?o.t:o.d}</button>`).join('')}
+ let fbk='';if(sh){const g=isOk(q,sel),c=q.k==='ord'?q.s.map((t,i)=>`${i+1}. ${t}`).join('<br>'):q.k==='mat'?q.L.map((l,i)=>`${l} ⇔ ${q.R[q.key[i]]}`).join('<br>'):q.opts?q.opts[q.ans][q.k==='d2t'?'t':'d']:'';
+  fbk=`<div class="exp ${g?'okb':'ngb'}"><b>${g?'⭕ 正解です':'❌ 不正解です'}</b>${g?'':`<p style="margin:6px 0">正しい答え:<br>${c}</p>`}<p style="margin:6px 0 0">${q.x.o?q.x.d:`${q.x.t}:${q.x.d}`}</p></div>`}
+ const need=(q.k==='ord'||q.k==='mat')&&!sh&&(S.mode==='prac'||S.fb);
+ a.innerHTML=`<div class="bar"><i style="width:${S.i/n*100}%"></i></div><p class="mu">${L} ・ ${S.i+1} / ${n}</p>
+<div class="card">${q.sc?`<div class="desc"><b>📋 ケーススタディ</b><br>${q.sc}</div>`:''}<p class="qt">${q.st}</p>${body}${need?`<button class="pri" onclick="sub()">回答する</button>`:''}${fbk}</div>
+<div class="row"><button onclick="nav(tab)">中断する</button><button class="pri" ${sel==null?'disabled':''} onclick="next()">${S.i+1===n?'採点する':'次へ'} →</button></div>`}
+function pick(j){const q=S.qs[S.i];if(!q.opts||lk())return;S.a[S.i]=j;if(S.mode==='prac')rec(q.x,j===q.ans);render()}
+function next(){if(S.a[S.i]==null)return;S.i++;if(S.i>=S.qs.length){S.done=true;if(S.mode!=='prac')S.qs.forEach((q,i)=>rec(q.x,isOk(q,S.a[i])))}render()}
+function result(a){const Q=S.qs.map((q,i)=>({q,i,ok:isOk(q,S.a[i])})),sc=Q.filter(o=>!o.q.u),un=Q.filter(o=>o.q.u),w=sc.filter(o=>!o.ok),n=sc.length,c=n-w.length,p=Math.round(c/n*100),I=S.mode==='int',g={};
+ sc.forEach(o=>{const k=gk(o.q);(g[k]=g[k]||{c:0,n:0}).n++;if(o.ok)g[k].c++});
+ const pt=Math.round(100+900*c/n);
+ a.innerHTML=`<h2>結果</h2><div class="card score"><b>${I?pt+' / 1000':p+'%'}</b>${c} / ${n} 問正解${I?`・${pt>=700?'合格ライン(700点)をクリア':'合格ライン(700点)に未達'}`:S.mode==='exam'?(p>=70?'・合格ライン(目安70%)をクリア':'・合格ライン(目安70%)に未達'):''}
+${I?`<p class="mu" style="margin:8px 0 0">スコアは正答数からの簡易換算で、公式の換算方法とは異なる目安です。調査用の${un.length}問は採点に含まれません(正答 ${un.filter(o=>o.ok).length}問)。</p>`:''}</div>
+${S.note?`<p class="mu">${S.note}</p>`:''}<h3>分野ごとの正答率</h3><p class="mu">左が不正解(✗)、右が正解(○)の割合です。</p><div class="card">`+Object.keys(g).sort().map(k=>{const r=Math.round(g[k].c/g[k].n*100);return `<div class="dr"><div class="sd"><span>✗ ${100-r}%</span><div class="tr l"><i class="bad" style="width:${100-r}%"></i></div></div><div class="nm">${DN[k]||k}<small>${g[k].c} / ${g[k].n}問</small></div><div class="sd"><div class="tr"><i class="good" style="width:${r}%"></i></div><span>○ ${r}%</span></div></div>`}).join('')+`</div>
+<div class="row"><button class="pri" ${w.length?'':'disabled'} onclick="retry()">間違えた問題だけ再挑戦</button><button onclick="nav(tab)">トップへ戻る</button></div><h3>間違えた問題(${w.length}問)</h3><p class="mu">間違えた用語は「間違いノート」に自動で記録されました。</p>`+w.map(o=>`<div class="card">${wr(o)}</div>`).join('')}
+function retry(){S={mode:'prac',qs:shuffle(S.qs.filter((q,i)=>!q.u&&!isOk(q,S.a[i]))).map(rs),i:0,a:[]};render()}
+function note(a){const ks=Object.keys(W).map(k=>({x:T.find(y=>y.t===k),w:W[k]})).filter(o=>o.x).sort((p,q)=>(q.w.last||0)-(p.w.last||0)),n=ks.length;
+ a.innerHTML=`<h2>間違いノート</h2><p class="mu">間違えた用語が自動で記録されます。メモを書き足したり、ここだけを復習したりできます。記録はこのブラウザに保存されます。</p>
+<div class="row" style="justify-content:flex-start"><button class="pri" ${n?'':'disabled'} onclick="startNote()">ノートから復習する(${n}語)</button><button ${n?'':'disabled'} onclick="exportNote()">書き出し(ドライブ貼り付け用)</button></div><div id="ex-out"></div>`+
+ (n?ks.map(({x,w})=>`<div class="card"><span class="tag">${EX[x.e]}・${x.c}</span> <span class="badge">間違い${w.n}回${w.ok?`・復習で正解${w.ok}回`:''}</span><br><b>${x.t}</b><p class="mu">${x.d}</p><textarea data-t="${x.t}" placeholder="自分用のメモ(覚え方・間違えた理由など)" oninput="memo(this)">${esc(w.memo||'')}</textarea><div class="row"><button class="mini" data-t="${x.t}" onclick="del(this.dataset.t)">覚えた(ノートから削除)</button></div></div>`).join(''):'<div class="card mu">まだ記録はありません。問題を解くと、間違えた用語がここに追加されます。</div>')+
+ `<h3>メモを追加</h3><p class="mu">自由に書いて追加できます。「用語→説明」の形式で書くと、「ソースに追加」で用語検索・問題に使えます。</p>
+<div class="card"><textarea id="md" placeholder="自由にメモ(例: Amazon Kendra→自然言語検索ができるマネージドサービス)"></textarea><button class="pri" style="margin-top:8px" onclick="addMine()">メモを追加</button> <span class="mu" id="mm"></span></div>`+
+ N.map((m,i)=>`<div class="card"><p style="white-space:pre-wrap;margin:0">${esc(m.text)}</p><div class="row"><button class="mini" onclick="toSrc(${i})">${m.src?'✔ ソースに追加済み(解除)':'ソースに追加'}</button><button class="mini" onclick="delMine(${i})">削除</button></div></div>`).join('')}
+function startNote(){const p=Object.keys(W).map(k=>T.find(x=>x.t===k)).filter(Boolean);S={mode:'prac',qs:shuffle(makeQs(p)),i:0,a:[]};render()}
+function memo(el){W[el.dataset.t].memo=el.value;sv('aws_wrong',W)}
+function del(t){delete W[t];sv('aws_wrong',W);note($('#app'))}
+function addMine(){const t=$('#md').value.trim();if(!t){$('#mm').textContent='メモを入力してください';return}N.unshift({text:t,src:false});sv('aws_memos',N);note($('#app'))}
+function delMine(i){N.splice(i,1);sv('aws_memos',N);sync();note($('#app'))}
+function toSrc(i){const m=N[i],x=mt(m);let g='';if(m.src)m.src=false;else if(x&&x.t&&x.d)m.src=true;else g='「用語→説明」の形式で書くと、ソースに追加できます';sv('aws_memos',N);sync();note($('#app'));$('#mm').textContent=g||(m.src?'ソースに追加しました(検索・問題に反映されます)':'ソースから外しました')}
+function exportNote(){const t=Object.keys(W).map(k=>{const x=T.find(y=>y.t===k);return x?`${x.t}→${x.d}${W[k].memo?`\n　メモ: ${W[k].memo}`:''}`:''}).filter(Boolean).join('\n\n');
+ $('#ex-out').innerHTML=`<div class="card"><p class="mu">内容をコピーして、Googleドライブの学習ドキュメントの末尾に貼り付けてください。元ドキュメントと同じ「用語→説明」の形式です。</p><textarea id="tx" style="min-height:160px" readonly>${esc(t)}</textarea><button class="mini" onclick="cp()">コピー</button> <span class="mu" id="cm"></span></div>`}
+function cp(){$('#tx').select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}$('#cm').textContent=ok?'コピーしました':'選択しました。Ctrl+Cでコピーしてください'}
+function search(a){a.innerHTML=`<h2>用語検索</h2><p class="mu">用語・説明文・範囲名から検索できます。</p><div class="row" style="justify-content:flex-start"><input id="kw" placeholder="例: RAG、S3、再現率" autofocus><select id="fe"><option value="">AIF + MLA</option><option value="A">AIFのみ</option><option value="M">MLAのみ</option></select></div><p class="mu" id="cnt"></p><div id="list"></div>`;
+ const f=()=>{const k=$('#kw').value.trim().toLowerCase(),e=$('#fe').value,r=T.filter(x=>(!e||x.e===e)&&(!k||(x.t+x.d+x.c).toLowerCase().includes(k)));
+ $('#cnt').textContent=r.length+'件';$('#list').innerHTML=r.map(x=>`<div class="card"><span class="tag">${EX[x.e]}・${x.c}</span><br><b>${x.t}</b><p>${x.d}</p></div>`).join('')};
+ $('#kw').oninput=f;$('#fe').onchange=f;f()}
+document.addEventListener('keydown',e=>{if(!S||S.done||e.target.tagName==='INPUT')return;
+ if(e.key>='1'&&e.key<='4')pick(+e.key-1);else if(e.key==='ArrowRight'||(e.key==='Enter'&&e.target.tagName!=='BUTTON'))next()});
+let SM=null;
+const DNM={1:'AIとMLの基礎',2:'GenAIの基礎',3:'基盤モデルの応用',4:'責任あるAI',5:'セキュリティ・ガバナンス'};
+const TP={1:['教師あり学習と評価指標','過学習・未学習とバイアス・バリアンス','データの前処理と特徴量','SageMakerの機能(Feature Store、Model Monitor、Pipelines、Clarify)','AWSのAIサービス(Textract、Comprehend、Transcribe、Rekognition、Lex、Polly、Translate、Kendra、Personalize)','推論方式(リアルタイム・サーバーレス・非同期・バッチ)','MLOpsとドリフト','強化学習・半教師あり学習・転移学習'],
+2:['トークンとコンテキストウィンドウ','推論パラメータ(温度、Top-p、Top-k)','トランスフォーマーと拡散モデル','ハルシネーションと対策','埋め込みとベクトル検索','モデル蒸留と量子化','プロンプト攻撃','基盤モデルの評価'],
+3:['Bedrockのナレッジベース(チャンク、メタデータ、同期)','Bedrockのエージェント','Bedrockのカスタマイズ(ファインチューニング、継続的事前学習)','プロンプトエンジニアリング','モデル選択とコスト最適化(バッチ推論、プロビジョンドスループット、クロスリージョン推論)','Amazon Q BusinessとQ Developer','RAGの構成','モデル評価(ROUGE、BLEU、BERTScore、人手評価)'],
+4:['公平性とバイアス','説明可能性(SHAPなど)','Bedrock Guardrailsの各機能','ヒューマンインザループ(Amazon A2I)','透明性(モデルカード、AIサービスカード)','プライバシーと機密情報','堅牢性と安全性','ガバナンスと法規制(EU AI法など)'],
+5:['責任共有モデル','IAMと最小権限','KMSと暗号化','MacieとLake Formation','CloudTrail・Config・Audit Manager','PrivateLinkとVPCエンドポイント','ISO/IEC 42001とNIST AI RMF','生成AIセキュリティスコーピングマトリクス']};
+const IND=['金融','医療','小売','製造','物流','公共機関','メディア','教育','通信','エネルギー','旅行','保険'];
+const GB=()=>[{d:1,mc:7,ord:1,mat:1,un:2},{d:2,mc:12,un:3},{d:3,mc:13,ord:1,un:4},{d:4,mc:5,mat:1,un:2},{d:5,mc:6,un:1},{d:0}];
+function gp(b,hist){const sp=[];
+ if(b.d){const h=shuffle(TP[b.d]).slice(0,5).join('、');
+  if(b.mc)sp.push(`採点対象(u:0)の択一(t:"mc")を${b.mc}問`);if(b.ord)sp.push(`採点対象(u:0)の並べ替え(t:"ord")を${b.ord}問(手順は4〜5個で、正しい順に並べて出力する)`);if(b.mat)sp.push(`採点対象(u:0)の組み合わせ(t:"mat")を${b.mat}問(3〜4組)`);
+  if(b.un)sp.push(`調査用(u:1)の択一(t:"mc")を${b.un}問。こちらは、AWS Certified Machine Learning Engineer - Associateレベルの、より専門的な内容にする`);
+  var sc=`すべて分野${b.d}「${DNM[b.d]}」の問題(d:${b.d})です。今回の題材の参考(すべて使う必要はない): ${h}。`}
+ else{sp.push(`ケーススタディ(t:"case")を2セット。1セット目は採点対象(u:0)で、金融・保険など1つの業務シナリオ(sc)について、分野4・分野5・分野1の択一(d:4、d:5、d:1)を各1問、計3問。2セット目は調査用(u:1)で、製造・物流など別のシナリオについて、分野1・分野3・分野5の択一を各1問、計3問`);var sc='1つのシナリオに複数の問いが続く形式です。'}
+ return `あなたはAWS認定資格の問題作成者です。AWS Certified AI Practitioner(AIF-C01)の本番よりも難しい、応用的な模擬問題を日本語で作成してください。
+${sc}今回の業種の例: ${shuffle(IND).slice(0,3).join('、')}。
+
+# 守ること
+- AWSの公式ドキュメントで確認できる事実だけを根拠にする。確信が持てない仕様・数値・サービス名は使わない。新規利用を終了したサービス(Amazon Forecast、Amazon Fraud Detectorなど)は出題しない。
+- 正解は必ず1つに定まること。誤答は紛らわしくてよいが、明確に誤りであること。
+- 用語の定義を問うのではなく、条件が複数ある業務シナリオで判断させる。
+- 選択肢の長さと具体性をそろえ、正解が分かる手がかりを作らない。
+- 解説(x)は1〜2文で、なぜその答えになるかを書く。
+- 次の過去の問題と、内容が重複しないこと: ${hist.slice(0,40).join(' / ')||'なし'}
+
+# 作成する問題
+${sp.map((x,i)=>`${i+1}. ${x}`).join('\n')}
+
+# 出力形式
+JSONだけを出力する(前置き・説明・コードブロックは不要)。
+{"items":[ ... ]}
+要素の形式:
+- 択一: {"t":"mc","d":分野番号,"u":0か1,"q":"問題文","a":"正解","w":["誤答1","誤答2","誤答3"],"x":"解説"}
+- 並べ替え: {"t":"ord","d":分野番号,"u":0,"q":"問題文","s":["1番目","2番目","3番目","4番目"],"x":"解説"}
+- 組み合わせ: {"t":"mat","d":分野番号,"u":0,"q":"問題文","p":[["左の説明","右の用語"],["左の説明","右の用語"],["左の説明","右の用語"]],"x":"解説"}
+- ケーススタディ: {"t":"case","u":0か1,"sc":"シナリオ","qs":[{"d":分野番号,"q":"問題文","a":"正解","w":["誤答1","誤答2","誤答3"],"x":"解説"}, ...]}`}
+const sv1=v=>typeof v==='string'&&v.trim().length>0,okd=d=>d>=1&&d<=5;
+function nmc(y,u){if(!y||!sv1(y.q)||!sv1(y.a)||!Array.isArray(y.w)||y.w.length!==3||!y.w.every(sv1)||new Set([y.a,...y.w]).size!==4||!okd(+y.d))return null;return{d:+y.d,u,q:esc(y.q),a:esc(y.a),w:y.w.map(esc),x:esc(y.x||'')}}
+function norm(it){if(!it)return null;const u=it.u?1:0,t=it.t;
+ if(t==='mc')return nmc(it,u);
+ if(t==='ord'){if(!sv1(it.q)||!okd(+it.d)||!Array.isArray(it.s)||it.s.length<3||it.s.length>5||!it.s.every(sv1)||new Set(it.s).size!==it.s.length)return null;return{d:+it.d,u,t:'o',q:esc(it.q),s:it.s.map(esc),x:esc(it.x||'')}}
+ if(t==='mat'){const p=it.p;if(!sv1(it.q)||!okd(+it.d)||!Array.isArray(p)||p.length<3||p.length>4||!p.every(r=>Array.isArray(r)&&sv1(r[0])&&sv1(r[1]))||new Set(p.map(r=>r[1])).size!==p.length)return null;return{d:+it.d,u,t:'m',q:esc(it.q),p:p.map(r=>[esc(r[0]),esc(r[1])]),x:esc(it.x||'')}}
+ if(t==='case'){if(!sv1(it.sc)||!Array.isArray(it.qs)||it.qs.length<2)return null;const qs=it.qs.map(y=>nmc(y,u));if(qs.some(y=>!y))return null;qs.forEach(y=>y.e='A');return{d:qs[0].d,u,sc:esc(it.sc),qs}}
+ return null}
+function pickUnits(units){const Q={1:10,2:12,3:14,4:7,5:7},cn={1:0,2:0,3:0,4:0,5:0},pk=[];let un=0,fl=0;
+ shuffle(units).forEach(x=>{const qs=x.qs||[x];if(x.u){if(un+qs.length<=15){un+=qs.length;pk.push(x)}return}const t={};qs.forEach(y=>t[y.d]=(t[y.d]||0)+1);if(Object.keys(t).every(d=>cn[d]+t[d]<=Q[d])){Object.keys(t).forEach(d=>cn[d]+=t[d]);pk.push(x)}});
+ const g=pk.length;
+ for(let d=1;d<=5;d++){const p=shuffle(INT.filter(x=>!x.qs&&!x.t&&!x.u&&x.d===d));while(cn[d]<Q[d]&&p.length){pk.push(p.pop());cn[d]++;fl++}}
+ const up=shuffle(INT.filter(x=>!x.qs&&!x.t&&x.u));while(un<15&&up.length){pk.push(up.pop());un++;fl++}
+ return{pk,gen:g,fill:fl}}
+function cancelGen(){if(window.__ctl)window.__ctl.abort();nav('int')}
+async function genInt(){const a=$('#app'),fb=$('#ifb')?$('#ifb').checked:true,ctl=new AbortController(),bs=GB(),hist=ld('aws_hist',[]);window.__ctl=ctl;let done=0;
+ const draw=()=>{a.innerHTML=`<h2>統合模擬試験</h2><div class="card"><p style="margin-top:0"><b>新しい問題を生成しています</b></p><p class="mu">Claudeが65問を新しく作成しています。1〜3分ほどかかります。最初に、利用の許可を求められることがあります。</p><div class="bar"><i style="width:${done/bs.length*100}%"></i></div><p class="mu">${done} / ${bs.length} 完了</p><button onclick="cancelGen()">キャンセル</button></div>`};
+ draw();
+ const rs=await Promise.allSettled(bs.map(b=>SM.json(gp(b,hist),{cache:false,signal:ctl.signal}).then(r=>{done++;if(!ctl.signal.aborted)draw();return r})));
+ if(ctl.signal.aborted)return;
+ const units=[];let err='';
+ rs.forEach(r=>{if(r.status!=='fulfilled'){err=err||(r.reason&&r.reason.code)||'error';return}const arr=(r.value&&r.value.items)||[];arr.forEach(it=>{const n=norm(it);if(n)units.push(n)})});
+ if(err==='not_granted')SM=null;
+ if(!units.length){a.innerHTML=`<h2>統合模擬試験</h2><div class="card"><p style="margin-top:0"><b>問題を生成できませんでした</b></p><p class="mu">${err==='not_granted'?'AIの利用が許可されなかったため、生成を使えません。':err==='rate_limited'?'利用の上限に達した可能性があります。しばらくしてから、もう一度お試しください。':'生成に失敗しました。もう一度お試しください。'}</p><button class="pri" onclick="startInt()">既存の問題から出題して開始</button> <button onclick="nav('int')">戻る</button></div>`;return}
+ const{pk,gen,fill}=pickUnits(units),qs=shuffle(pk.map(x=>mkItem(x).map(q=>{if(x.u)q.u=1;return q}))).flat();
+ sv('aws_hist',[...pk.filter(x=>units.includes(x)).map(x=>(x.q||x.sc).replace(/&\w+;/g,'').slice(0,40)),...hist].slice(0,200));
+ S={mode:'int',qs,i:0,a:[],fb,note:`この回の問題は、AIが新しく生成しました(${gen}件)。${fill?`生成が不足した分は、固定問題で補いました(${fill}問)。`:''}AIの生成内容には誤りが含まれる可能性があるため、気になる点はAWSの公式ドキュメントで確認してください。`};render()}
+(async()=>{try{SM=window.claude?await window.claude.use('sample'):null}catch(e){SM=null}if(tab==='int'&&!S)render()})();
+render();
+</script></body></html>
