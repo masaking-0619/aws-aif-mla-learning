@@ -117,3 +117,50 @@ def test_legacy_wrong_terms_become_due_review_items():
     archive=client.get('/api/legacy/archive').json()['data']
     assert archive['aws_hist']==['old-question-id']
     assert archive['aws_intHist']==['old-session-id']
+
+def test_openai_compatible_question_generation_is_saved_unapproved(monkeypatch):
+    import json
+    from app import main
+    monkeypatch.setenv('AI_API_KEY','test-key')
+    monkeypatch.setenv('AI_PROVIDER','openai')
+    monkeypatch.setenv('AI_BASE_URL','https://mock-openai.invalid/v1')
+    monkeypatch.setenv('AI_MODEL','mock-model')
+    payload={'questions':[{'kind':'mc','domain':'生成AI','prompt':'Mock provider generated question','options':['A','B'],'answer':'A','explanation':'Mock explanation','difficulty':2}]}
+    class FakeResponse:
+        def raise_for_status(self): pass
+        def json(self): return {'choices':[{'message':{'content':json.dumps(payload,ensure_ascii=False)}}]}
+    class FakeClient:
+        def __init__(self,*args,**kwargs): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self,*args): pass
+        async def post(self,url,**kwargs):
+            assert url.endswith('/chat/completions')
+            return FakeResponse()
+    monkeypatch.setattr(main.httpx,'AsyncClient',FakeClient)
+    r=client.post('/api/ai/generate',json={'prompt':'test','count':1,'exam':'A','domain':'生成AI','kinds':['mc']})
+    assert r.status_code==200
+    assert r.json()['questions'][0]['approved'] is False
+
+def test_anthropic_claude_generation_path(monkeypatch):
+    import json
+    from app import main
+    monkeypatch.setenv('AI_API_KEY','test-key')
+    monkeypatch.setenv('AI_PROVIDER','anthropic')
+    monkeypatch.setenv('AI_BASE_URL','https://mock-anthropic.invalid/v1')
+    monkeypatch.setenv('AI_MODEL','mock-claude')
+    payload={'questions':[{'kind':'mc','domain':'生成AI','prompt':'Mock Claude generated question','options':['A','B'],'answer':'B','explanation':'Mock Claude explanation','difficulty':2}]}
+    class FakeResponse:
+        def raise_for_status(self): pass
+        def json(self): return {'content':[{'type':'text','text':json.dumps(payload,ensure_ascii=False)}]}
+    class FakeClient:
+        def __init__(self,*args,**kwargs): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self,*args): pass
+        async def post(self,url,headers=None,json=None):
+            assert url.endswith('/messages')
+            assert headers.get('anthropic-version')=='2023-06-01'
+            return FakeResponse()
+    monkeypatch.setattr(main.httpx,'AsyncClient',FakeClient)
+    r=client.post('/api/ai/generate',json={'prompt':'test','count':1,'exam':'A','domain':'生成AI','kinds':['mc']})
+    assert r.status_code==200
+    assert r.json()['questions'][0]['answer']=='B'
