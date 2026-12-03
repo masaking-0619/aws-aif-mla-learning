@@ -85,6 +85,8 @@ def test_full_legacy_seed_inventory():
     integrated=[q for q in data['questions'] if q['source']=='legacy-integrated']
     assert len(integrated)==65
     assert sum(not q.get('pilot',False) for q in integrated)==50
+    scored_domains={d:sum(1 for q in integrated if not q.get('pilot',False) and q['domain']==d) for d in ['機械学習','生成AI','AWS AI','責任あるAI','ガバナンス']}
+    assert list(scored_domains.values())==[10,12,14,7,7]
     assert all(q.get('approved') is True for q in data['questions'])
 
 def test_external_import_stays_unapproved_and_edit_requires_reapproval():
