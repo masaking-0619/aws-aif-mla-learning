@@ -90,7 +90,7 @@ export default function App(){
   async function beginSession(mode:string,list:Question[],config:any,fb:boolean){
     if(!list.length){notify("出題できる問題がありません。条件を変えてください。");return}
     try{
-      const s=await request<any>("/sessions",{method:"POST",body:JSON.stringify({mode,exam:mode==="integrated"?"A":exam,config,question_ids:list.map(q=>q.id)})});
+      const s=await request<any>("/sessions",{method:"POST",body:JSON.stringify({mode,exam:config.exam||(mode==="integrated"?"A":exam),config,question_ids:list.map(q=>q.id)})});
       setSessionId(s.id);setQuiz(list);setQuizMode(mode);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);setRecords([]);setResultView(null);setFeedbackEnabled(fb);setPage("quiz");
     }catch(e:any){notify("演習を開始できません: "+e.message)}
   }
@@ -125,9 +125,9 @@ export default function App(){
     try{const pool=await makePool(exam,domain);const selected=shuffle(pool.filter(q=>q.approved));await beginSession("endless",selected,{endless:true,domain},true)}
     catch(e:any){notify(e.message)}
   }
-  async function startReview(){
-    const selected=shuffle(due.filter(q=>exam==="all"||q.exam===exam)).slice(0,count);
-    await beginSession("review",selected,{reviewQueue:true,count:selected.length},true);
+  async function startReview(e:string=exam){
+    const selected=shuffle(due.filter(q=>e==="all"||q.exam===e)).slice(0,count);
+    await beginSession("review",selected,{reviewQueue:true,count:selected.length,exam:e},true);
   }
   function answerComplete(q:Question,a:any){
     if(q.kind==="ordering")return Array.isArray(a)&&a.length===q.structure.items.length;
@@ -276,7 +276,7 @@ export default function App(){
         {page==="dashboard"&&<><div className="hero"><div><span className="eyebrow">YOUR LEARNING, YOUR PACE</span><h2>AWS AIF 合格に向けて。</h2><p>問題を解き、間違いを記録し、理解度に合わせて復習。MLAのデータも保持できます。</p><button className="primary" onClick={()=>go("practice")}>学習を始める →</button></div><div className="heroicon">AIF<span>01</span></div></div>
           <section className="metrics"><article><small>登録問題</small><strong>{stats.questions}</strong><em>承認済み {stats.approved||0}</em></article><article><small>累計解答</small><strong>{stats.attempts}</strong><em>{stats.correct}問正解</em></article><article><small>正答率</small><strong>{stats.accuracy}%</strong><em>全期間</em></article><article><small>復習待ち</small><strong>{dueCount}</strong><em>今すぐ復習できる問題</em></article></section>
           <div className="quick-grid"><button className="quick" onClick={()=>go("practice")}><b>範囲別演習</b><span>分野を選んで弱点を補強</span></button><button className="quick" onClick={()=>go("mock")}><b>模擬試験</b><span>50問・100問の試験形式</span></button><button className="quick" onClick={()=>go("integrated")}><b>統合模擬試験</b><span>分野配分を意識した65問＋調査問題</span></button><button className="quick" onClick={()=>go("endless")}><b>無限連鎖</b><span>止めるまで演習を継続</span></button></div>
-          <div className="columns"><section className="panel"><h3>今日の復習</h3><p>{dueCount}問が復習対象です。正解が続くほど間隔を延ばし、間違えた問題は短い間隔で再出題します。</p><button className="primary" onClick={()=>{setExam("A");startReview()}}>復習を開始</button></section><section className="panel"><h3>データの安全性</h3><p>旧版データの移行状態: {legacy.imported?"移行データあり":"未取り込み"}。元データはアーカイブにも保持されます。</p><button onClick={()=>go("import")}>データを取り込む</button></section></div>
+          <div className="columns"><section className="panel"><h3>今日の復習</h3><p>{dueCount}問が復習対象です。正解が続くほど間隔を延ばし、間違えた問題は短い間隔で再出題します。</p><button className="primary" onClick={()=>{setExam("A");startReview("A")}}>復習を開始</button></section><section className="panel"><h3>データの安全性</h3><p>旧版データの移行状態: {legacy.imported?"移行データあり":"未取り込み"}。元データはアーカイブにも保持されます。</p><button onClick={()=>go("import")}>データを取り込む</button></section></div>
         </>}
         {page==="practice"&&<section className="panel form"><h3>範囲別演習</h3><p>用語集から「用語→説明」「説明→用語」の2方向の問題を生成し、承認済みのオリジナル問題と組み合わせます。</p><label>試験<select value={exam} onChange={e=>{setExam(e.target.value);setDomain("すべて")}}><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="all">AIF + MLA</option></select></label><label>分野<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><label>出題元<select value={practiceSource} onChange={e=>setPracticeSource(e.target.value)}><option value="all">用語＋オリジナル</option><option value="terms">用語から生成した問題</option><option value="original">オリジナル問題のみ</option></select></label><label>出題数<select value={count} onChange={e=>setCount(+e.target.value)}>{[10,20,30,50,100].map(n=><option key={n} value={n}>{n}問</option>)}</select></label><button className="primary" onClick={startPractice}>範囲別演習を開始</button></section>}
         {page==="mock"&&<section className="panel form"><h3>模擬試験</h3><p>本番を想定し、最後にまとめて採点するモードも選べます。</p><label>試験<select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="all">AIF + MLA</option></select></label><label>出題範囲<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><label>問題数<select value={count} onChange={e=>setCount(+e.target.value)}><option value={50}>50問</option><option value={100}>100問</option><option value={20}>20問（短縮）</option></select></label><label>出題元<select value={mockSource} onChange={e=>setMockSource(e.target.value)}><option value="all">用語＋オリジナル</option><option value="terms">用語から生成</option><option value="original">オリジナル問題のみ</option></select></label><label>採点方法<select value={feedbackEnabled?"immediate":"final"} onChange={e=>setFeedbackEnabled(e.target.value==="immediate")}><option value="immediate">1問ごとに正誤・解説を表示</option><option value="final">最後にまとめて採点</option></select></label><button className="primary" onClick={startMock}>模擬試験を開始</button></section>}
