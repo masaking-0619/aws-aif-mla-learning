@@ -17,7 +17,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\start-windows.ps1
 ```
 
-手動で起動する場合は以下の手順です。
+手動で起動する場合は以下の手順です。手動起動では `.env` は自動読込されないため、AI機能を使う場合は `uvicorn` を実行する同じPowerShellで `AI_API_KEY` / `AI_PROVIDER` / `AI_MODEL` / `AI_BASE_URL` を環境変数として設定してください。
 
 ### 1. バックエンド（PowerShell）
 ```powershell
