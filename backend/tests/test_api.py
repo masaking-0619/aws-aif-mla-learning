@@ -81,6 +81,10 @@ def test_full_legacy_seed_inventory():
     kinds={q.get('kind','mc') for q in data['questions']}
     assert {'mc','ordering','matching','case'} <= kinds
     assert sum(bool(q.get('pilot')) for q in data['questions'])==15
+    assert sum(bool(q.get('integrated_pilot')) for q in data['questions'])==30
+    integrated=[q for q in data['questions'] if q['source']=='legacy-integrated']
+    assert len(integrated)==65
+    assert sum(not q.get('pilot',False) for q in integrated)==50
     assert all(q.get('approved') is True for q in data['questions'])
 
 def test_external_import_stays_unapproved_and_edit_requires_reapproval():
