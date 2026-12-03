@@ -117,6 +117,10 @@ class AttemptIn(BaseModel):
 class ImportIn(BaseModel):
     questions: list[QuestionIn]
 
+def unpack_answer(value: str):
+    try: return json.loads(value)
+    except (ValueError,TypeError): return value
+
 def pack(q: Question):
     return {"id":q.id,"exam":q.exam,"domain":q.domain,"topic":q.topic,"prompt":q.prompt,
             "options":json.loads(q.options),"answer":q.answer,"explanation":q.explanation,
@@ -375,7 +379,7 @@ def list_history(limit: int = 100):
         out=[]
         for a in rows:
             q=s.get(Question,a.question_id)
-            out.append({"question":pack(q) if q else None,"user_answer":json.loads(a.user_answer) if a.user_answer.startswith(("[","{")) else a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat(),"session_id":a.session_id})
+            out.append({"question":pack(q) if q else None,"user_answer":unpack_answer(a.user_answer),"correct":a.correct,"answered_at":a.answered_at.isoformat(),"session_id":a.session_id})
         return out
 
 @app.get("/api/backup")
