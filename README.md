@@ -10,7 +10,7 @@
 
 ## Windowsでの起動
 
-最も簡単なのは、リポジトリ直下の `start-windows.ps1` をPowerShellから実行する方法です。初回はPython仮想環境・依存関係・問題データを準備し、APIと画面を別ウィンドウで起動します。
+最も簡単なのは、リポジトリ直下の `start-windows.ps1` をPowerShellから実行する方法です。初回はPython仮想環境・依存関係・問題データを準備し、APIと画面を別ウィンドウで起動します。AI問題生成を使う場合は、先に `backend/.env.example` を `backend/.env` にコピーしてAPIキーを設定してください。`.env` はGit管理対象外で、起動スクリプトが読み込みます。
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
@@ -39,7 +39,7 @@ npm run dev
 ブラウザ: http://localhost:5173
 
 ## AI問題生成
-`backend/.env.example` を参考に、バックエンドを起動するPowerShellで環境変数を設定してください。APIキーをフロントエンドやGitHubへ登録しないでください。
+`backend/.env.example` を `backend/.env` にコピーし、`AI_API_KEY` を自分のプロバイダーキーに置き換えてください。APIキーをフロントエンドやGitHubへ登録しないでください。`.env` は `.gitignore` で除外されています。
 ```powershell
 $env:AI_API_KEY="あなたのAPIキー"
 $env:AI_MODEL="gpt-4o-mini"
