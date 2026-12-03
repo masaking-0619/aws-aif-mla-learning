@@ -1,0 +1,1595 @@
+{
+  "version": 1,
+  "source": "legacy-main-html",
+  "terms": [
+    {
+      "id": "legacy-term-0",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "教師あり学習",
+      "definition": "正解ラベル付きデータで学習し、予測する手法"
+    },
+    {
+      "id": "legacy-term-1",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "教師なし学習",
+      "definition": "正解ラベルなしで、データの構造やグループを見つける学習"
+    },
+    {
+      "id": "legacy-term-2",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "分類",
+      "definition": "データを離散的なカテゴリ(犬か猫か等)に分ける手法"
+    },
+    {
+      "id": "legacy-term-3",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "回帰",
+      "definition": "データから連続的な数値を予測する手法"
+    },
+    {
+      "id": "legacy-term-4",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "クラスタリング",
+      "definition": "類似したデータをグループ化する手法"
+    },
+    {
+      "id": "legacy-term-5",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "次元削減",
+      "definition": "重要な特徴を保ちつつ情報を圧縮する手法"
+    },
+    {
+      "id": "legacy-term-6",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "深層学習",
+      "definition": "多層のニューラルネットワークで特徴を段階的に抽出する技術"
+    },
+    {
+      "id": "legacy-term-7",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "ニューラルネットワーク",
+      "definition": "入力層・隠れ層・出力層からなる、脳を模したモデル"
+    },
+    {
+      "id": "legacy-term-8",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "決定木",
+      "definition": "特徴量のしきい値で分岐しながら予測するモデル"
+    },
+    {
+      "id": "legacy-term-9",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "SVM",
+      "definition": "クラス間のマージン最大化で識別する。高次元・少量データにも強い"
+    },
+    {
+      "id": "legacy-term-10",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "ロジスティック回帰",
+      "definition": "確率出力が得られ、係数から特徴の効き方を解釈できる分類モデル"
+    },
+    {
+      "id": "legacy-term-11",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "エポック",
+      "definition": "学習データ全体を何周学習させたかの回数"
+    },
+    {
+      "id": "legacy-term-12",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "特徴エンジニアリング",
+      "definition": "欠損補完・データ変換・新特徴の作成など、学習に有益な特徴を作る工程"
+    },
+    {
+      "id": "legacy-term-13",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "データリーク",
+      "definition": "学習データに、本来知るべきでない将来の情報が紛れ込む不具合"
+    },
+    {
+      "id": "legacy-term-14",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "クラス不均衡",
+      "definition": "特定クラスのデータ数が他に比べて極端に偏っている状態"
+    },
+    {
+      "id": "legacy-term-15",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "EDA",
+      "definition": "モデル化の前にデータの中身を知るための探索的データ分析"
+    },
+    {
+      "id": "legacy-term-16",
+      "exam": "A",
+      "domain": "機械学習",
+      "term": "ブラックボックス問題",
+      "definition": "深層学習で、なぜその判断に至ったかを説明しにくいこと"
+    },
+    {
+      "id": "legacy-term-17",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "F1スコア",
+      "definition": "適合率と再現率の調和平均。不均衡データの評価に適する"
+    },
+    {
+      "id": "legacy-term-18",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "混同行列",
+      "definition": "予測と正解を比べた表(TP・TN・FP・FN)"
+    },
+    {
+      "id": "legacy-term-19",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "BLEU",
+      "definition": "機械翻訳の品質を、生成文と参照文の一致度で数値化する指標"
+    },
+    {
+      "id": "legacy-term-20",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "ROUGE",
+      "definition": "要約で、重要な情報がどの程度保持されたかを評価する指標"
+    },
+    {
+      "id": "legacy-term-21",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "BERTScore",
+      "definition": "文の意味的な類似性を評価し、表現の多様性を許容できる指標"
+    },
+    {
+      "id": "legacy-term-22",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "AHT",
+      "definition": "問い合わせの受付から完了までの平均時間"
+    },
+    {
+      "id": "legacy-term-23",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "ARPU",
+      "definition": "特定期間における、ユーザー1人あたりの平均収益"
+    },
+    {
+      "id": "legacy-term-24",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "CLV(顧客生涯価値)",
+      "definition": "顧客が利用期間中にもたらす収益の合計"
+    },
+    {
+      "id": "legacy-term-25",
+      "exam": "A",
+      "domain": "評価指標",
+      "term": "コンバージョン率",
+      "definition": "推奨された商品を顧客が購入した割合"
+    },
+    {
+      "id": "legacy-term-26",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "プロンプトエンジニアリング",
+      "definition": "より良い回答を引き出すため、入力文を工夫する技術"
+    },
+    {
+      "id": "legacy-term-27",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "Few-shotプロンプティング",
+      "definition": "少数の正解例(1〜5個程度)をプロンプトに含めて示す手法"
+    },
+    {
+      "id": "legacy-term-28",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "ゼロショットプロンプト",
+      "definition": "例示を与えず、モデルにタスクを実行させる手法"
+    },
+    {
+      "id": "legacy-term-29",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "Chain-of-Thought",
+      "definition": "AIに思考過程を段階的に説明させるプロンプト技術"
+    },
+    {
+      "id": "legacy-term-30",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "温度(Temperature)",
+      "definition": "出力の多様性・ランダム性を制御するパラメータ"
+    },
+    {
+      "id": "legacy-term-31",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "RAG(検索拡張生成)",
+      "definition": "外部文書を検索し、その情報と組み合わせて回答を生成する。モデルの再学習が不要"
+    },
+    {
+      "id": "legacy-term-32",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "ファインチューニング",
+      "definition": "既存モデルを特定タスク向けに追加学習して適応させる方法"
+    },
+    {
+      "id": "legacy-term-33",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "拡散モデル",
+      "definition": "ノイズを段階的に除去して高精度な画像を生成する技術"
+    },
+    {
+      "id": "legacy-term-34",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "トランスフォーマー",
+      "definition": "文脈を理解して変換できる、自然言語処理に優れたモデルの総称"
+    },
+    {
+      "id": "legacy-term-35",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "トークナイゼーション",
+      "definition": "入力を小さな単位に分割し、モデルが処理できる形式にする処理"
+    },
+    {
+      "id": "legacy-term-36",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "埋め込み(Embedding)",
+      "definition": "テキストなどを数値ベクトルで表現する技術"
+    },
+    {
+      "id": "legacy-term-37",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "インコンテキスト学習",
+      "definition": "追加学習なしで、プロンプト内の例や会話履歴からタスクを実行する"
+    },
+    {
+      "id": "legacy-term-38",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "ジェイルブレイク",
+      "definition": "モデルの安全策を迂回して有害な出力を引き出す行為"
+    },
+    {
+      "id": "legacy-term-39",
+      "exam": "A",
+      "domain": "生成AI",
+      "term": "量子化",
+      "definition": "データサイズを削減し、スマホなどの端末でモデルを動かせるようにする技術"
+    },
+    {
+      "id": "legacy-term-40",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Bedrock",
+      "definition": "基盤モデルをAPIで利用でき、インフラ管理が不要なサービス"
+    },
+    {
+      "id": "legacy-term-41",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Guardrails for Amazon Bedrock",
+      "definition": "不適切な内容や誤情報をブロックし、出力の安全性を高める機能"
+    },
+    {
+      "id": "legacy-term-42",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Knowledge Bases for Amazon Bedrock",
+      "definition": "社内文書を取り込み、RAGの土台になる機能"
+    },
+    {
+      "id": "legacy-term-43",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Agents for Amazon Bedrock",
+      "definition": "複数ステップの業務フローを自動実行するエージェント機能"
+    },
+    {
+      "id": "legacy-term-44",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Q Business",
+      "definition": "QuickSightと統合し、会話形式でデータを可視化する"
+    },
+    {
+      "id": "legacy-term-45",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Q Developer",
+      "definition": "コード提示・依存関係の把握・OSSライセンス追跡など開発を支援"
+    },
+    {
+      "id": "legacy-term-46",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Textract",
+      "definition": "スキャン文書からテキストや重要データを抽出する"
+    },
+    {
+      "id": "legacy-term-47",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Transcribe",
+      "definition": "音声をテキストに変換する"
+    },
+    {
+      "id": "legacy-term-48",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Translate",
+      "definition": "ニューラル機械翻訳でテキストを多言語に翻訳する"
+    },
+    {
+      "id": "legacy-term-49",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Lex",
+      "definition": "音声・テキストの対話型インターフェース(チャットボット)を構築"
+    },
+    {
+      "id": "legacy-term-50",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Rekognition",
+      "definition": "画像・動画を分析し、物体や動作を検出する"
+    },
+    {
+      "id": "legacy-term-51",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Comprehend",
+      "definition": "感情分析など、テキストの自然言語処理を行うサービス"
+    },
+    {
+      "id": "legacy-term-52",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Forecast",
+      "definition": "時系列データの分析・予測に特化したサービス"
+    },
+    {
+      "id": "legacy-term-53",
+      "exam": "A",
+      "domain": "AWS AI",
+      "term": "Amazon Personalize",
+      "definition": "ユーザーの行動履歴から推薦(レコメンド)を行うサービス"
+    },
+    {
+      "id": "legacy-term-54",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "モデルカード",
+      "definition": "モデルの用途・学習データ・安全性を文書化した情報"
+    },
+    {
+      "id": "legacy-term-55",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "SageMaker Clarify",
+      "definition": "バイアス検出と、モデルの解釈性(説明責任)向上を行うツール"
+    },
+    {
+      "id": "legacy-term-56",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "説明可能性",
+      "definition": "AIがなぜその予測を出したかを、人間が理解できるよう説明する能力"
+    },
+    {
+      "id": "legacy-term-57",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "責任共有モデル",
+      "definition": "ゼロから構築するほど自社の責任が増え、既存FMを使うほど小さくなる"
+    },
+    {
+      "id": "legacy-term-58",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "AWS Config",
+      "definition": "リソース設定を継続的に記録・評価し、ルールから外れた変更を検知"
+    },
+    {
+      "id": "legacy-term-59",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "AWS CloudTrail",
+      "definition": "誰がいつどのAPIを呼んだかの操作証跡(監査ログ)を残す"
+    },
+    {
+      "id": "legacy-term-60",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "AWS Artifact",
+      "definition": "コンプライアンス文書や監査レポートを取得・管理するハブ"
+    },
+    {
+      "id": "legacy-term-61",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "AWS PrivateLink",
+      "definition": "インターネットを経由せず、他VPC・アカウントと私設接続できる"
+    },
+    {
+      "id": "legacy-term-62",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "AWS Trusted Advisor",
+      "definition": "セキュリティ・性能・コスト最適化のベストプラクティスを推奨"
+    },
+    {
+      "id": "legacy-term-63",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "term": "Amazon CloudWatch",
+      "definition": "モニタリングとログ分析のサービス(ベストプラクティス推奨はしない)"
+    },
+    {
+      "id": "legacy-term-64",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "スクリプトモード",
+      "definition": "組み込みフレームワーク上で、独自の学習スクリプトをそのまま実行できる"
+    },
+    {
+      "id": "legacy-term-65",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Processing",
+      "definition": "前処理やETLジョブ向け。学習ジョブの主用途には非効率"
+    },
+    {
+      "id": "legacy-term-66",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker JumpStart",
+      "definition": "事前学習済みモデルを手軽に使える。独自の前処理・構造には柔軟性が不足"
+    },
+    {
+      "id": "legacy-term-67",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Pipelines",
+      "definition": "データ準備からデプロイまでをDAGで自動化する、MLOps向けのCI/CDサービス"
+    },
+    {
+      "id": "legacy-term-68",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Debugger",
+      "definition": "学習の内部状態を分析するツール"
+    },
+    {
+      "id": "legacy-term-69",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Data Wrangler",
+      "definition": "ML用のデータ準備を、視覚的なインターフェースで効率化する"
+    },
+    {
+      "id": "legacy-term-70",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Ground Truth",
+      "definition": "教師データ作成のための、データラベリングサービス"
+    },
+    {
+      "id": "legacy-term-71",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Model Monitor",
+      "definition": "本番モデルを監視し、精度低下やデータのドリフトを自動検知する"
+    },
+    {
+      "id": "legacy-term-72",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Neo",
+      "definition": "学習済みモデルを対象ハードウェア向けに最適化(コンパイル)し、高速化・軽量化"
+    },
+    {
+      "id": "legacy-term-73",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Autopilot",
+      "definition": "機械学習のプロセス全体を自動化するAutoML機能"
+    },
+    {
+      "id": "legacy-term-74",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "Inference Recommender",
+      "definition": "最もコスト効率の良いインスタンスタイプを自動検証して提案する"
+    },
+    {
+      "id": "legacy-term-75",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "マルチモデルエンドポイント",
+      "definition": "複数モデルを1つのエンドポイントで効率的に管理し、コストを抑える"
+    },
+    {
+      "id": "legacy-term-76",
+      "exam": "M",
+      "domain": "SageMaker",
+      "term": "SageMaker Feature Store",
+      "definition": "特徴量を保存・共有・管理。オフラインは学習用、オンラインはリアルタイム推論用"
+    },
+    {
+      "id": "legacy-term-77",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "AWS Glue",
+      "definition": "サーバーレスのデータ統合・ETLサービス"
+    },
+    {
+      "id": "legacy-term-78",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "AWS Glue DataBrew",
+      "definition": "コードを書かずにデータを視覚的にクリーニング・加工できる"
+    },
+    {
+      "id": "legacy-term-79",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Amazon Athena",
+      "definition": "S3上のデータに標準SQLで直接クエリできる、サーバーレス分析サービス"
+    },
+    {
+      "id": "legacy-term-80",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Redshift Spectrum",
+      "definition": "ロードせずに、S3上の大量データへ直接SQLクエリを実行できる機能"
+    },
+    {
+      "id": "legacy-term-81",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Kinesis Data Streams",
+      "definition": "大量のストリーミングデータをリアルタイムに収集・処理・保存する"
+    },
+    {
+      "id": "legacy-term-82",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Amazon SQS",
+      "definition": "コンポーネント間でメッセージを交換し、処理を非同期化するキューサービス"
+    },
+    {
+      "id": "legacy-term-83",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Amazon EventBridge",
+      "definition": "イベントを多様なソースからターゲットへルーティングする、サーバーレスのイベントバス"
+    },
+    {
+      "id": "legacy-term-84",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Amazon EMR",
+      "definition": "Apache Sparkなどで大規模データを分散処理するサービス"
+    },
+    {
+      "id": "legacy-term-85",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "FSx for Lustre",
+      "definition": "超高性能な並列ファイルシステムを、フルマネージドで提供する"
+    },
+    {
+      "id": "legacy-term-86",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Pipeモード",
+      "definition": "S3の大量データを逐次ストリーミングで読み込み、ローカル容量を抑えて学習を高速化"
+    },
+    {
+      "id": "legacy-term-87",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "Fileモード",
+      "definition": "学習前にS3のデータを全てローカルストレージへコピーする、標準的な入力方式"
+    },
+    {
+      "id": "legacy-term-88",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "S3 Intelligent-Tiering",
+      "definition": "アクセスパターンを監視し、最適な階層へ自動移動するストレージクラス"
+    },
+    {
+      "id": "legacy-term-89",
+      "exam": "M",
+      "domain": "データ基盤",
+      "term": "S3 One Zone-IA",
+      "definition": "単一AZのみに保存し、低頻度アクセス向けにコストを抑えたストレージクラス"
+    },
+    {
+      "id": "legacy-term-90",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "XGBoost",
+      "definition": "勾配ブースティング決定木を高速・高精度化したライブラリ。分類・回帰に強い"
+    },
+    {
+      "id": "legacy-term-91",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "K-means",
+      "definition": "ラベルなしデータを特徴に基づいて自動でグループ分けするクラスタリング"
+    },
+    {
+      "id": "legacy-term-92",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "PCA(主成分分析)",
+      "definition": "多数の変数を、情報をなるべく残しつつ少数の主成分へ要約する手法"
+    },
+    {
+      "id": "legacy-term-93",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "L1正則化(Lasso)",
+      "definition": "過学習を防ぎつつ、特徴選択も行える手法"
+    },
+    {
+      "id": "legacy-term-94",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "Zスコア正規化",
+      "definition": "平均0・標準偏差1になるようにデータを標準化する手法"
+    },
+    {
+      "id": "legacy-term-95",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "過学習",
+      "definition": "学習データには高精度だが、未知データでは精度が大きく下がる現象"
+    },
+    {
+      "id": "legacy-term-96",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "データオーグメンテーション",
+      "definition": "既存データを加工して疑似的に増やし、過学習を抑える手法"
+    },
+    {
+      "id": "legacy-term-97",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "バリアンス",
+      "definition": "学習データの小さな変動に、モデルがどれだけ敏感に反応するか"
+    },
+    {
+      "id": "legacy-term-98",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "バイアス(モデルの偏り)",
+      "definition": "予測値の平均と、実際の正解値との「ズレ」"
+    },
+    {
+      "id": "legacy-term-99",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "スタッキング",
+      "definition": "各モデルの予測をメタモデルで統合し、弱点を補って精度を高める手法"
+    },
+    {
+      "id": "legacy-term-100",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "AUC-ROC",
+      "definition": "二値分類モデルがポジティブとネガティブをどれだけ識別できるかを測る指標"
+    },
+    {
+      "id": "legacy-term-101",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "RMSE",
+      "definition": "回帰モデル用の誤差指標。2クラス分類の評価には不向き"
+    },
+    {
+      "id": "legacy-term-102",
+      "exam": "M",
+      "domain": "手法・指標",
+      "term": "ハイパーパラメータ",
+      "definition": "学習の開始前に、人間が明示的に設定する外部パラメータ"
+    },
+    {
+      "id": "legacy-term-103",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "カナリアデプロイ",
+      "definition": "一部のトラフィックだけ先に新版へ流し、検証しながら段階的に展開する戦略"
+    },
+    {
+      "id": "legacy-term-104",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "ブルー/グリーン方式",
+      "definition": "同一の2環境を用意し、切り替えで一気に移行する。ロールバックも容易"
+    },
+    {
+      "id": "legacy-term-105",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "EC2 P3インスタンス",
+      "definition": "NVIDIA V100 GPU搭載。ディープラーニングの学習向け"
+    },
+    {
+      "id": "legacy-term-106",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "EC2 G4インスタンス",
+      "definition": "GPU搭載で、推論やグラフィックス向けにコスパが良い"
+    },
+    {
+      "id": "legacy-term-107",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "EC2 R6gインスタンス",
+      "definition": "Graviton2を採用した、メモリ最適化インスタンス"
+    },
+    {
+      "id": "legacy-term-108",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "AWS Compute Optimizer",
+      "definition": "MLでリソース構成を分析し、コスト削減と性能向上の推奨を提示する"
+    },
+    {
+      "id": "legacy-term-109",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "AWS Step Functions",
+      "definition": "複数のAWSサービスを組み合わせる、サーバーレスのワークフロー調整役"
+    },
+    {
+      "id": "legacy-term-110",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "CloudWatch Alarms",
+      "definition": "メトリクスがしきい値を超えたら、自動でアクションを実行する"
+    },
+    {
+      "id": "legacy-term-111",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "AssumeRole",
+      "definition": "IAMで、特定ロールの権限を一時的に引き受ける仕組み"
+    },
+    {
+      "id": "legacy-term-112",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "Parameter Store",
+      "definition": "設定データや機密情報を、階層型で安全に一元管理する"
+    },
+    {
+      "id": "legacy-term-113",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "Amazon EKS",
+      "definition": "AWS上でKubernetesを簡単に実行できるマネージドサービス"
+    },
+    {
+      "id": "legacy-term-114",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "term": "Amazon CodeGuru",
+      "definition": "MLでコードの静的レビューと実行時の性能分析を自動化する"
+    }
+  ],
+  "questions": [
+    {
+      "id": "legacy-oq-0",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "ECサイトが、過去の購入履歴から来月の売上金額を予測したい。適切な手法はどれですか。",
+      "answer": "回帰",
+      "options": [
+        "回帰",
+        "分類",
+        "クラスタリング",
+        "次元削減"
+      ],
+      "explanation": "売上のような連続した数値の予測には回帰を使う。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-1",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "顧客データに正解ラベルがなく、似た行動の顧客をグループ分けしたい。向いている方法はどれですか。",
+      "answer": "教師なし学習(クラスタリング)",
+      "options": [
+        "教師なし学習(クラスタリング)",
+        "教師あり学習による分類",
+        "回帰分析",
+        "決定木による数値予測"
+      ],
+      "explanation": "正解ラベルなしでデータ構造やグループを見つけるのが教師なし学習。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-2",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "メールを「迷惑メール」か「通常メール」に振り分けるタスクに当たるのはどれですか。",
+      "answer": "分類",
+      "options": [
+        "分類",
+        "回帰",
+        "次元削減",
+        "クラスタリング"
+      ],
+      "explanation": "離散的なラベルを予測する手法が分類。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-3",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "学習データに本来知るべきでない将来の情報が混ざり、本番で精度が出ない問題を何と呼びますか。",
+      "answer": "データリーク",
+      "options": [
+        "データリーク",
+        "クラス不均衡",
+        "ブラックボックス問題",
+        "エポック不足"
+      ],
+      "explanation": "将来情報の混入がデータリーク。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-4",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "不正取引の検知で、不正データが全体のごく一部しかない。このようなデータの偏りを何と言いますか。",
+      "answer": "クラス不均衡",
+      "options": [
+        "クラス不均衡",
+        "データリーク",
+        "特徴量の欠損",
+        "説明可能性の低下"
+      ],
+      "explanation": "特定クラスの件数が極端に少ない状態。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-5",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "深層学習モデルが、なぜその判断をしたのか人間に説明しにくい問題を指す言葉はどれですか。",
+      "answer": "ブラックボックス問題",
+      "options": [
+        "ブラックボックス問題",
+        "クラス不均衡",
+        "データリーク",
+        "過学習"
+      ],
+      "explanation": "判断理由が見えにくい問題。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-6",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "モデルを作る前に、データの中身や傾向を把握するために行う作業はどれですか。",
+      "answer": "探索的データ分析(EDA)",
+      "options": [
+        "探索的データ分析(EDA)",
+        "ハイパーパラメータ調整",
+        "モデルのデプロイ",
+        "量子化"
+      ],
+      "explanation": "EDAはモデル化前にデータを知る工程。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-7",
+      "exam": "A",
+      "domain": "機械学習",
+      "prompt": "機械学習プロジェクトの進め方として、正しい順序はどれですか。",
+      "answer": "問題定義→データ収集→前処理→モデル構築・学習→評価→デプロイ",
+      "options": [
+        "問題定義→データ収集→前処理→モデル構築・学習→評価→デプロイ",
+        "データ収集→デプロイ→問題定義→前処理→評価→学習",
+        "前処理→問題定義→評価→学習→データ収集→デプロイ",
+        "モデル構築→問題定義→デプロイ→データ収集→前処理→評価"
+      ],
+      "explanation": "まず問題を定義し、最後にデプロイする。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-8",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "不均衡なデータで、適合率と再現率のバランスを1つの数値で見たい。使う指標はどれですか。",
+      "answer": "F1スコア",
+      "options": [
+        "F1スコア",
+        "RMSE",
+        "BLEU",
+        "ARPU"
+      ],
+      "explanation": "F1は適合率と再現率の調和平均。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-9",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "機械翻訳の出力が、参照訳とどれだけ一致するかを測る指標はどれですか。",
+      "answer": "BLEU",
+      "options": [
+        "BLEU",
+        "ROUGE",
+        "F1スコア",
+        "AHT"
+      ],
+      "explanation": "BLEUは翻訳品質の評価に使う。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-10",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "長い文書を要約するAIが、重要な情報をどの程度残せているかを評価したい。適切な指標はどれですか。",
+      "answer": "ROUGE",
+      "options": [
+        "ROUGE",
+        "BLEU",
+        "混同行列",
+        "CLV"
+      ],
+      "explanation": "ROUGEは要約タスクの評価に使う。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-11",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "表現が違っても、意味が近い文を高く評価したい。向いている指標はどれですか。",
+      "answer": "BERTScore",
+      "options": [
+        "BERTScore",
+        "ROUGE",
+        "AHT",
+        "ARPU"
+      ],
+      "explanation": "BERTScoreは意味的な類似性を評価できる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-12",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "コールセンターで、問い合わせの受付から完了までの平均時間を表す指標はどれですか。",
+      "answer": "AHT",
+      "options": [
+        "AHT",
+        "ARPU",
+        "CLV",
+        "コンバージョン率"
+      ],
+      "explanation": "AHTは平均処理時間。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-13",
+      "exam": "A",
+      "domain": "評価指標",
+      "prompt": "異常の見逃しが重大な被害につながるため、見逃しを減らすことを優先したい。重視する指標はどれですか。",
+      "answer": "再現率(Recall)",
+      "options": [
+        "再現率(Recall)",
+        "適合率(Precision)",
+        "AHT",
+        "ARPU"
+      ],
+      "explanation": "再現率は見つけたい対象をどれだけ拾えたかの割合。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-14",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "プロンプトの中に、数個の回答例を含めてAIに示す手法を何と呼びますか。",
+      "answer": "Few-shotプロンプティング",
+      "options": [
+        "Few-shotプロンプティング",
+        "ゼロショットプロンプト",
+        "ファインチューニング",
+        "量子化"
+      ],
+      "explanation": "例を少数示すのがFew-shot。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-15",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "複雑な計算問題で、AIに途中の考え方を順に説明させて精度を上げる手法はどれですか。",
+      "answer": "Chain-of-Thought",
+      "options": [
+        "Chain-of-Thought",
+        "ゼロショットプロンプト",
+        "ジェイルブレイク",
+        "トークナイゼーション"
+      ],
+      "explanation": "段階的に推論させる技術。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-16",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "生成AIの出力の多様性やランダム性を調整するパラメータはどれですか。",
+      "answer": "温度(Temperature)",
+      "options": [
+        "温度(Temperature)",
+        "エポック",
+        "混同行列",
+        "BLEU"
+      ],
+      "explanation": "温度が高いほど出力が多様になる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-17",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "モデルを再学習せずに、最新の社内文書を根拠に回答させたい。適した仕組みはどれですか。",
+      "answer": "RAG(検索拡張生成)",
+      "options": [
+        "RAG(検索拡張生成)",
+        "ファインチューニング",
+        "量子化",
+        "ジェイルブレイク"
+      ],
+      "explanation": "外部文書を検索して回答に組み合わせる。再学習は不要。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-18",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "特定の業務に合わせて、既存のモデルに追加で学習させる方法はどれですか。",
+      "answer": "ファインチューニング",
+      "options": [
+        "ファインチューニング",
+        "RAG",
+        "ゼロショットプロンプト",
+        "トークナイゼーション"
+      ],
+      "explanation": "既存モデルを特定タスク向けに適応させる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-19",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "ノイズを少しずつ取り除きながら、画像を生成する技術はどれですか。",
+      "answer": "拡散モデル",
+      "options": [
+        "拡散モデル",
+        "SVM",
+        "決定木",
+        "クラスタリング"
+      ],
+      "explanation": "画像生成の最先端技術。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-20",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "テキストを数値のベクトルで表し、意味の近さを計算できるようにする技術はどれですか。",
+      "answer": "埋め込み(Embedding)",
+      "options": [
+        "埋め込み(Embedding)",
+        "量子化",
+        "ジェイルブレイク",
+        "混同行列"
+      ],
+      "explanation": "文章を数値ベクトルに変換する。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-21",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "モデルの安全策をすり抜けて、有害な出力を引き出そうとする行為を何と呼びますか。",
+      "answer": "ジェイルブレイク",
+      "options": [
+        "ジェイルブレイク",
+        "ファインチューニング",
+        "量子化",
+        "Few-shot学習"
+      ],
+      "explanation": "安全策の迂回がジェイルブレイク。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-22",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "スマートフォンなどの端末でモデルを動かすため、データサイズを小さくする技術はどれですか。",
+      "answer": "量子化",
+      "options": [
+        "量子化",
+        "拡散モデル",
+        "RAG",
+        "Chain-of-Thought"
+      ],
+      "explanation": "サイズ削減により端末上で動かせる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-23",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "追加学習を行わず、会話履歴や例をプロンプトに入れるだけでタスクをこなす能力を何と呼びますか。",
+      "answer": "インコンテキスト学習",
+      "options": [
+        "インコンテキスト学習",
+        "ファインチューニング",
+        "量子化",
+        "データリーク"
+      ],
+      "explanation": "再学習のコストを抑えられる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-24",
+      "exam": "A",
+      "domain": "生成AI",
+      "prompt": "学生の提出物を要約するツールで、入力された情報をすべて要約に反映させたい。重要な設定はどれですか。",
+      "answer": "テキスト入力の最大長設定",
+      "options": [
+        "テキスト入力の最大長設定",
+        "温度の引き上げ",
+        "出力言語の固定",
+        "エポック数の増加"
+      ],
+      "explanation": "入力が上限を超えると情報が欠けるため。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-25",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "基盤モデルをAPIで利用でき、インフラ管理が不要なAWSサービスはどれですか。",
+      "answer": "Amazon Bedrock",
+      "options": [
+        "Amazon Bedrock",
+        "Amazon Textract",
+        "AWS Config",
+        "Amazon Forecast"
+      ],
+      "explanation": "BedrockはAPI利用、SageMakerは開発向け。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-26",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "チャットボットが不適切な内容や誤情報を出さないよう、出力を制御する機能はどれですか。",
+      "answer": "Guardrails for Amazon Bedrock",
+      "options": [
+        "Guardrails for Amazon Bedrock",
+        "Amazon Textract",
+        "AWS CloudTrail",
+        "Amazon Translate"
+      ],
+      "explanation": "不適切な内容をブロックし、出力の安全性を高める。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-27",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "小売業者のAIサポートで、商品検索、注文変更、配送確認を順に処理させたい。役立つ機能はどれですか。",
+      "answer": "Agents for Amazon Bedrock",
+      "options": [
+        "Agents for Amazon Bedrock",
+        "Amazon Textract",
+        "Amazon Translate",
+        "Amazon Forecast"
+      ],
+      "explanation": "各ステップを一貫したフローで管理できる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-28",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "通話の録音を文字に起こし、後で感情分析に使いたい。最初に使うサービスはどれですか。",
+      "answer": "Amazon Transcribe",
+      "options": [
+        "Amazon Transcribe",
+        "Amazon Translate",
+        "Amazon Textract",
+        "Amazon Forecast"
+      ],
+      "explanation": "音声をテキストに変換するサービス。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-29",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "スキャンした請求書から、文字や重要なデータを抽出したい。適したサービスはどれですか。",
+      "answer": "Amazon Textract",
+      "options": [
+        "Amazon Textract",
+        "Amazon Transcribe",
+        "Amazon Lex",
+        "Amazon Personalize"
+      ],
+      "explanation": "スキャン文書からテキストを抽出する。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-30",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "音声やテキストで対話できるチャットボットを構築するサービスはどれですか。",
+      "answer": "Amazon Lex",
+      "options": [
+        "Amazon Lex",
+        "Amazon Textract",
+        "Amazon Forecast",
+        "AWS Artifact"
+      ],
+      "explanation": "NLUとASRを備えた対話型サービス。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-31",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "監視カメラの映像から、特定の動作や物体を検出したい。適したサービスはどれですか。",
+      "answer": "Amazon Rekognition",
+      "options": [
+        "Amazon Rekognition",
+        "Amazon Comprehend",
+        "Amazon Translate",
+        "Amazon Transcribe"
+      ],
+      "explanation": "画像・動画の分析に使う。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-32",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "過去の売上データから将来の需要を予測したい。時系列データに特化したサービスはどれですか。",
+      "answer": "Amazon Forecast",
+      "options": [
+        "Amazon Forecast",
+        "Amazon Personalize",
+        "Amazon Lex",
+        "Amazon Textract"
+      ],
+      "explanation": "ForecastはAmazonの時系列予測サービス。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-33",
+      "exam": "A",
+      "domain": "AWS AI",
+      "prompt": "ユーザーの行動履歴をもとに、商品のおすすめを表示したい。適したサービスはどれですか。",
+      "answer": "Amazon Personalize",
+      "options": [
+        "Amazon Personalize",
+        "Amazon Forecast",
+        "Amazon Rekognition",
+        "Amazon Transcribe"
+      ],
+      "explanation": "レコメンドに特化している。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-34",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "モデルの用途、学習データ、安全性を文書化したものを何と呼びますか。",
+      "answer": "モデルカード",
+      "options": [
+        "モデルカード",
+        "混同行列",
+        "プロンプトテンプレート",
+        "ベースライン"
+      ],
+      "explanation": "ガバナンスや透明性の確保に使う。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-35",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "誰がいつどのAPIを呼び出したかを、監査ログとして残すサービスはどれですか。",
+      "answer": "AWS CloudTrail",
+      "options": [
+        "AWS CloudTrail",
+        "AWS Config",
+        "AWS Artifact",
+        "Amazon CloudWatch"
+      ],
+      "explanation": "操作の証跡を残す。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-36",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "リソースの設定を継続的に記録し、ルールから外れた変更を検知するサービスはどれですか。",
+      "answer": "AWS Config",
+      "options": [
+        "AWS Config",
+        "AWS CloudTrail",
+        "AWS Artifact",
+        "AWS PrivateLink"
+      ],
+      "explanation": "設定の記録と評価が役割。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-37",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "AWSのコンプライアンス文書や監査レポートを入手できるサービスはどれですか。",
+      "answer": "AWS Artifact",
+      "options": [
+        "AWS Artifact",
+        "AWS Config",
+        "AWS CloudTrail",
+        "AWS Trusted Advisor"
+      ],
+      "explanation": "証憑を取得・管理するハブ。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-38",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "責任共有モデルで、モデルをゼロから構築・訓練する場合の自社の責任はどうなりますか。",
+      "answer": "既存の基盤モデルを使う場合より大きくなる",
+      "options": [
+        "既存の基盤モデルを使う場合より大きくなる",
+        "既存の基盤モデルを使う場合より小さくなる",
+        "AWSがすべて負う",
+        "どの場合でも変わらない"
+      ],
+      "explanation": "自社で行う範囲が広いほど責任が増える。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-39",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "prompt": "SageMakerへの接続をインターネットに出さず、他のVPCやアカウントと私設接続したい。使うサービスはどれですか。",
+      "answer": "AWS PrivateLink",
+      "options": [
+        "AWS PrivateLink",
+        "AWS Config",
+        "AWS Artifact",
+        "Amazon CloudWatch"
+      ],
+      "explanation": "インターネットを経由しない接続を実現する。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-40",
+      "exam": "M",
+      "domain": "SageMaker",
+      "prompt": "学習データがS3にあり、Dockerを自作せずに独自の学習スクリプトを実行したい。使う機能はどれですか。",
+      "answer": "スクリプトモード",
+      "options": [
+        "スクリプトモード",
+        "SageMaker JumpStart",
+        "SageMaker Processing",
+        "SageMaker Debugger"
+      ],
+      "explanation": "組み込みフレームワークで独自スクリプトを実行できる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-41",
+      "exam": "M",
+      "domain": "SageMaker",
+      "prompt": "本番モデルの精度低下やデータのドリフトを、自動で検知したい。使う機能はどれですか。",
+      "answer": "SageMaker Model Monitor",
+      "options": [
+        "SageMaker Model Monitor",
+        "SageMaker Debugger",
+        "SageMaker Ground Truth",
+        "SageMaker Neo"
+      ],
+      "explanation": "本番モデルを継続的に監視する。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-42",
+      "exam": "M",
+      "domain": "SageMaker",
+      "prompt": "教師データ作成のためのラベリング作業を効率化したい。適したサービスはどれですか。",
+      "answer": "SageMaker Ground Truth",
+      "options": [
+        "SageMaker Ground Truth",
+        "SageMaker Data Wrangler",
+        "SageMaker Neo",
+        "SageMaker Autopilot"
+      ],
+      "explanation": "データラベリングのサービス。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-43",
+      "exam": "M",
+      "domain": "データ基盤",
+      "prompt": "S3上のデータに、サーバーレスで標準SQLのクエリを実行したい。適したサービスはどれですか。",
+      "answer": "Amazon Athena",
+      "options": [
+        "Amazon Athena",
+        "Kinesis Data Streams",
+        "Amazon SQS",
+        "AWS Step Functions"
+      ],
+      "explanation": "S3のデータに直接SQLを実行できる。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-44",
+      "exam": "M",
+      "domain": "手法・指標",
+      "prompt": "二値分類モデルがポジティブとネガティブをどれだけ識別できるかを測る主要な指標はどれですか。",
+      "answer": "AUC-ROC",
+      "options": [
+        "AUC-ROC",
+        "RMSE",
+        "PCA",
+        "Zスコア正規化"
+      ],
+      "explanation": "RMSEは回帰モデル用の指標。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    },
+    {
+      "id": "legacy-oq-45",
+      "exam": "M",
+      "domain": "運用・インフラ",
+      "prompt": "新バージョンを、一部のトラフィックだけに先行して公開し、検証しながら展開する戦略はどれですか。",
+      "answer": "カナリアデプロイ",
+      "options": [
+        "カナリアデプロイ",
+        "ブルー/グリーン方式",
+        "スタッキング",
+        "データオーグメンテーション"
+      ],
+      "explanation": "段階的に展開してリスクを抑える。",
+      "source": "legacy-original",
+      "difficulty": 2,
+      "approved": true
+    }
+  ]
+}
