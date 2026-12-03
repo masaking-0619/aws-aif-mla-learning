@@ -233,11 +233,11 @@ export default function App(){
       const items=Array.isArray(obj)?obj:obj.questions||obj.items;if(!Array.isArray(items))throw new Error("questions配列がありません");
       const normalized=items.map((x:any)=>{
         let kind=x.kind||"mc",structure=x.structure||{};
-        if(x.t==="ord"){kind="ordering";structure={items:x.s||[],correct_order:(x.s||[]).map((_:any,i:number)=>i)}}
-        if(x.t==="mat"){kind="matching";structure={pairs:(x.p||[]).map((p:any)=>Array.isArray(p)?{left:p[0],right:p[1]}:p)}}
-        if(x.t==="case"){kind="case";structure={scenario:x.sc,subquestions:(x.qs||[]).map((y:any)=>({prompt:y.prompt||y.q,options:y.options||(y.w?[y.answer||y.a,...y.w]:[]),answer:y.answer||y.a,explanation:y.explanation||y.x||""}))}}
+        if(x.t==="ord"||x.t==="o"){kind="ordering";structure={items:x.s||[],correct_order:(x.s||[]).map((_:any,i:number)=>i)}}
+        if(x.t==="mat"||x.t==="m"){kind="matching";structure={pairs:(x.p||[]).map((p:any)=>Array.isArray(p)?{left:p[0],right:p[1]}:p)}}
+        if(x.t==="case"||(x.qs&&x.sc)){kind="case";structure={scenario:x.sc||x.structure?.scenario,subquestions:(x.qs||x.structure?.subquestions||[]).map((y:any)=>({prompt:y.prompt||y.q,options:y.options||(y.w?[y.answer||y.a,...y.w]:[]),answer:y.answer||y.a,explanation:y.explanation||y.x||"",unscored:!!y.u}))}}
         const options=x.options||(x.w?[x.answer||x.a,...x.w]:[]);
-        return {...x,exam:x.exam||"A",domain:x.domain||x.category||"",topic:x.topic||"",prompt:x.prompt||x.q,options,answer:x.answer||x.a||kind,explanation:x.explanation||x.x||"",kind,structure,source:"external-ai",approved:false};
+        return {...x,exam:x.exam||"A",domain:x.domain||x.category||"",topic:x.topic||"",prompt:x.prompt||x.q,options,answer:x.answer||x.a||kind,explanation:x.explanation||x.x||"",kind,structure,source:"external-ai",approved:false,pilot:!!x.u,integrated_pilot:!!(x.h||x.u)};
       });
       const r=await request<any>("/questions/import",{method:"POST",body:JSON.stringify({questions:normalized})});
       await refresh();notify("取り込み "+r.created.length+"件 / 重複・既存 "+r.skipped_duplicates.length+"件。すべて未承認です。");
