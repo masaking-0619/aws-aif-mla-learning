@@ -32,7 +32,7 @@
 - 問題の作成・編集・削除・承認
 - 問題バンク検索・出題元フィルタ
 - ChatGPT / Claude等からのJSON取り込み（未承認）
-- サーバー側APIキーによるOpenAI互換／Anthropic Claude AI問題生成（未承認）
+- サーバー側APIキーによるOpenAI互換／Anthropic Claude AI問題生成（未承認、API呼び出しはモックテスト済み）
 - 4種類の問題形式を扱う問題データモデル
 - 完全バックアップ／重複を避ける復元
 - 旧版ブラウザデータのエクスポート補助とアーカイブAPI
@@ -43,10 +43,11 @@
 - Windows用 `start-windows.ps1`
 - GitHub Actionsによるバックエンドテスト、seed実行、フロントエンドbuild
 
-## 最新の自動テスト
-- フロントエンド TypeScript build / Vite build: 成功（2026-12-03の確認済み実行）
-- バックエンド pytest: 成功
-- seedスクリプトをCIで実行するチェックを追加。追加後の実行結果は次のCIで確認。
+## 最新の自動テスト（2026-12-03）
+- フロントエンド TypeScript / Vite build: 成功
+- バックエンド pytest: **12 passed**
+- CI内で `seed_legacy.py` を実行し、**145問・115用語の追加に成功**
+- 統合模試データの50問＋15問、分野配分10/12/14/7/7、pilot候補30件をテストで検証
 
 ## 残りの確認・改善
 - 実ブラウザでの操作確認（Chrome / Windows）
