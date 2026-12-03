@@ -16,6 +16,7 @@ async function request<T>(path:string,init?:RequestInit):Promise<T>{
   return r.json();
 }
 const shuffle=<T,>(a:T[])=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const legacyHash=(value:string)=>{let h=5381;for(let i=0;i<value.length;i++)h=((h<<5)+h+value.charCodeAt(i))|0;return (h>>>0).toString(36)};
 const domainKey=(q:Question)=>{
   const s=(q.domain+" "+q.topic+" "+q.prompt).toLowerCase();
   if(/機械学習|評価指標|データ基盤|手法・指標/.test(s))return 1;
@@ -114,10 +115,12 @@ export default function App(){
     try{
       setExam("A");const pool=await makePool("A","すべて",true);const quotas=[10,12,14,7,7],scored:Question[]=[];
       const recentIds=new Set<string>(sessions.filter(s=>s.mode==="integrated").slice(0,2).flatMap(s=>s.question_ids||[]));
+      const legacyHistory=new Set<string>(Array.isArray(legacyArchive.data?.aws_intHist)?legacyArchive.data.aws_intHist:[]);
+      const isRecent=(q:Question)=>recentIds.has(q.id)||legacyHistory.has(q.source==="glossary-generated"?"t:"+q.exam+":"+q.topic:"q:"+legacyHash(q.prompt));
       const tier=(q:Question)=>q.source==="legacy-integrated"?0:q.source==="glossary-generated"?2:1;
       const preferred=(items:Question[])=>{
-        const fresh=shuffle(items.filter(q=>!recentIds.has(q.id))).sort((a,b)=>tier(a)-tier(b));
-        const recent=shuffle(items.filter(q=>recentIds.has(q.id))).sort((a,b)=>tier(a)-tier(b));
+        const fresh=shuffle(items.filter(q=>!isRecent(q))).sort((a,b)=>tier(a)-tier(b));
+        const recent=shuffle(items.filter(q=>isRecent(q))).sort((a,b)=>tier(a)-tier(b));
         return fresh.concat(recent);
       };
       for(let k=1;k<=5;k++){
