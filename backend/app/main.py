@@ -129,3 +129,73 @@ def stats():
     with Session() as s:
         qs=list(s.scalars(select(Question))); ats=list(s.scalars(select(Attempt)))
         return {"questions":len(qs),"attempts":len(ats),"correct":sum(a.correct for a in ats),"accuracy":round(100*sum(a.correct for a in ats)/len(ats),1) if ats else 0}
+
+
+# Explicit review/approval workflow. Imported and AI-generated questions stay unapproved by default.
+from fastapi import Body
+from pydantic import BaseModel
+class ApprovalIn(BaseModel):
+    approved: bool
+@app.patch("/api/questions/{question_id}")
+def update_question(question_id: str, data: ApprovalIn):
+    with Session() as s:
+        q=s.get(Question,question_id)
+        if not q: raise HTTPException(404,"question not found")
+        q.approved=data.approved
+        s.commit()
+        return pack(q)
+
+@app.get("/api/review/due")
+def due_review(limit: int = 100):
+    now=datetime.now(timezone.utc)
+    with Session() as s:
+        rows=list(s.scalars(select(Question).where(Question.approved==True).limit(min(limit,500))))
+        out=[]
+        for q in rows:
+            r=s.get(Review,q.id)
+            if r is None or r.next_review_at.replace(tzinfo=timezone.utc)<=now:
+                out.append({**pack(q),"review":None if r is None else {"interval_days":r.interval_days,"streak":r.streak,"next_review_at":r.next_review_at.isoformat()}})
+        return out
+
+class GenerateIn(BaseModel):
+    prompt: str
+    count: int = Field(default=5, ge=1, le=20)
+    exam: str = "A"
+    domain: str = ""
+@app.post("/api/ai/generate")
+async def ai_generate(data: GenerateIn):
+    # OpenAI-compatible endpoint. Secrets stay exclusively in backend environment variables.
+    import httpx
+    api_key=os.getenv("AI_API_KEY")
+    base=os.getenv("AI_BASE_URL","https://api.openai.com/v1").rstrip("/")
+    model=os.getenv("AI_MODEL","gpt-4o-mini")
+    if not api_key:
+        raise HTTPException(503,"AI_API_KEY is not configured on the server")
+    system=("あなたはAWS認定試験の学習問題作成者です。実際の流出問題を再現せず、オリジナルの練習問題を作成してください。"
+            "正解は一つ、解説を含むJSON配列で返してください。形式: {questions:[{prompt,options,answer,explanation,domain,difficulty}]}。"
+            "AWSの現行仕様に確信がない場合はその論点を避けてください。")
+    user=f"試験:{data.exam} 分野:{data.domain} 問題数:{data.count} 要望:{data.prompt}"
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            resp=await client.post(base+"/chat/completions",headers={"Authorization":f"Bearer {api_key}"},
+                json={"model":model,"temperature":0.4,"response_format":{"type":"json_object"},
+                      "messages":[{"role":"system","content":system},{"role":"user","content":user}]})
+            resp.raise_for_status()
+            raw=resp.json()["choices"][0]["message"]["content"]
+            parsed=json.loads(raw)
+            items=parsed.get("questions",[])
+            if not isinstance(items,list) or not items: raise ValueError("questions array missing")
+            clean=[]
+            for item in items[:data.count]:
+                if not all(isinstance(item.get(k),str) and item[k].strip() for k in ("prompt","answer","explanation")): continue
+                if not isinstance(item.get("options"),list) or len(item["options"])<2: continue
+                clean.append({"exam":data.exam,"domain":item.get("domain") or data.domain,"topic":"",
+                    "prompt":item["prompt"],"options":item["options"],"answer":item["answer"],
+                    "explanation":item["explanation"],"source":"ai-generated","difficulty":int(item.get("difficulty",3)),
+                    "approved":False})
+            if not clean: raise ValueError("No valid question objects")
+            return {"questions":clean,"approved":False,"model":model}
+    except httpx.HTTPStatusError as e:
+        raise HTTPException(502,f"AI provider returned HTTP {e.response.status_code}")
+    except (ValueError,KeyError,TypeError) as e:
+        raise HTTPException(502,f"AI response could not be validated: {e}")
