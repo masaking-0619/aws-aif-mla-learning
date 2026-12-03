@@ -9,7 +9,7 @@ with Session() as s:
         if s.get(Question,x["id"]): continue
         s.add(Question(id=x["id"],exam=x["exam"],domain=x["domain"],topic="",prompt=x["prompt"],
             options=json.dumps(x["options"],ensure_ascii=False),answer=x["answer"],explanation=x["explanation"],
-            source=x["source"],difficulty=x["difficulty"],approved=True,kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False)))
+            source=x["source"],difficulty=x["difficulty"],approved=True,kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False),integrated_pilot=x.get("integrated_pilot",False)))
         added_q+=1
     for x in DATA["terms"]:
         if s.get(Glossary,x["id"]): continue
