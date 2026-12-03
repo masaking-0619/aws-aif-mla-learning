@@ -12,7 +12,7 @@ if (-not (Test-Path $VenvPython)) { py -3 -m venv (Join-Path $Backend ".venv") }
 & $VenvPython -m pip install --upgrade pip
 & $VenvPython -m pip install -r (Join-Path $Backend "requirements.txt")
 Push-Location $Backend
-& $VenvPython ".\\seed_legacy.py"
+& $VenvPython (Join-Path $Backend "seed_legacy.py")
 Pop-Location
 
 Push-Location $Frontend
