@@ -1657,7 +1657,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-1",
@@ -1679,7 +1679,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-2",
@@ -1701,7 +1701,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-3",
@@ -1733,7 +1733,7 @@
         ]
       },
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-4",
@@ -1769,7 +1769,7 @@
         ]
       },
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-5",
@@ -1791,7 +1791,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-6",
@@ -1813,7 +1813,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-7",
@@ -1835,7 +1835,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-8",
@@ -1857,7 +1857,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-9",
@@ -1879,7 +1879,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-10",
@@ -1901,7 +1901,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-11",
@@ -1933,7 +1933,7 @@
         ]
       },
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-12-case-0",
@@ -2054,7 +2054,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-14",
@@ -2076,7 +2076,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": true
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-15",
@@ -2142,7 +2142,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-18",
@@ -2164,7 +2164,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-19",
@@ -2186,7 +2186,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-20",
@@ -2208,7 +2208,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-21",
@@ -2230,7 +2230,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-22",
@@ -2252,7 +2252,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-23",
@@ -2274,7 +2274,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-24",
@@ -2296,7 +2296,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-25",
@@ -2318,7 +2318,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-26",
@@ -2340,7 +2340,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-27",
@@ -2362,7 +2362,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-28",
@@ -2384,7 +2384,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-29",
@@ -2406,7 +2406,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-30",
@@ -2428,7 +2428,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-31",
@@ -2450,7 +2450,7 @@
       "kind": "mc",
       "structure": {},
       "pilot": false,
-      "integrated_pilot": false
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-0",
