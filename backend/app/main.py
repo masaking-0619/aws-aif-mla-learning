@@ -150,6 +150,8 @@ def import_questions(data: ImportIn):
         for item in data.questions:
             qid=item.id
             if qid and s.get(Question,qid): skipped.append(qid); continue
+            try: _validate_question(item.kind,item.structure,item.options,item.answer)
+            except HTTPException: skipped.append(qid or "invalid-question"); continue
             normalized=" ".join(item.prompt.casefold().split())
             if any(" ".join(x.prompt.casefold().split())==normalized for x in s.scalars(select(Question).limit(3000))):
                 skipped.append(qid or "duplicate-prompt"); continue
@@ -257,8 +259,9 @@ async def ai_generate(data: GenerateIn):
             clean=[]
             for item in items[:data.count]:
                 if not all(isinstance(item.get(k),str) and item[k].strip() for k in ("prompt","answer","explanation")): continue
-                if not isinstance(item.get("options"),list) or len(item["options"])<2: continue
                 kind=item.get("kind","mc");structure=item.get("structure",{})
+                if kind=="mc" and (not isinstance(item.get("options"),list) or len(item["options"])<2): continue
+                if not isinstance(item.get("options",[]),list): continue
                 if kind not in data.kinds: continue
                 try: _validate_question(kind,structure,item["options"],item["answer"])
                 except HTTPException: continue
@@ -302,6 +305,11 @@ def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
             body=str(item.get("text","") if isinstance(item,dict) else item).strip()
             if body and not s.get(StudyMemo,"legacy-memo-"+str(i)):
                 s.add(StudyMemo(id="legacy-memo-"+str(i),body=body,term="",category="memo",metadata_json=json.dumps({"legacy":True,"source_item":item},ensure_ascii=False)));migrated["memos"]+=1
+            if isinstance(item,dict) and item.get("src") and body:
+                pair=re.match(r"^(.+?)(?:→|=>|:|：)\\s*(.+)$",body,re.S)
+                if pair:
+                    gid="legacy-user-term-"+hashlib.sha256(pair.group(1).strip().encode()).hexdigest()[:20]
+                    if not s.get(Glossary,gid): s.add(Glossary(id=gid,exam="A",domain="ユーザー追加",term=pair.group(1).strip(),definition=pair.group(2).strip()))
         wrong=cleaned.get("aws_wrong",{})
         if isinstance(wrong,dict):
             for term,item in wrong.items():
@@ -627,3 +635,10 @@ def delete_glossary(term_id: str):
         x=s.get(Glossary,term_id)
         if not x: raise HTTPException(404,"Term not found")
         s.delete(x);s.commit();return {"deleted":term_id}
+
+@app.get("/api/legacy/archive")
+def get_legacy_archive():
+    with Session() as s:
+        row=s.get(LegacyArchive,"legacy-browser-backup")
+        if not row: return {"imported":False,"data":{}}
+        return {"imported":True,"data":json.loads(row.payload)}
