@@ -9,7 +9,7 @@ type Question = {
 type Memo = {id:string;question_id?:string|null;term:string;body:string;category:string;metadata:any;created_at:string;updated_at:string};
 type AttemptResult = {question:Question;answer:any;correct:boolean|null;explanation?:string;unscored?:boolean};
 type Page = "dashboard"|"practice"|"mock"|"integrated"|"endless"|"quiz"|"questions"|"editor"|"import"|"glossary"|"notes"|"history"|"sessions";
-const API="http://localhost:8000/api";
+const API="http://127.0.0.1:8000/api";
 async function request<T>(path:string,init?:RequestInit):Promise<T>{
   const r=await fetch(API+path,{headers:{"Content-Type":"application/json",...(init?.headers||{})},...init});
   if(!r.ok){let message=await r.text();try{message=JSON.parse(message).detail||message}catch{}throw new Error(message)}
