@@ -100,3 +100,19 @@ def test_ai_generation_reports_missing_server_key(monkeypatch):
     monkeypatch.delenv('AI_API_KEY',raising=False)
     r=client.post('/api/ai/generate',json={'prompt':'create a practice question','count':1,'exam':'A','domain':'生成AI','kinds':['mc']})
     assert r.status_code==503
+
+def test_legacy_wrong_terms_become_due_review_items():
+    term=client.post('/api/glossary',json={'exam':'A','domain':'test','term':'Legacy review term','definition':'Legacy review definition'})
+    assert term.status_code==200
+    result=client.post('/api/legacy/import',json={
+        'aws_wrong':{'Legacy review term':{'n':3,'ok':1,'memo':'間違えた理由','last':1760000000000}},
+        'aws_memos':[{'text':'自作用語→説明','src':True}],
+        'aws_hist':['old-question-id'],'aws_intHist':['old-session-id']
+    })
+    assert result.status_code==200
+    assert result.json()['migrated']['review_questions']==2
+    due=client.get('/api/review/queue?exam=A').json()
+    assert any(x['topic']=='Legacy review term' for x in due)
+    archive=client.get('/api/legacy/archive').json()['data']
+    assert archive['aws_hist']==['old-question-id']
+    assert archive['aws_intHist']==['old-session-id']
