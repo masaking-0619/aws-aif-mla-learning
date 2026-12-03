@@ -496,6 +496,8 @@ def update_full_question(question_id: str, data: FullQuestionUpdate):
         kind=vals.get("kind",q.kind);structure=vals.get("structure",json.loads(q.structure or "{}"))
         options=vals.get("options",json.loads(q.options or "[]"));answer=vals.get("answer",q.answer)
         _validate_question(kind,structure,options,answer)
+        if any(k in vals for k in ("prompt","options","answer","explanation","kind","structure","domain","topic")) and "approved" not in vals:
+            q.approved=False
         for k,v in vals.items():
             if k=="options": q.options=json.dumps(v,ensure_ascii=False)
             elif k=="structure": q.structure=json.dumps(v,ensure_ascii=False)
