@@ -22,6 +22,6 @@ test("seeded API, range practice and core navigation", async ({ page, request })
   await expect(page.getByPlaceholder("問題文・分野・解説で検索")).toBeVisible();
 
   await page.getByRole("button", { name: "用語検索" }).click();
-  await page.getByPlaceholder("用語・説明・分野を検索").fill("RAG");
-  await expect(page.getByText("RAG", { exact: true }).first()).toBeVisible();
+  await page.getByPlaceholder("用語・説明・分野を検索").fill("教師あり学習");
+  await expect(page.getByText("教師あり学習", { exact: true }).first()).toBeVisible();
 });
