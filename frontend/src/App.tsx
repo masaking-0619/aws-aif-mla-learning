@@ -4,7 +4,7 @@ type Kind = "mc" | "ordering" | "matching" | "case";
 type Question = {
   id:string; exam:string; domain:string; topic:string; prompt:string; options:any[];
   answer:string; explanation:string; source:string; difficulty:number; approved:boolean;
-  kind:Kind; structure:any; unscored?:boolean;
+  kind:Kind; structure:any; pilot?:boolean; unscored?:boolean;
 };
 type Memo = {id:string;question_id?:string|null;term:string;body:string;category:string;metadata:any;created_at:string;updated_at:string};
 type AttemptResult = {question:Question;answer:any;correct:boolean|null;explanation?:string;unscored?:boolean};
@@ -81,9 +81,9 @@ export default function App(){
   const dueCount=due.filter(q=>exam==="all"||q.exam===exam).length;
 
   function go(p:Page){setPage(p);setError("");setResultView(null)}
-  async function makePool(e:string,d:string){
+  async function makePool(e:string,d:string,includeIntegrated=false){
     const generated=await request<Question[]>("/practice/glossary?exam="+encodeURIComponent(e)+"&domain="+encodeURIComponent(d==="すべて"?"":d),{method:"POST"});
-    const base=questions.filter(q=>q.approved&&(e==="all"||q.exam===e)&&(d==="すべて"||q.domain===d));
+    const base=questions.filter(q=>q.approved&&(includeIntegrated||q.source!=="legacy-integrated")&&(e==="all"||q.exam===e)&&(d==="すべて"||q.domain===d));
     const map=new Map<string,Question>();base.concat(generated).forEach(q=>map.set(q.id,q));
     return Array.from(map.values());
   }
@@ -112,11 +112,11 @@ export default function App(){
   }
   async function startIntegrated(){
     try{
-      setExam("A");const pool=await makePool("A","すべて");const scored:Question[]=[];const quotas=[10,12,14,7,7];
-      for(let k=1;k<=5;k++){const group=shuffle(pool.filter(q=>domainKey(q)===k&&!scored.some(x=>x.id===q.id)));scored.push(...group.slice(0,quotas[k-1]))}
+      setExam("A");const pool=await makePool("A","すべて",true);const scored:Question[]=[];const quotas=[10,12,14,7,7];
+      for(let k=1;k<=5;k++){const group=shuffle(pool.filter(q=>!q.pilot&&domainKey(q)===k&&!scored.some(x=>x.id===q.id)));scored.push(...group.slice(0,quotas[k-1]))}
       if(scored.length<65){const used=new Set(scored.map(q=>q.id));scored.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,65-scored.length))}
       if(scored.length<65){notify("統合模擬試験に必要な65問がありません。用語から問題を生成してください。現在: "+scored.length+"問");return}
-      const used=new Set(scored.map(q=>q.id));const pilots=shuffle(pool.filter(q=>!used.has(q.id))).slice(0,unscoredCount).map(q=>({...q,unscored:true}));
+      const used=new Set(scored.map(q=>q.id));const legacyPilots=shuffle(pool.filter(q=>q.pilot&&!used.has(q.id)));const fallbackPilots=shuffle(pool.filter(q=>!used.has(q.id)&&!q.pilot));const pilots=legacyPilots.concat(fallbackPilots).slice(0,unscoredCount).map(q=>({...q,unscored:true}));
       const list=shuffle(scored.slice(0,65).concat(pilots));
       await beginSession("integrated",list,{scored:65,unscored:pilots.length,domainQuota:quotas,passScore:700},feedbackEnabled);
     }catch(e:any){notify("統合模擬試験を準備できません: "+e.message)}
@@ -281,7 +281,7 @@ export default function App(){
         {page==="mock"&&<section className="panel form"><h3>模擬試験</h3><p>本番を想定し、最後にまとめて採点するモードも選べます。</p><label>試験<select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="all">AIF + MLA</option></select></label><label>出題範囲<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><label>問題数<select value={count} onChange={e=>setCount(+e.target.value)}><option value={50}>50問</option><option value={100}>100問</option><option value={20}>20問（短縮）</option></select></label><label>採点方法<select value={feedbackEnabled?"immediate":"final"} onChange={e=>setFeedbackEnabled(e.target.value==="immediate")}><option value="immediate">1問ごとに正誤・解説を表示</option><option value="final">最後にまとめて採点</option></select></label><button className="primary" onClick={startMock}>模擬試験を開始</button></section>}
         {page==="integrated"&&<section className="panel form"><h3>AIF 統合模擬試験</h3><p>旧版の出題配分を引き継ぎ、5分野の出題目標を10・12・14・7・7問（計65問）に設定。追加の調査問題は採点対象外として扱います。</p><div className="quota-grid">{["AIとMLの基礎 10","GenAIの基礎 12","基盤モデルの応用 14","責任あるAI 7","セキュリティ・ガバナンス 7"].map(x=><span key={x}>{x}</span>)}</div><label>調査問題数<select value={unscoredCount} onChange={e=>setUnscoredCount(+e.target.value)}><option value={0}>なし</option><option value={5}>5問</option><option value={10}>10問</option><option value={15}>15問</option></select></label><label>採点方法<select value={feedbackEnabled?"immediate":"final"} onChange={e=>setFeedbackEnabled(e.target.value==="immediate")}><option value="immediate">1問ごとに正誤・解説を表示</option><option value="final">最後にまとめて採点</option></select></label><button className="primary" onClick={startIntegrated}>統合模擬試験を開始</button></section>}
         {page==="endless"&&<section className="panel form"><h3>無限連鎖モード</h3><p>選択した試験・分野の承認済み問題を一巡し、順番を入れ替えて繰り返します。終了ボタンを押すまで続きます。</p><label>試験<select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option><option value="all">AIF + MLA</option></select></label><label>分野<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><button className="primary" onClick={startEndless}>無限連鎖を開始</button></section>}
-        {page==="quiz"&&current&&<section className="panel quiz"><div className="progress">{quizMode.toUpperCase()} / QUESTION {quizIndex+1} / {quiz.length}</div><div className="bar"><i style={{width:((quizIndex+1)/quiz.length*100)+"%"}}/></div><p className="tag">{current.exam==="A"?"AIF":"MLA"} / {current.domain} / {current.kind==="mc"?"4択":current.kind==="ordering"?"並べ替え":current.kind==="matching"?"組み合わせ":"ケーススタディ"} {current.unscored?" / 採点対象外":""}</p><h2>{current.prompt}</h2>
+        {page==="quiz"&&current&&<section className="panel quiz"><div className="progress">{quizMode.toUpperCase()} / QUESTION {quizIndex+1} / {quiz.length}</div><div className="bar"><i style={{width:((quizIndex+1)/quiz.length*100)+"%"}}/></div><p className="tag">{current.exam==="A"?"AIF":"MLA"} / {current.domain} / {current.kind==="mc"?"4択":current.kind==="ordering"?"並べ替え":current.kind==="matching"?"組み合わせ":"ケーススタディ"} {(current.unscored||current.pilot)?" / 採点対象外":""}</p><h2>{current.prompt}</h2>
           {renderQuestion(current,currentAnswer,setCurrentAnswer)}
           {feedback?<div className={feedbackEnabled?(feedback.correct?"good":"bad"):"neutral-feedback"}><b>{current.unscored?"調査問題":feedbackEnabled?(feedback.correct?"正解！":"不正解"):"回答を記録しました"}</b>{feedbackEnabled&&<><p>正解: {current.kind==="mc"?current.answer:current.kind==="ordering"?(current.structure.items||[]).join(" → "):current.kind==="matching"?(current.structure.pairs||[]).map((p:any)=>p.left+" ⇔ "+p.right).join(" / "):"ケース内の各設問を確認してください"}</p><p>{feedback.explanation||current.explanation}</p></>}<button className="primary" onClick={nextQuestion}>{quizIndex===quiz.length-1?"結果を見る":"次の問題へ"}</button></div>:<div className="quiz-actions"><button className="primary" disabled={!answerComplete(current,currentAnswer)} onClick={submitAnswer}>回答を確定</button>{quizMode==="endless"&&<button onClick={stopEndless}>無限連鎖を終了</button>}</div>}
         </section>}
