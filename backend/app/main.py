@@ -610,7 +610,7 @@ def list_history_full(limit: int = 200):
 def review_queue(exam: str = "A", limit: int = 200):
     now=datetime.now(timezone.utc)
     with Session() as s:
-        qs=list(s.scalars(select(Question).where(Question.approved==True).limit(2000)))
+        qs=list(s.scalars(select(Question).where(Question.approved==True,Question.pilot==False,Question.source!="legacy-integrated").limit(2000)))
         if exam!="all": qs=[q for q in qs if q.exam==exam]
         out=[]
         for q in qs:
