@@ -11,7 +11,9 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw "npm が見つ
 if (-not (Test-Path $VenvPython)) { py -3 -m venv (Join-Path $Backend ".venv") }
 & $VenvPython -m pip install --upgrade pip
 & $VenvPython -m pip install -r (Join-Path $Backend "requirements.txt")
-& $VenvPython (Join-Path $Backend "seed_legacy.py")
+Push-Location $Backend
+& $VenvPython ".\\seed_legacy.py"
+Pop-Location
 
 Push-Location $Frontend
 if (-not (Test-Path (Join-Path $Frontend "node_modules"))) { npm install }
