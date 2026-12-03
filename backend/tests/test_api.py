@@ -70,3 +70,14 @@ def test_memos_glossary_and_backup_roundtrip():
     backup=client.get('/api/backup').json()
     assert any(x['term']=='RAG' for x in backup['memos'])
     assert any(x['term']=='Unit test term' for x in backup['glossary'])
+
+def test_full_legacy_seed_inventory():
+    import json
+    from pathlib import Path
+    data=json.loads((Path(__file__).resolve().parents[1]/'legacy_seed.json').read_text(encoding='utf-8'))
+    assert len(data['terms'])==115
+    assert len(data['questions'])==145
+    kinds={q.get('kind','mc') for q in data['questions']}
+    assert {'mc','ordering','matching','case'} <= kinds
+    assert sum(bool(q.get('pilot')) for q in data['questions'])==15
+    assert all(q.get('approved') is True for q in data['questions'])
