@@ -81,3 +81,22 @@ def test_full_legacy_seed_inventory():
     assert {'mc','ordering','matching','case'} <= kinds
     assert sum(bool(q.get('pilot')) for q in data['questions'])==15
     assert all(q.get('approved') is True for q in data['questions'])
+
+def test_external_import_stays_unapproved_and_edit_requires_reapproval():
+    r=client.post('/api/questions/import',json={'questions':[{
+        'exam':'A','domain':'test','prompt':'External import test prompt','options':['A','B'],
+        'answer':'A','explanation':'Why A','approved':True
+    }]})
+    assert r.status_code==200
+    qid=r.json()['created'][0]
+    q=client.get('/api/questions/full').json()
+    imported=next(x for x in q if x['id']==qid)
+    assert imported['approved'] is False
+    edited=client.put(f'/api/questions/{qid}/full',json={'prompt':'Edited prompt'})
+    assert edited.status_code==200 and edited.json()['approved'] is False
+
+def test_ai_generation_reports_missing_server_key(monkeypatch):
+    from app import main
+    monkeypatch.delenv('AI_API_KEY',raising=False)
+    r=client.post('/api/ai/generate',json={'prompt':'create a practice question','count':1,'exam':'A','domain':'生成AI','kinds':['mc']})
+    assert r.status_code==503
