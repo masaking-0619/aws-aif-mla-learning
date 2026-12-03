@@ -306,7 +306,7 @@ def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
             if body and not s.get(StudyMemo,"legacy-memo-"+str(i)):
                 s.add(StudyMemo(id="legacy-memo-"+str(i),body=body,term="",category="memo",metadata_json=json.dumps({"legacy":True,"source_item":item},ensure_ascii=False)));migrated["memos"]+=1
             if isinstance(item,dict) and item.get("src") and body:
-                pair=re.match(r"^(.+?)(?:→|=>|:|：)\\s*(.+)$",body,re.S)
+                pair=re.match(r"^(.+?)(?:→|=>|:|：)[ ]*(.+)$",body,re.S)
                 if pair:
                     gid="legacy-user-term-"+hashlib.sha256(pair.group(1).strip().encode()).hexdigest()[:20]
                     if not s.get(Glossary,gid): s.add(Glossary(id=gid,exam="A",domain="ユーザー追加",term=pair.group(1).strip(),definition=pair.group(2).strip()))
