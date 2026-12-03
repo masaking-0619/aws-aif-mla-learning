@@ -128,7 +128,7 @@ def pack(q: Question):
     return {"id":q.id,"exam":q.exam,"domain":q.domain,"topic":q.topic,"prompt":q.prompt,
             "options":json.loads(q.options),"answer":q.answer,"explanation":q.explanation,
             "source":q.source,"difficulty":q.difficulty,"approved":q.approved,
-            "kind":getattr(q,"kind","mc"),"structure":json.loads(getattr(q,"structure","{}") or "{}"),"pilot":getattr(q,"pilot",False),"integrated_pilot":getattr(q,"integrated_pilot",False)}
+            "kind":getattr(q,"kind","mc"),"structure":json.loads(getattr(q,"structure","{}") or "{}"),"pilot":getattr(q,"pilot",False),"integrated_pilot":getattr(q,"integrated_pilot",False),"created_at":q.created_at.isoformat() if q.created_at else None}
 
 @app.get("/api/health")
 def health(): return {"status":"ok","database":"connected"}
@@ -411,7 +411,7 @@ def full_backup():
         legacy=s.get(LegacyArchive,"legacy-browser-backup")
         return {"format":"aws-study-full-backup","version":1,"exported_at":datetime.now(timezone.utc).isoformat(),
                 "questions":questions,"attempts":attempts,"reviews":reviews,"glossary":glossary,
-                "memos":[{"id":m.id,"question_id":m.question_id,"term":m.term,"body":m.body,"category":m.category,"metadata":json.loads(m.metadata_json)} for m in s.scalars(select(StudyMemo))],
+                "memos":[{"id":m.id,"question_id":m.question_id,"term":m.term,"body":m.body,"category":m.category,"metadata":json.loads(m.metadata_json),"created_at":m.created_at.isoformat(),"updated_at":m.updated_at.isoformat()} for m in s.scalars(select(StudyMemo))],
                 "sessions":[{"id":x.id,"mode":x.mode,"exam":x.exam,"config":json.loads(x.config_json),"question_ids":json.loads(x.question_ids_json),"started_at":x.started_at.isoformat(),"completed_at":x.completed_at.isoformat() if x.completed_at else None,"total":x.total,"correct":x.correct,"score":x.score} for x in s.scalars(select(QuizSession))],
                 "legacy_archive":json.loads(legacy.payload) if legacy else None}
 @app.post("/api/backup/import")
@@ -424,7 +424,7 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
             s.add(Question(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),topic=x.get("topic",""),
                 prompt=x["prompt"],options=json.dumps(x.get("options",[]),ensure_ascii=False),answer=x["answer"],
                 explanation=x.get("explanation",""),source=x.get("source","backup"),difficulty=x.get("difficulty",2),
-                approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False),integrated_pilot=x.get("integrated_pilot",False)));counts["questions"]+=1
+                approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False),integrated_pilot=x.get("integrated_pilot",False),created_at=datetime.fromisoformat(x["created_at"].replace("Z","+00:00")) if x.get("created_at") else datetime.now(timezone.utc)));counts["questions"]+=1
         s.flush()
         for x in payload.get("attempts",[]):
             if s.get(Question,x["question_id"]):
@@ -441,7 +441,7 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
             s.add(Glossary(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),term=x["term"],definition=x["definition"]));counts["glossary"]+=1
         for x in payload.get("memos",[]):
             if s.get(StudyMemo,x["id"]): continue
-            s.add(StudyMemo(id=x["id"],question_id=x.get("question_id"),term=x.get("term",""),body=x["body"],category=x.get("category","memo"),metadata_json=json.dumps(x.get("metadata",{}),ensure_ascii=False)));counts.setdefault("memos",0);counts["memos"]+=1
+            s.add(StudyMemo(id=x["id"],question_id=x.get("question_id"),term=x.get("term",""),body=x["body"],category=x.get("category","memo"),metadata_json=json.dumps(x.get("metadata",{}),ensure_ascii=False),created_at=datetime.fromisoformat(x["created_at"].replace("Z","+00:00")) if x.get("created_at") else datetime.now(timezone.utc),updated_at=datetime.fromisoformat(x["updated_at"].replace("Z","+00:00")) if x.get("updated_at") else datetime.now(timezone.utc)));counts.setdefault("memos",0);counts["memos"]+=1
         for x in payload.get("sessions",[]):
             if s.get(QuizSession,x["id"]): continue
             s.add(QuizSession(id=x["id"],mode=x["mode"],exam=x.get("exam","A"),config_json=json.dumps(x.get("config",{}),ensure_ascii=False),question_ids_json=json.dumps(x.get("question_ids",[]),ensure_ascii=False),started_at=datetime.fromisoformat(x["started_at"].replace("Z","+00:00")),completed_at=datetime.fromisoformat(x["completed_at"].replace("Z","+00:00")) if x.get("completed_at") else None,total=x.get("total",0),correct=x.get("correct",0),score=x.get("score",0)));counts.setdefault("sessions",0);counts["sessions"]+=1
