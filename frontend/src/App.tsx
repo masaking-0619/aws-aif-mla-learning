@@ -238,9 +238,9 @@ export default function App(){
   async function deleteMemo(m:Memo){if(!window.confirm("このメモを削除しますか？"))return;await request("/memos/"+m.id,{method:"DELETE"});setMemos(await request<Memo[]>("/memos?limit=1000"))}
   async function editMemo(m:Memo){const body=window.prompt("メモ内容を編集",m.body);if(body===null)return;await request("/memos/"+m.id,{method:"PUT",body:JSON.stringify({body})});setMemos(await request<Memo[]>("/memos?limit=1000"));notify("メモを更新しました")}
   async function addMemoToGlossary(m:Memo){
-    const match=m.body.match(/^(.+?)(?:→|=>|:|：)\s*(.+)$/s);
-    if(!match){notify("「用語→説明」の形式でメモを書いてください");return}
-    try{await request("/glossary",{method:"POST",body:JSON.stringify({exam:"A",domain:"ユーザー追加",term:match[1].trim(),definition:match[2].trim()})});await refresh();notify("用語集に登録しました")}
+    let term=m.term.trim(),definition=m.body.trim();
+    if(!term){const match=m.body.match(/^(.+?)(?:→|=>|:|：)\s*(.+)$/s);if(!match){notify("関連用語を入力するか、「用語→説明」の形式でメモを書いてください");return}term=match[1].trim();definition=match[2].trim()}
+    try{await request("/glossary",{method:"POST",body:JSON.stringify({exam:"A",domain:"ユーザー追加",term,definition})});await refresh();notify("用語集に登録しました")}
     catch(e:any){notify(e.message)}
   }
   const navGroups:[string,Page,string][]=[
