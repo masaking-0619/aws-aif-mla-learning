@@ -248,7 +248,7 @@ async def ai_generate(data: GenerateIn):
     provider=os.getenv("AI_PROVIDER","openai").strip().lower()
     default_base="https://api.anthropic.com/v1" if provider=="anthropic" else "https://api.openai.com/v1"
     base=os.getenv("AI_BASE_URL",default_base).rstrip("/")
-    default_model="claude-3-5-sonnet-latest" if provider=="anthropic" else "gpt-4o-mini"
+    default_model="claude-sonnet-4-5" if provider=="anthropic" else "gpt-4o-mini"
     model=os.getenv("AI_MODEL",default_model)
     if not api_key:
         raise HTTPException(503,"AI_API_KEY is not configured on the server")
