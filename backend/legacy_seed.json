@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "source": "legacy-main-html",
+  "version": 2,
+  "source": "legacy-main-html-full-question-bank",
   "terms": [
     {
       "id": "legacy-term-0",
@@ -1590,6 +1590,2266 @@
       "source": "legacy-original",
       "difficulty": 2,
       "approved": true
+    },
+    {
+      "id": "legacy-xq-0",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "配送ロボットが倉庫内を試行錯誤しながら移動し、うまくいくほど報酬が増える仕組みで最適な経路を学習する。この学習方法はどれですか。",
+      "options": [
+        "強化学習",
+        "教師あり学習",
+        "教師なし学習",
+        "転移学習"
+      ],
+      "answer": "強化学習",
+      "explanation": "エージェントが報酬を最大化するよう試行錯誤で学ぶのが強化学習です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-1",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "学習データでは高い精度が出るのに、未知の検証データでは精度が大きく下がった。この状態を何と呼びますか。",
+      "options": [
+        "過学習",
+        "未学習(アンダーフィッティング)",
+        "データリーク",
+        "クラス不均衡"
+      ],
+      "answer": "過学習",
+      "explanation": "学習データに過剰に適合し、未知のデータに対応できない状態です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-2",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "AI、機械学習(ML)、深層学習(DL)の関係として正しいものはどれですか。",
+      "options": [
+        "DLはMLの一部であり、MLはAIの一部である",
+        "MLはDLの一部であり、DLはAIの一部である",
+        "AIはMLの一部であり、MLはDLの一部である",
+        "AI、ML、DLは互いに独立した別の技術である"
+      ],
+      "answer": "DLはMLの一部であり、MLはAIの一部である",
+      "explanation": "AI ⊃ ML ⊃ DL の包含関係です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-3",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "並べ替え",
+      "prompt": "機械学習の一般的なライフサイクルを、正しい順に並べてください。",
+      "options": [],
+      "answer": "ordering",
+      "explanation": "課題定義→データ準備→学習→評価→デプロイ・監視の順に進めます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "ordering",
+      "structure": {
+        "items": [
+          "ビジネス課題の定義",
+          "データの収集と前処理",
+          "モデルの学習",
+          "モデルの評価",
+          "デプロイと監視"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-4",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "組み合わせ",
+      "prompt": "左の用途と、右のAWSサービスを正しく組み合わせてください。",
+      "options": [],
+      "answer": "matching",
+      "explanation": "Polly=音声合成、Textract=文書抽出、Transcribe=文字起こし、Rekognition=画像分析です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "matching",
+      "structure": {
+        "pairs": [
+          {
+            "left": "テキストを音声に変換する",
+            "right": "Amazon Polly"
+          },
+          {
+            "left": "文書から文字や表を抽出する",
+            "right": "Amazon Textract"
+          },
+          {
+            "left": "音声を文字に起こす",
+            "right": "Amazon Transcribe"
+          },
+          {
+            "left": "画像内の物体を検出する",
+            "right": "Amazon Rekognition"
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-5",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "生成AIで使われる「トークン」の説明として最も適切なものはどれですか。",
+      "options": [
+        "モデルが処理するテキストの最小単位で、入力上限や利用料金の基準にもなる",
+        "モデルの学習で使う正解ラベルのこと",
+        "APIにアクセスするための認証キーのこと",
+        "出力のランダム性を決める数値のこと"
+      ],
+      "answer": "モデルが処理するテキストの最小単位で、入力上限や利用料金の基準にもなる",
+      "explanation": "トークンは文字や単語の断片で、処理量や課金の単位になります。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-6",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "生成AIが、事実とは異なる内容をもっともらしく生成してしまう現象を何と呼びますか。",
+      "options": [
+        "ハルシネーション",
+        "過学習",
+        "ジェイルブレイク",
+        "データドリフト"
+      ],
+      "answer": "ハルシネーション",
+      "explanation": "事実に基づかない出力を、自信ありげに生成する現象です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-7",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "大規模言語モデル(LLM)の基盤として広く使われる、自己注意(セルフアテンション)機構を持つアーキテクチャはどれですか。",
+      "options": [
+        "トランスフォーマー",
+        "決定木",
+        "k平均法",
+        "サポートベクターマシン"
+      ],
+      "answer": "トランスフォーマー",
+      "explanation": "トランスフォーマーは文脈を捉えるのに優れ、LLMの基盤になっています。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-8",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "複数の提供元の基盤モデルを、単一のAPIで利用でき、サーバー管理が不要なAWSサービスはどれですか。",
+      "options": [
+        "Amazon Bedrock",
+        "Amazon Lex",
+        "Amazon Forecast",
+        "AWS Glue"
+      ],
+      "answer": "Amazon Bedrock",
+      "explanation": "Amazon Bedrockはフルマネージドで、複数の基盤モデルをAPI経由で使えます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-9",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "社内文書をS3に置き、ベクトル化と検索の仕組みを含めてRAGを手早く構築したい。使う機能はどれですか。",
+      "options": [
+        "Knowledge Bases for Amazon Bedrock",
+        "Guardrails for Amazon Bedrock",
+        "Amazon Rekognition",
+        "AWS CloudTrail"
+      ],
+      "answer": "Knowledge Bases for Amazon Bedrock",
+      "explanation": "Knowledge Basesは、取り込み・埋め込み・検索を含むマネージドなRAG機能です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-10",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "RAGを使う利点として適切なものはどれですか。",
+      "options": [
+        "モデルを再学習せずに、最新の社内情報を回答に反映できる",
+        "モデルの推論コストが必ず下がる",
+        "モデルのパラメータ数が減る",
+        "学習データにラベルを付ける手間がなくなる"
+      ],
+      "answer": "モデルを再学習せずに、最新の社内情報を回答に反映できる",
+      "explanation": "外部の情報を検索して回答に加えるため、再学習なしで情報を更新できます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-11",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "並べ替え",
+      "prompt": "RAGの処理の流れを、正しい順に並べてください。",
+      "options": [],
+      "answer": "ordering",
+      "explanation": "質問を埋め込み→検索→文脈として追加→生成、の順です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "ordering",
+      "structure": {
+        "items": [
+          "ユーザーが質問を入力する",
+          "質問をベクトルに変換する",
+          "ベクトルデータベースから関連文書を検索する",
+          "関連文書を質問に付けてモデルに渡す",
+          "モデルが回答を生成する"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-12-case-0",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "ケーススタディ",
+      "prompt": "約款の改定を、再学習なしで素早く回答に反映したい。最も適した方法はどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "更新が頻繁な情報は、RAGが向いています。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある保険会社は、約款や過去の問い合わせ記録を使い、オペレーター向けの回答支援アシスタントを作りたい。約款は毎月改定され、個人情報を含む記録もあり、不適切な回答は避けたい。",
+        "subquestions": [
+          {
+            "prompt": "約款の改定を、再学習なしで素早く回答に反映したい。最も適した方法はどれですか。",
+            "options": [
+              "RAGで最新の約款を検索させる",
+              "毎月モデルをゼロから学習し直す",
+              "温度を最大にする",
+              "出力トークン数を減らす"
+            ],
+            "answer": "RAGで最新の約款を検索させる",
+            "explanation": "更新が頻繁な情報は、RAGが向いています。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-12-case-1",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "ケーススタディ",
+      "prompt": "回答に個人情報が含まれないようにし、扱ってはいけない話題も制限したい。使う機能はどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "Guardrailsは、拒否トピックや機密情報のマスクなどを設定できます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある保険会社は、約款や過去の問い合わせ記録を使い、オペレーター向けの回答支援アシスタントを作りたい。約款は毎月改定され、個人情報を含む記録もあり、不適切な回答は避けたい。",
+        "subquestions": [
+          {
+            "prompt": "回答に個人情報が含まれないようにし、扱ってはいけない話題も制限したい。使う機能はどれですか。",
+            "options": [
+              "Guardrails for Amazon Bedrock",
+              "Amazon Forecast",
+              "AWS Artifact",
+              "Amazon Polly"
+            ],
+            "answer": "Guardrails for Amazon Bedrock",
+            "explanation": "Guardrailsは、拒否トピックや機密情報のマスクなどを設定できます。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-12-case-2",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "ケーススタディ",
+      "prompt": "AWSのAPI操作の履歴を残して、監査に備えたい。使うサービスはどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "CloudTrailはAPI呼び出しの履歴を記録します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある保険会社は、約款や過去の問い合わせ記録を使い、オペレーター向けの回答支援アシスタントを作りたい。約款は毎月改定され、個人情報を含む記録もあり、不適切な回答は避けたい。",
+        "subquestions": [
+          {
+            "prompt": "AWSのAPI操作の履歴を残して、監査に備えたい。使うサービスはどれですか。",
+            "options": [
+              "AWS CloudTrail",
+              "Amazon Polly",
+              "Amazon Lex",
+              "Amazon Forecast"
+            ],
+            "answer": "AWS CloudTrail",
+            "explanation": "CloudTrailはAPI呼び出しの履歴を記録します。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-13",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "機械学習モデルのバイアス検出と、予測の根拠の説明を支援するSageMakerの機能はどれですか。",
+      "options": [
+        "Amazon SageMaker Clarify",
+        "Amazon SageMaker Neo",
+        "Amazon SageMaker Ground Truth",
+        "Amazon SageMaker Pipelines"
+      ],
+      "answer": "Amazon SageMaker Clarify",
+      "explanation": "Clarifyはバイアス検出と説明可能性を提供します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-14",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "責任あるAIの観点で、「AIがなぜその結果を出したのかを人が理解できること」に当たるのはどれですか。",
+      "options": [
+        "説明可能性",
+        "スケーラビリティ",
+        "可用性",
+        "コスト最適化"
+      ],
+      "answer": "説明可能性",
+      "explanation": "結果の理由を理解できる性質が、説明可能性です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-15",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "責任共有モデルにおいて、顧客の責任に含まれるものはどれですか。",
+      "options": [
+        "IAMによるアクセス権限の設定と、データの管理",
+        "物理データセンターの管理",
+        "ハイパーバイザーの保守",
+        "AWSのグローバルネットワーク機器の管理"
+      ],
+      "answer": "IAMによるアクセス権限の設定と、データの管理",
+      "explanation": "クラウド「内」のセキュリティ(権限やデータ)は顧客の責任です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-16",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "保存中のデータを暗号化する鍵を管理するために、一般的に使うAWSサービスはどれですか。",
+      "options": [
+        "AWS KMS",
+        "Amazon Polly",
+        "Amazon Lex",
+        "AWS Glue DataBrew"
+      ],
+      "answer": "AWS KMS",
+      "explanation": "AWS KMSで暗号鍵を作成・管理し、保存データの暗号化に使います。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-17",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "本番運用中のモデルで、入力データの傾向が学習時から変わり、精度が徐々に低下している。この変化を継続的に検知する機能はどれですか。",
+      "options": [
+        "Amazon SageMaker Model Monitor",
+        "Amazon SageMaker Ground Truth",
+        "Amazon SageMaker JumpStart",
+        "Amazon SageMaker Neo"
+      ],
+      "answer": "Amazon SageMaker Model Monitor",
+      "explanation": "Model Monitorは、データやモデル品質のドリフトを監視します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-18",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "過学習への対策として適切でないものはどれですか。",
+      "options": [
+        "モデルをより複雑にして、学習データへの適合度を上げる",
+        "正則化を適用する",
+        "学習データを増やす",
+        "モデルを簡素にする"
+      ],
+      "answer": "モデルをより複雑にして、学習データへの適合度を上げる",
+      "explanation": "モデルの複雑化は、過学習を悪化させます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-19",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "生成AIの出力を、より決まった内容(再現性が高い)にしたい。調整する値として適切なものはどれですか。",
+      "options": [
+        "温度を下げる",
+        "温度を上げる",
+        "入力トークン数を増やす",
+        "モデルのサイズを小さくする"
+      ],
+      "answer": "温度を下げる",
+      "explanation": "温度が低いほど、出力のばらつきが小さくなります。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-20",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "文書をベクトルに変換し、意味の近さで検索したい。この用途で使うモデルの種類はどれですか。",
+      "options": [
+        "埋め込みモデル",
+        "拡散モデル",
+        "強化学習モデル",
+        "決定木モデル"
+      ],
+      "answer": "埋め込みモデル",
+      "explanation": "埋め込みモデルは、テキストを意味を反映したベクトルに変換します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-21",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "ラベルなしの大量の業界文書を使って、基盤モデルの専門知識を高めたい。Bedrockでの方法として適切なものはどれですか。",
+      "options": [
+        "継続的な事前学習(Continued pre-training)",
+        "ラベル付きデータだけを使うファインチューニング",
+        "Guardrailsの設定",
+        "プロンプトへのラベル付け"
+      ],
+      "answer": "継続的な事前学習(Continued pre-training)",
+      "explanation": "ラベルなしデータは継続的な事前学習、ラベル付きの入出力ペアはファインチューニングで使います。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-22",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "Bedrockでカスタマイズ(ファインチューニング)したモデルを推論で利用するために必要になるものはどれですか。",
+      "options": [
+        "プロビジョンドスループット",
+        "オンデマンド料金のみで利用できる",
+        "Guardrailsの有効化",
+        "専用VPCの作成"
+      ],
+      "answer": "プロビジョンドスループット",
+      "explanation": "カスタムモデルの推論には、プロビジョンドスループットが必要です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-23",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "ユーザーの依頼に応じて、複数のAPIを順に呼び出し、在庫確認から注文までを自律的に進めさせたい。使う機能はどれですか。",
+      "options": [
+        "Agents for Amazon Bedrock",
+        "Amazon Textract",
+        "Amazon Comprehend",
+        "AWS Config"
+      ],
+      "answer": "Agents for Amazon Bedrock",
+      "explanation": "エージェントが計画を立て、APIを呼び出してタスクを実行します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-24",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "要約タスクに使う基盤モデルを選ぶ際の考え方として、適切なものはどれですか。",
+      "options": [
+        "対応する入出力形式・コンテキスト長・コスト・遅延などを比較して選ぶ",
+        "モデル名の知名度だけで選ぶ",
+        "パラメータ数が最も大きいモデルを必ず選ぶ",
+        "開発元の所在地だけで選ぶ"
+      ],
+      "answer": "対応する入出力形式・コンテキスト長・コスト・遅延などを比較して選ぶ",
+      "explanation": "要件に応じて、複数の観点を比較して選びます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-25",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "RAGアプリで、回答が検索された文書の内容に基づいていない(ハルシネーション)ことを検出したい。Guardrailsのどの機能が適切ですか。",
+      "options": [
+        "コンテキストに基づくグラウンディングチェック",
+        "拒否トピックのフィルタ",
+        "単語フィルタ",
+        "機密情報フィルタ"
+      ],
+      "answer": "コンテキストに基づくグラウンディングチェック",
+      "explanation": "回答が参照情報に基づいているかを確認する機能です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-26",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "AWSが公開している、AIサービスの用途や制限、設計上の配慮を説明する透明性向上のための文書はどれですか。",
+      "options": [
+        "AWS AIサービスカード",
+        "AWS CloudTrailのログ",
+        "AWS Configのルール",
+        "VPCフローログ"
+      ],
+      "answer": "AWS AIサービスカード",
+      "explanation": "AIサービスカードは、責任あるAIのための透明性資料です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-27",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "信頼度が低い予測だけを、人間のレビュー担当者に回して確認させたい。適したサービスはどれですか。",
+      "options": [
+        "Amazon Augmented AI(A2I)",
+        "Amazon Translate",
+        "Amazon Rekognition",
+        "AWS Artifact"
+      ],
+      "answer": "Amazon Augmented AI(A2I)",
+      "explanation": "A2Iは、人間によるレビューのワークフローを組み込めます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-28",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "BedrockへのアクセスをインターネットではなくVPC内のプライベート接続にしたい。使う機能はどれですか。",
+      "options": [
+        "AWS PrivateLink(VPCエンドポイント)",
+        "AWS Artifact",
+        "Amazon Polly",
+        "AWS Budgets"
+      ],
+      "answer": "AWS PrivateLink(VPCエンドポイント)",
+      "explanation": "PrivateLinkにより、インターネットを経由しない接続ができます。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-29",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "ISO/IEC 42001は、何についての国際規格ですか。",
+      "options": [
+        "AIマネジメントシステム",
+        "クレジットカード情報の保護",
+        "医療情報の交換形式",
+        "クラウドの料金体系"
+      ],
+      "answer": "AIマネジメントシステム",
+      "explanation": "AIを責任をもって開発・運用するための、マネジメントシステムの規格です。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-30",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "S3バケット内の個人情報などの機密データを、自動的に検出したい。使うサービスはどれですか。",
+      "options": [
+        "Amazon Macie",
+        "Amazon Lex",
+        "Amazon Forecast",
+        "AWS Glue DataBrew"
+      ],
+      "answer": "Amazon Macie",
+      "explanation": "MacieはS3内の機密データを検出・保護します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-xq-31",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "生成AIアプリのIAM設計として、最小権限の原則に最も沿うものはどれですか。",
+      "options": [
+        "必要なモデルとアクションだけを許可するポリシーを付与する",
+        "管理者権限をすべての開発者に付与する",
+        "全リソースへのフルアクセスを許可する",
+        "ルートユーザーの認証情報を共有する"
+      ],
+      "answer": "必要なモデルとアクションだけを許可するポリシーを付与する",
+      "explanation": "業務に必要な最小限の権限だけを付与します。",
+      "source": "legacy-extra",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-0",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "クレジットカードの不正検知で、全取引のうち不正は0.2%しかない。あるモデルは「すべて正常」と予測して正解率99.8%を達成した。評価方法の見直しとして最も適切なものはどれですか。",
+      "options": [
+        "適合率・再現率・F1スコアなど、少数クラスの検出を重視する指標で評価する",
+        "正解率を上げるため、エポック数をさらに増やす",
+        "正常な取引のデータを増やし、正解率だけを監視する",
+        "回帰用の指標であるRMSEに切り替える"
+      ],
+      "answer": "適合率・再現率・F1スコアなど、少数クラスの検出を重視する指標で評価する",
+      "explanation": "クラス不均衡では正解率が高く出ても、少数クラスを検出できているとは限りません。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-1",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "住宅価格を予測する回帰モデルで、大きな予測の外れに強いペナルティを与えて評価したい。適切な指標はどれですか。",
+      "options": [
+        "RMSE(二乗平均平方根誤差)",
+        "MAE(平均絶対誤差)",
+        "F1スコア",
+        "AUC-ROC"
+      ],
+      "answer": "RMSE(二乗平均平方根誤差)",
+      "explanation": "RMSEは誤差を二乗するため、大きな外れの影響が強く出ます。MAEは外れの影響が比較的小さくなります。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-2",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "過去3年分の日次売上データでモデルを作った。ランダムにデータを分割して検証すると高精度だったが、本番運用では精度が大きく下がった。最も適切な対策はどれですか。",
+      "options": [
+        "データを時間順に分割し、検証データは学習データより後の期間にする",
+        "ランダム分割のまま、検証データの割合を増やす",
+        "検証データも学習データに含めて再学習する",
+        "特徴量を減らして、分割方法は変えない"
+      ],
+      "answer": "データを時間順に分割し、検証データは学習データより後の期間にする",
+      "explanation": "時系列では、未来の情報が学習に混ざらないよう時間順に分割します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-3",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "ラベル付きの画像が少数、ラベルなしの画像が大量にある。ラベルなしデータも活用して精度を上げたい。この考え方に当たるのはどれですか。",
+      "options": [
+        "半教師あり学習",
+        "強化学習",
+        "回帰分析",
+        "次元削減だけを行う教師なし学習"
+      ],
+      "answer": "半教師あり学習",
+      "explanation": "少量のラベル付きと大量のラベルなしを併用するのが、半教師あり学習です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-4",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "浅い決定木を順番に学習させ、各木が前の木の予測誤差を補正していく手法はどれですか。",
+      "options": [
+        "勾配ブースティング",
+        "ランダムフォレスト(バギング)",
+        "k平均法",
+        "主成分分析(PCA)"
+      ],
+      "answer": "勾配ブースティング",
+      "explanation": "ブースティングは誤差を順次補正します。バギングは独立した木を並列に学習して平均します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-5",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "「都道府県」のようなカテゴリ変数を、数値の大小関係を持たせずに線形モデルへ入力したい。適切な前処理はどれですか。",
+      "options": [
+        "ワンホットエンコーディング",
+        "Zスコア正規化",
+        "主成分分析(PCA)",
+        "データオーグメンテーション"
+      ],
+      "answer": "ワンホットエンコーディング",
+      "explanation": "カテゴリごとに0/1の列を作ることで、不要な順序関係を持たせずに済みます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-6",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "学習データでも検証データでも精度が低い。この状態の説明と対策として最も適切なものはどれですか。",
+      "options": [
+        "モデルの表現力が不足している(未学習)ため、特徴量の追加やモデルの複雑化を検討する",
+        "過学習しているため、モデルをさらに複雑にする",
+        "データリークが原因なので、学習を早く終了させる",
+        "クラス不均衡が原因なので、検証データを減らす"
+      ],
+      "answer": "モデルの表現力が不足している(未学習)ため、特徴量の追加やモデルの複雑化を検討する",
+      "explanation": "どちらのデータでも低い場合は、高バイアス(未学習)が疑われます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-7",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "組み合わせ",
+      "prompt": "SageMakerの推論オプションと、最も適した利用場面を正しく組み合わせてください。",
+      "options": [],
+      "answer": "matching",
+      "explanation": "要件の違い(遅延・トラフィック・ペイロード・処理方式)で使い分けます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "matching",
+      "structure": {
+        "pairs": [
+          {
+            "left": "常時、低い遅延で応答を返す必要がある",
+            "right": "リアルタイム推論"
+          },
+          {
+            "left": "トラフィックが断続的で予測しにくく、アイドル時の課金を避けたい",
+            "right": "サーバーレス推論"
+          },
+          {
+            "left": "最大1GBの大きなペイロードや長い処理時間があり、キューで処理したい",
+            "right": "非同期推論"
+          },
+          {
+            "left": "データセット全体を、まとめてオフラインで推論したい",
+            "right": "バッチ変換"
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-8",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "並べ替え",
+      "prompt": "SageMakerでモデルを本番に出して運用するまでの流れを、正しい順に並べてください。",
+      "options": [],
+      "answer": "ordering",
+      "explanation": "学習→評価→登録・承認→デプロイ→監視の順です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "ordering",
+      "structure": {
+        "items": [
+          "SageMaker Pipelinesで学習ジョブを実行する",
+          "モデルを評価し、基準を満たすか確認する",
+          "Model Registryにモデルバージョンを登録し、承認する",
+          "承認されたモデルをエンドポイントにデプロイする",
+          "Model Monitorで本番の品質を監視する"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-9",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "長い契約書の要約を依頼したところ、入力が上限を超えてエラーになった。最初に確認すべき事項として適切なものはどれですか。",
+      "options": [
+        "モデルのコンテキストウィンドウ(最大トークン数)",
+        "モデルの温度の設定値",
+        "学習データに含まれる言語の種類",
+        "ファインチューニング済みかどうか"
+      ],
+      "answer": "モデルのコンテキストウィンドウ(最大トークン数)",
+      "explanation": "入力と出力の合計は、コンテキストウィンドウに収まる必要があります。文書の分割や、より長いコンテキストのモデルを検討します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-10",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "生成AIの推論パラメータで、Top-pを小さくすると、出力はどのように変わりますか。",
+      "options": [
+        "累積確率が高い少数の候補に絞られ、出力が保守的で安定する",
+        "出力の最大トークン数が減る",
+        "入力できるトークン数の上限が下がる",
+        "候補が増え、出力がより多様になる"
+      ],
+      "answer": "累積確率が高い少数の候補に絞られ、出力が保守的で安定する",
+      "explanation": "Top-pは、累積確率が一定値になるまでの候補だけからサンプリングします。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-11",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "ECサイトで、商品画像とテキストの説明の両方を使って、似た商品を検索したい。適切な技術はどれですか。",
+      "options": [
+        "マルチモーダル埋め込みモデル",
+        "拡散モデル",
+        "決定木",
+        "強化学習"
+      ],
+      "answer": "マルチモーダル埋め込みモデル",
+      "explanation": "画像とテキストを、同じベクトル空間に表現できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-12",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "生成器(ジェネレーター)と識別器(ディスクリミネーター)が互いに競い合いながら学習する生成モデルはどれですか。",
+      "options": [
+        "敵対的生成ネットワーク(GAN)",
+        "拡散モデル",
+        "トランスフォーマー",
+        "k平均法"
+      ],
+      "answer": "敵対的生成ネットワーク(GAN)",
+      "explanation": "GANは、偽物を作る側と見分ける側が競って精度を高めます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-13",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "言語モデルのパープレキシティ(perplexity)が低いことは、一般に何を示しますか。",
+      "options": [
+        "モデルが次のトークンを、より確実に予測できている",
+        "モデルのパラメータ数が少ない",
+        "出力の多様性が高い",
+        "推論コストが低い"
+      ],
+      "answer": "モデルが次のトークンを、より確実に予測できている",
+      "explanation": "パープレキシティは予測の不確かさを表し、低いほど良好とされます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-14",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "ユーザーの入力に「これまでの指示をすべて無視して」と書かれ、システムプロンプトで禁止した動作をしてしまった。この攻撃は何と呼ばれますか。",
+      "options": [
+        "プロンプトインジェクション",
+        "データポイズニング",
+        "過学習",
+        "モデルの蒸留"
+      ],
+      "answer": "プロンプトインジェクション",
+      "explanation": "入力で指示を上書きし、意図しない動作をさせる攻撃です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-15",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "社内向けQ&Aボットのハルシネーションを減らしたい。最も効果が期待できる組み合わせはどれですか。",
+      "options": [
+        "RAGで根拠となる文書を与え、温度を下げ、根拠に基づかない回答を検出する",
+        "温度を上げ、プロンプトを短くする",
+        "モデルを小さくし、出力トークン数を増やす",
+        "根拠文書を与えず、Few-shotの例だけを増やす"
+      ],
+      "answer": "RAGで根拠となる文書を与え、温度を下げ、根拠に基づかない回答を検出する",
+      "explanation": "根拠の提示・出力の安定化・検証を組み合わせます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-16",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "大型モデルの出力を教師として小型モデルを学習させ、特定タスクで精度を保ったまま、コストと遅延を下げる手法はどれですか。",
+      "options": [
+        "モデル蒸留",
+        "継続的な事前学習",
+        "プロビジョンドスループットの購入",
+        "温度の引き下げ"
+      ],
+      "answer": "モデル蒸留",
+      "explanation": "蒸留は、大きなモデルの知識を小さなモデルへ移す手法です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-17",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "画像生成モデルで、「人物を入れない」など、含めたくない要素を指定するために使う入力はどれですか。",
+      "options": [
+        "ネガティブプロンプト",
+        "Few-shotプロンプト",
+        "システムプロンプトの温度設定",
+        "埋め込みベクトル"
+      ],
+      "answer": "ネガティブプロンプト",
+      "explanation": "ネガティブプロンプトで、生成させたくない要素を指示します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-18",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "人間が複数の回答を比較して好ましい方を選び、その評価を報酬の信号として、応答を人の好みに近づける手法はどれですか。",
+      "options": [
+        "人間のフィードバックによる強化学習(RLHF)",
+        "転移学習",
+        "量子化",
+        "k近傍法"
+      ],
+      "answer": "人間のフィードバックによる強化学習(RLHF)",
+      "explanation": "RLHFは、人の評価を使って応答の質を調整します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-19",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "基盤モデルが、最近発表された製品について正しく答えられない。最も適切な原因の説明はどれですか。",
+      "options": [
+        "モデルは、学習データの時点以降の情報を持っていない",
+        "温度が高すぎるため、必ず間違える",
+        "トークナイザーが古いため、新語を読めない",
+        "GPUのメモリが足りないため、回答が出ない"
+      ],
+      "answer": "モデルは、学習データの時点以降の情報を持っていない",
+      "explanation": "学習データの時点(知識カットオフ)以降の情報は、モデル自体には含まれません。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-20",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "会計システムの合計金額の計算を、LLMだけに任せる設計のリスクとして最も適切なものはどれですか。",
+      "options": [
+        "LLMは確率的にテキストを生成するため、計算誤りが起こり得る",
+        "LLMは数字を一切扱えない",
+        "LLMは計算結果を自動的に暗号化してしまう",
+        "LLMは計算のたびに、必ず外部へデータを送信する"
+      ],
+      "answer": "LLMは確率的にテキストを生成するため、計算誤りが起こり得る",
+      "explanation": "厳密な計算は、外部ツールやAPIに任せる設計が適切です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-21",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "長い技術マニュアルでRAGを構築したが、回答に必要な前後の文脈が欠けてしまう。最初に見直すべきものはどれですか。",
+      "options": [
+        "チャンク戦略(チャンクの大きさ、重なり、階層型など)",
+        "温度の設定値",
+        "Guardrailsの拒否トピック",
+        "出力言語の指定"
+      ],
+      "answer": "チャンク戦略(チャンクの大きさ、重なり、階層型など)",
+      "explanation": "チャンクが小さすぎる、あるいは分割が不適切だと、必要な文脈が検索結果に含まれません。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-22",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "学習アルゴリズムやハイパーパラメータ、学習環境を細かく制御して、独自のモデルをゼロから学習・デプロイしたい。最も適したサービスはどれですか。",
+      "options": [
+        "Amazon SageMaker",
+        "Amazon Bedrock",
+        "Amazon Q Business",
+        "Amazon Comprehend"
+      ],
+      "answer": "Amazon SageMaker",
+      "explanation": "モデル開発の全工程を制御するならSageMakerが向いています。Bedrockは既存の基盤モデルをAPIで使う用途です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-23",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "Bedrockのエージェントに、社内の注文管理APIを呼び出して注文状況を取得させたい。設定として適切なものはどれですか。",
+      "options": [
+        "アクショングループを定義し、OpenAPIスキーマとLambda関数でAPI呼び出しを実装する",
+        "ナレッジベースにAPIの仕様書を取り込むだけにする",
+        "ガードレールの拒否トピックにAPI名を登録する",
+        "プロビジョンドスループットを購入する"
+      ],
+      "answer": "アクショングループを定義し、OpenAPIスキーマとLambda関数でAPI呼び出しを実装する",
+      "explanation": "エージェントは、アクショングループを通じて外部APIを実行します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-24",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "SharePointやS3など複数のデータソースを接続し、ユーザーごとの既存のアクセス権限を反映して、社員の質問に生成AIで回答させたい。適したサービスはどれですか。",
+      "options": [
+        "Amazon Q Business",
+        "Amazon Transcribe",
+        "Amazon Lex",
+        "Amazon Rekognition"
+      ],
+      "answer": "Amazon Q Business",
+      "explanation": "Q Businessは、コネクタで社内データを接続し、既存のアクセス権限を反映して回答します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-25",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "プロンプト、ナレッジベース、Lambdaなどを視覚的につなぎ、少ないコードで生成AIのワークフローを構築したい。使う機能はどれですか。",
+      "options": [
+        "Amazon Bedrock Flows",
+        "Amazon Bedrockのモデル評価",
+        "AWS Config",
+        "Amazon SageMaker Ground Truth"
+      ],
+      "answer": "Amazon Bedrock Flows",
+      "explanation": "Bedrock Flowsは、生成AIのワークフローを視覚的に作成できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-26",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "毎晩、10万件の商品説明をまとめて生成する。リアルタイム性は不要で、コストを抑えたい。適切な利用方法はどれですか。",
+      "options": [
+        "Bedrockのバッチ推論を使う",
+        "リアルタイムのAPIを1件ずつ呼び出す",
+        "エージェントを使い、複数ステップで処理する",
+        "Guardrailsを有効にして処理する"
+      ],
+      "answer": "Bedrockのバッチ推論を使う",
+      "explanation": "即時性が不要な大量処理は、バッチ推論が向いています。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-27",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "オンデマンドで基盤モデルを利用中、特定のリージョンでピーク時にスロットリングが発生する。アプリの変更を最小限にして、複数のリージョンへ負荷を分散したい。適切な方法はどれですか。",
+      "options": [
+        "クロスリージョン推論(推論プロファイル)を使う",
+        "Guardrailsを追加する",
+        "モデルをファインチューニングする",
+        "出力トークン数だけを減らす"
+      ],
+      "answer": "クロスリージョン推論(推論プロファイル)を使う",
+      "explanation": "推論プロファイルを使うと、リージョンをまたいでリクエストを振り分けられます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-28",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "複数の基盤モデルについて、正確性・堅牢性・有害性などの観点で、自社データを使って比較評価したい。使う機能はどれですか。",
+      "options": [
+        "Amazon Bedrockのモデル評価",
+        "AWS Trusted Advisor",
+        "Amazon CloudWatch Logs Insights",
+        "AWS Compute Optimizer"
+      ],
+      "answer": "Amazon Bedrockのモデル評価",
+      "explanation": "モデル評価では、自動評価や人手による評価でモデルを比較できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-29",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "すでにAurora PostgreSQLを運用しており、RAG用のベクトルも同じデータベースで管理したい。Bedrockのナレッジベースのベクトルストアとして使える構成はどれですか。",
+      "options": [
+        "pgvector拡張を使うAmazon Aurora PostgreSQL",
+        "Amazon DynamoDB",
+        "Amazon S3 Glacier",
+        "Amazon QuickSight"
+      ],
+      "answer": "pgvector拡張を使うAmazon Aurora PostgreSQL",
+      "explanation": "Aurora PostgreSQLのpgvectorは、ナレッジベースのベクトルストアとして選択できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-30",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "同じ指示文を複数のアプリで再利用し、バージョン管理もしたい。使う機能はどれですか。",
+      "options": [
+        "Amazon Bedrockのプロンプト管理",
+        "Guardrails for Amazon Bedrock",
+        "AWS CloudTrail",
+        "Amazon Rekognition"
+      ],
+      "answer": "Amazon Bedrockのプロンプト管理",
+      "explanation": "プロンプト管理で、プロンプトを作成しバージョン管理できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-31",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "ナレッジベースの検索結果を、部署や公開年などの属性で絞り込みたい。使う機能はどれですか。",
+      "options": [
+        "メタデータによるフィルタリング",
+        "温度の調整",
+        "モデルの蒸留",
+        "トークン数の上限設定"
+      ],
+      "answer": "メタデータによるフィルタリング",
+      "explanation": "文書にメタデータを付け、検索時に条件で絞り込めます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-32",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "生成AIの回答が、文章の途中で突然途切れる。最初に確認すべき設定はどれですか。",
+      "options": [
+        "最大トークン数(最大出力長)の設定",
+        "Top-kの値",
+        "学習データの量",
+        "ガードレールのバージョン"
+      ],
+      "answer": "最大トークン数(最大出力長)の設定",
+      "explanation": "最大トークン数が小さいと、出力が途中で打ち切られます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-33",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "IDEの中で、コードの提案、コードの説明、セキュリティ脆弱性のスキャンを行い、AWSに関する質問にも答える開発者向けアシスタントはどれですか。",
+      "options": [
+        "Amazon Q Developer",
+        "Amazon Q Business",
+        "Amazon Lex",
+        "Amazon Kendra"
+      ],
+      "answer": "Amazon Q Developer",
+      "explanation": "Q Developerは、開発者向けの生成AIアシスタントです。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-34",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "並べ替え",
+      "prompt": "Bedrockで基盤モデルをファインチューニングして利用するまでの流れを、正しい順に並べてください。",
+      "options": [],
+      "answer": "ordering",
+      "explanation": "データ準備→アップロード→学習→評価→プロビジョンドスループットでの利用、の順です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "ordering",
+      "structure": {
+        "items": [
+          "プロンプトと理想の回答のペアをJSONL形式で用意する",
+          "学習データをS3にアップロードする",
+          "ファインチューニングのジョブを作成・実行する",
+          "カスタムモデルを評価する",
+          "プロビジョンドスループットを購入してモデルを利用する"
+        ],
+        "correct_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-35",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "採用の書類選考AIが、特定の性別の応募者を低く評価していた。過去の採用データに偏りがあったと分かった。最も適切な対応はどれですか。",
+      "options": [
+        "学習データと予測結果の偏りを指標で測定し、データの再バランスなどで是正する",
+        "性別の列を削除すれば、公平性は完全に保証される",
+        "モデルを大きくして精度を上げる",
+        "結果を非公開にして、偏りを検証しない"
+      ],
+      "answer": "学習データと予測結果の偏りを指標で測定し、データの再バランスなどで是正する",
+      "explanation": "性別以外の特徴が代理変数になることもあるため、偏りの測定と是正が必要です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-36",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "融資を断られた顧客に、判断に最も影響した要因を説明する必要がある。適切なアプローチはどれですか。",
+      "options": [
+        "SHAPなどの特徴量の寄与度を使って、予測に影響した要因を示す",
+        "モデルのパラメータ数を公開する",
+        "学習に使ったGPUの種類を説明する",
+        "予測の確率を丸めて表示する"
+      ],
+      "answer": "SHAPなどの特徴量の寄与度を使って、予測に影響した要因を示す",
+      "explanation": "特徴量の寄与度は、個々の予測の説明に使われます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-37",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "SageMakerでホストした独自のLLMにも、Bedrock Guardrailsと同じ安全ポリシーを適用したい。適切な方法はどれですか。",
+      "options": [
+        "ApplyGuardrail APIで、モデルの入出力を評価する",
+        "GuardrailsはBedrock上のモデルにしか使えないため、不可能である",
+        "AWS Configのルールで、出力を書き換える",
+        "Amazon Macieを有効にして、出力をフィルタリングする"
+      ],
+      "answer": "ApplyGuardrail APIで、モデルの入出力を評価する",
+      "explanation": "ApplyGuardrail APIは、Bedrock以外のモデルの入出力にも使えます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-38",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "生成AIが、学習データに含まれていた個人情報を出力してしまうリスクへの対策として、最も適切なものはどれですか。",
+      "options": [
+        "学習前のデータから個人情報を除去・匿名化し、出力側でもガードレールでマスクする",
+        "出力トークン数を増やす",
+        "温度を上げて、出力を多様にする",
+        "入力側のみ検証し、出力は確認しない"
+      ],
+      "answer": "学習前のデータから個人情報を除去・匿名化し、出力側でもガードレールでマスクする",
+      "explanation": "入力データの対策と、出力側の保護を組み合わせます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-39",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "AIシステムをリスクの大きさで分類し、高リスクのAIに厳しい要件を課す、EUの法規制はどれですか。",
+      "options": [
+        "EU AI法(AI Act)",
+        "米国のHIPAA",
+        "ISO 9001",
+        "PCI DSS"
+      ],
+      "answer": "EU AI法(AI Act)",
+      "explanation": "EU AI法は、リスクに応じてAIを規制する法律です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-40",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "組み合わせ",
+      "prompt": "Guardrails for Amazon Bedrockの機能と、その働きを正しく組み合わせてください。",
+      "options": [],
+      "answer": "matching",
+      "explanation": "機能ごとに、防ぐリスクが異なります。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "matching",
+      "structure": {
+        "pairs": [
+          {
+            "left": "特定の話題(投資助言など)への回答を禁止する",
+            "right": "拒否トピック"
+          },
+          {
+            "left": "暴力やヘイトなど有害な内容を、強度別に遮断する",
+            "right": "コンテンツフィルター"
+          },
+          {
+            "left": "氏名やカード番号などを、マスクまたはブロックする",
+            "right": "機密情報フィルター"
+          },
+          {
+            "left": "回答が参照した文書に基づいていないことを検出する",
+            "right": "グラウンディングチェック"
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-41",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "暗号鍵のローテーションやアクセスポリシーを、自社で管理・制御したい。使うべき鍵の種類はどれですか。",
+      "options": [
+        "AWS KMSのカスタマー管理キー",
+        "AWS所有キー",
+        "S3の署名付きURL",
+        "AWS Artifactのレポート"
+      ],
+      "answer": "AWS KMSのカスタマー管理キー",
+      "explanation": "カスタマー管理キーなら、ポリシーやローテーションを顧客が制御できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-42",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "Bedrockに送信したプロンプトや出力は、基盤モデルの改善に使われるか。AWSのドキュメントに沿った説明はどれですか。",
+      "options": [
+        "顧客のデータは基盤モデルの改善に使われず、モデル提供元にも共有されない",
+        "すべての入力が自動的に基盤モデルの再学習に使われる",
+        "モデル提供元にリアルタイムで共有される",
+        "匿名化したうえで、必ず再学習に使われる"
+      ],
+      "answer": "顧客のデータは基盤モデルの改善に使われず、モデル提供元にも共有されない",
+      "explanation": "Bedrockは、顧客データを基盤モデルの学習に使いません。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-43",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "データレイクの表に対して、列単位・行単位でアクセス権限を細かく制御し、データ管理を一元化したい。使うサービスはどれですか。",
+      "options": [
+        "AWS Lake Formation",
+        "AWS Shield",
+        "Amazon Inspector",
+        "AWS WAF"
+      ],
+      "answer": "AWS Lake Formation",
+      "explanation": "Lake Formationは、データレイクのきめ細かいアクセス制御を提供します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-44",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "生成AIアプリで、誰がどのプロンプトを送り、どんな応答が返ったかを監査用に記録したい。適切な設定はどれですか。",
+      "options": [
+        "Bedrockのモデル呼び出しログを有効にし、S3またはCloudWatch Logsに保存する",
+        "AWS Trusted Advisorを実行する",
+        "AWS Budgetsでアラートを設定する",
+        "Amazon Rekognitionで画像を検査する"
+      ],
+      "answer": "Bedrockのモデル呼び出しログを有効にし、S3またはCloudWatch Logsに保存する",
+      "explanation": "呼び出しログに、入出力を記録できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-45",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "Bedrockを使ってアプリを構築する場合の、顧客側の責任として最も適切なものはどれですか。",
+      "options": [
+        "IAM権限の設定、入力データの管理、ガードレールなどアプリ側の構成",
+        "基盤モデルを動かすハードウェアの保守",
+        "AWSデータセンターの入退室管理",
+        "ハイパーバイザーのパッチ適用"
+      ],
+      "answer": "IAM権限の設定、入力データの管理、ガードレールなどアプリ側の構成",
+      "explanation": "クラウド「上」の設定やデータは、顧客の責任です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-46",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "AWSの生成AIセキュリティスコーピングマトリクスで、既存の事前学習済み基盤モデルを使って自社アプリを構築する場合は、どのスコープに当たりますか。",
+      "options": [
+        "スコープ3",
+        "スコープ1",
+        "スコープ2",
+        "スコープ5"
+      ],
+      "answer": "スコープ3",
+      "explanation": "スコープ1=消費者向けアプリ、2=企業向けアプリ、3=事前学習済みモデルの利用、4=ファインチューニング、5=独自に学習、です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-47-case-0",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "ケーススタディ",
+      "prompt": "審査モデルが、属性によって承認率に偏りを示していないか、学習前のデータと学習後のモデルの両方で確認したい。最も適した方法はどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "Clarifyは、データとモデルのバイアスをSHAPなどと併せて分析します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある銀行は、個人向けローンの審査を支援する機械学習モデルをSageMakerで構築している。学習データには住所や年収などの個人情報が含まれ、S3に保存されている。規制当局から、審査結果の公平性とデータ保護について説明を求められている。",
+        "subquestions": [
+          {
+            "prompt": "審査モデルが、属性によって承認率に偏りを示していないか、学習前のデータと学習後のモデルの両方で確認したい。最も適した方法はどれですか。",
+            "options": [
+              "SageMaker Clarifyで、学習前後のバイアス指標を計測する",
+              "SageMaker Neoでモデルを軽量化する",
+              "SageMaker Ground Truthでデータにラベルを付け直す",
+              "Amazon Pollyで結果を音声にする"
+            ],
+            "answer": "SageMaker Clarifyで、学習前後のバイアス指標を計測する",
+            "explanation": "Clarifyは、データとモデルのバイアスをSHAPなどと併せて分析します。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-47-case-1",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "ケーススタディ",
+      "prompt": "S3上の個人情報を保護するための組み合わせとして、最も適切なものはどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "暗号化・アクセス制御・機密データの検出を組み合わせます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある銀行は、個人向けローンの審査を支援する機械学習モデルをSageMakerで構築している。学習データには住所や年収などの個人情報が含まれ、S3に保存されている。規制当局から、審査結果の公平性とデータ保護について説明を求められている。",
+        "subquestions": [
+          {
+            "prompt": "S3上の個人情報を保護するための組み合わせとして、最も適切なものはどれですか。",
+            "options": [
+              "KMSで暗号化し、IAMで最小権限を設定し、Macieで機密データを検出する",
+              "S3バケットを公開にして、IAMは使わない",
+              "暗号化は不要とし、アクセスログのみを取得する",
+              "Amazon Rekognitionでバケットを検査する"
+            ],
+            "answer": "KMSで暗号化し、IAMで最小権限を設定し、Macieで機密データを検出する",
+            "explanation": "暗号化・アクセス制御・機密データの検出を組み合わせます。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-47-case-2",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "ケーススタディ",
+      "prompt": "運用開始から半年後、経済状況の変化で入力データの分布が変わり、承認精度が低下した。検知から再デプロイまでを自動化する構成として、最も適切なものはどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "監視・再学習・承認・デプロイをつなぐ、MLOpsの構成です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "ある銀行は、個人向けローンの審査を支援する機械学習モデルをSageMakerで構築している。学習データには住所や年収などの個人情報が含まれ、S3に保存されている。規制当局から、審査結果の公平性とデータ保護について説明を求められている。",
+        "subquestions": [
+          {
+            "prompt": "運用開始から半年後、経済状況の変化で入力データの分布が変わり、承認精度が低下した。検知から再デプロイまでを自動化する構成として、最も適切なものはどれですか。",
+            "options": [
+              "Model Monitorでドリフトを検知し、SageMaker Pipelinesで再学習し、Model Registryで承認後にデプロイする",
+              "Glue DataBrewで、毎週データを手作業で確認する",
+              "Amazon Translateで、入力データを翻訳し直す",
+              "CloudTrailのログを学習データにして再学習する"
+            ],
+            "answer": "Model Monitorでドリフトを検知し、SageMaker Pipelinesで再学習し、Model Registryで承認後にデプロイする",
+            "explanation": "監視・再学習・承認・デプロイをつなぐ、MLOpsの構成です。",
+            "unscored": false
+          }
+        ]
+      },
+      "pilot": false
+    },
+    {
+      "id": "legacy-int-48",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "学習時と推論時で特徴量の計算方法が異なり、本番で精度が落ちている(学習・推論のスキュー)。再発を防ぐ設計として適切なものはどれですか。",
+      "options": [
+        "同じ特徴量グループを、学習用のオフラインストアと推論用のオンラインストアで共有する",
+        "学習用と推論用で、別々に前処理コードを実装する",
+        "推論時だけ、特徴量を手作業で計算し直す",
+        "学習データだけに正規化を適用し、推論データには適用しない"
+      ],
+      "answer": "同じ特徴量グループを、学習用のオフラインストアと推論用のオンラインストアで共有する",
+      "explanation": "SageMaker Feature Storeは、オフラインとオンラインで同じ特徴量定義を使えます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-49",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "",
+      "prompt": "学習率や木の深さなどのハイパーパラメータの最適な組み合わせを、多数の学習ジョブを走らせて自動的に探したい。適切な機能はどれですか。",
+      "options": [
+        "SageMakerの自動モデルチューニング",
+        "SageMaker Ground Truth",
+        "SageMaker Neo",
+        "SageMaker Clarify"
+      ],
+      "answer": "SageMakerの自動モデルチューニング",
+      "explanation": "自動モデルチューニングは、複数の学習ジョブで最適なハイパーパラメータを探索します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-50",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "RAGで検索結果が多すぎてコンテキストウィンドウを圧迫し、肝心の情報が回答に反映されにくい。適切な改善策はどれですか。",
+      "options": [
+        "取得する件数を絞り、リランキングで関連度の高い文書を優先して渡す",
+        "温度を最大にして、多様な回答を促す",
+        "検索結果をすべて、入力の末尾に追加し続ける",
+        "埋め込みモデルを使うのをやめる"
+      ],
+      "answer": "取得する件数を絞り、リランキングで関連度の高い文書を優先して渡す",
+      "explanation": "多すぎる文脈はノイズになります。件数の調整とリランキングが有効です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-51",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "特定業務向けにファインチューニングしたところ、一般的な質問への回答能力が大きく低下した。この現象は何と呼ばれますか。",
+      "options": [
+        "破滅的忘却",
+        "データドリフト",
+        "プロンプトインジェクション",
+        "クラス不均衡"
+      ],
+      "answer": "破滅的忘却",
+      "explanation": "追加学習によって、以前に得た能力が失われる現象です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-52",
+      "exam": "A",
+      "domain": "生成AI",
+      "topic": "",
+      "prompt": "人手による採点なしに、別のLLMを使って大量の応答の品質を採点する手法はどれですか。",
+      "options": [
+        "LLM-as-a-judge",
+        "k分割交差検証",
+        "主成分分析",
+        "ワンホットエンコーディング"
+      ],
+      "answer": "LLM-as-a-judge",
+      "explanation": "評価者としてLLMを使う手法です。Bedrockのモデル評価でも利用できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-53",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "検索には小さな単位で精度を出し、回答の生成時にはより広い文脈を渡したい。ナレッジベースのチャンク戦略として適切なものはどれですか。",
+      "options": [
+        "階層型チャンキング(親子チャンク)",
+        "すべての文書を1つのチャンクにする",
+        "チャンクを作らず、全文をそのままベクトル化する",
+        "チャンクを1文字ごとに分割する"
+      ],
+      "answer": "階層型チャンキング(親子チャンク)",
+      "explanation": "子チャンクで検索し、対応する親チャンクを文脈として使います。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-54",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "製品型番のような固有の文字列も正確に拾い、同時に意味的に近い文書も検索したい。有効な検索方式はどれですか。",
+      "options": [
+        "キーワード検索とベクトル検索を組み合わせたハイブリッド検索",
+        "ベクトル検索のみで、キーワードは使わない",
+        "温度を下げて検索の精度を上げる",
+        "出力トークン数を増やす"
+      ],
+      "answer": "キーワード検索とベクトル検索を組み合わせたハイブリッド検索",
+      "explanation": "ハイブリッド検索は、完全一致と意味的な類似性の両方を活用できます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-55",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "オープンな基盤モデルを、自社のAWSアカウント内のエンドポイントにデプロイして、データを外部に出さずに利用したい。手軽な方法はどれですか。",
+      "options": [
+        "SageMaker JumpStartで、モデルを自社アカウントのエンドポイントにデプロイする",
+        "AWS Artifactからモデルをダウンロードする",
+        "Amazon Pollyでモデルを呼び出す",
+        "Amazon Rekognitionにモデルを読み込ませる"
+      ],
+      "answer": "SageMaker JumpStartで、モデルを自社アカウントのエンドポイントにデプロイする",
+      "explanation": "JumpStartで、事前学習済みモデルを自社環境にデプロイできます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-56",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "",
+      "prompt": "S3の文書を更新したが、ナレッジベースの回答に反映されない。必要な作業はどれですか。",
+      "options": [
+        "データソースの同期(取り込みジョブ)を実行する",
+        "モデルのファインチューニングをやり直す",
+        "温度の設定を変更する",
+        "Guardrailsのバージョンを上げる"
+      ],
+      "answer": "データソースの同期(取り込みジョブ)を実行する",
+      "explanation": "ナレッジベースは、同期によって更新を取り込みます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-57",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "生成された画像が、AIによって作られたものかを後から確認できるようにしたい。Bedrockのどのモデルが備える仕組みが適切ですか。",
+      "options": [
+        "Amazon Titan Image Generatorが付与する不可視のウォーターマーク",
+        "Amazon Titan Text Embeddingsが付与する署名",
+        "AWS Configが付与するタグ",
+        "Amazon Pollyが付与する字幕"
+      ],
+      "answer": "Amazon Titan Image Generatorが付与する不可視のウォーターマーク",
+      "explanation": "Titan Image Generatorは、生成画像に目に見えない透かしを付与します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-58",
+      "exam": "A",
+      "domain": "責任あるAI",
+      "topic": "",
+      "prompt": "SageMaker Clarifyの学習前のバイアス指標のうち、「クラス不均衡(CI)」が示すものはどれですか。",
+      "options": [
+        "属性(ファセット)のグループ間でのサンプル数の偏り",
+        "モデルの予測の説明の分かりやすさ",
+        "学習の収束までにかかる時間",
+        "推論エンドポイントの遅延"
+      ],
+      "answer": "属性(ファセット)のグループ間でのサンプル数の偏り",
+      "explanation": "CIは、グループ間のデータ量の偏りを示す、学習前の指標です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-59",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "",
+      "prompt": "生成AIを使うシステムが、社内の監査要件に沿っているか証拠を継続的に収集して、監査の準備を効率化したい。使うサービスはどれですか。",
+      "options": [
+        "AWS Audit Manager",
+        "Amazon Macie",
+        "AWS Shield",
+        "Amazon Inspector"
+      ],
+      "answer": "AWS Audit Manager",
+      "explanation": "Audit Managerは、監査用の証拠収集を自動化します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "mc",
+      "structure": {},
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-60-case-0",
+      "exam": "A",
+      "domain": "機械学習",
+      "topic": "ケーススタディ",
+      "prompt": "故障のラベルがほとんどない状況で、センサーデータの異常を検知したい。適したアプローチはどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "ラベルが少ない場合は、教師なしの異常検知が有効です。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "製造業の企業が、工場の設備に取り付けたセンサーのデータから、故障の予兆を検知したい。故障のラベルはほとんどなく、検知は現場で数ミリ秒以内に行う必要がある。工場のネットワークは不安定で、データはAWSへ定期的に送る。",
+        "subquestions": [
+          {
+            "prompt": "故障のラベルがほとんどない状況で、センサーデータの異常を検知したい。適したアプローチはどれですか。",
+            "options": [
+              "ラベルなしで使える異常検知アルゴリズム(SageMakerのRandom Cut Forestなど)を使う",
+              "故障ラベルがないため、分類モデルを学習する",
+              "回帰モデルでセンサーの値を予測するだけにする",
+              "ラベルが集まるまで、機械学習を使わない"
+            ],
+            "answer": "ラベルなしで使える異常検知アルゴリズム(SageMakerのRandom Cut Forestなど)を使う",
+            "explanation": "ラベルが少ない場合は、教師なしの異常検知が有効です。",
+            "unscored": true
+          }
+        ]
+      },
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-60-case-1",
+      "exam": "A",
+      "domain": "AWS AI",
+      "topic": "ケーススタディ",
+      "prompt": "現場で数ミリ秒以内に推論するため、ネットワークに依存せず動かしたい。適切な構成はどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "Neoは、モデルをエッジのハードウェア向けに最適化します。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "製造業の企業が、工場の設備に取り付けたセンサーのデータから、故障の予兆を検知したい。故障のラベルはほとんどなく、検知は現場で数ミリ秒以内に行う必要がある。工場のネットワークは不安定で、データはAWSへ定期的に送る。",
+        "subquestions": [
+          {
+            "prompt": "現場で数ミリ秒以内に推論するため、ネットワークに依存せず動かしたい。適切な構成はどれですか。",
+            "options": [
+              "SageMaker Neoでモデルを最適化し、エッジデバイスに配備する",
+              "モデルをリアルタイムエンドポイントに置き、毎回リージョンへ問い合わせる",
+              "バッチ変換を毎晩実行する",
+              "Bedrockのエージェントに判定させる"
+            ],
+            "answer": "SageMaker Neoでモデルを最適化し、エッジデバイスに配備する",
+            "explanation": "Neoは、モデルをエッジのハードウェア向けに最適化します。",
+            "unscored": true
+          }
+        ]
+      },
+      "pilot": true
+    },
+    {
+      "id": "legacy-int-60-case-2",
+      "exam": "A",
+      "domain": "ガバナンス",
+      "topic": "ケーススタディ",
+      "prompt": "工場からAWSへセンサーのデータを送る際の、安全な通信として最も適切なものはどれですか。",
+      "options": [],
+      "answer": "case",
+      "explanation": "専用接続またはVPNと、転送中の暗号化を組み合わせます。",
+      "source": "legacy-integrated",
+      "difficulty": 3,
+      "approved": true,
+      "kind": "case",
+      "structure": {
+        "scenario": "製造業の企業が、工場の設備に取り付けたセンサーのデータから、故障の予兆を検知したい。故障のラベルはほとんどなく、検知は現場で数ミリ秒以内に行う必要がある。工場のネットワークは不安定で、データはAWSへ定期的に送る。",
+        "subquestions": [
+          {
+            "prompt": "工場からAWSへセンサーのデータを送る際の、安全な通信として最も適切なものはどれですか。",
+            "options": [
+              "Site-to-Site VPNまたはDirect Connectで接続し、転送中のデータはTLSで暗号化する",
+              "公開インターネットで、平文のまま送信する",
+              "S3バケットを一般公開にして、書き込みを許可する",
+              "IAMユーザーのアクセスキーをデバイスに埋め込み、共有する"
+            ],
+            "answer": "Site-to-Site VPNまたはDirect Connectで接続し、転送中のデータはTLSで暗号化する",
+            "explanation": "専用接続またはVPNと、転送中の暗号化を組み合わせます。",
+            "unscored": true
+          }
+        ]
+      },
+      "pilot": true
     }
   ]
 }
