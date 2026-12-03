@@ -42,6 +42,14 @@ class Review(Base):
     next_review_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+class Glossary(Base):
+    __tablename__ = "glossary_terms"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    exam: Mapped[str] = mapped_column(String(8), default="A")
+    domain: Mapped[str] = mapped_column(String(120), default="")
+    term: Mapped[str] = mapped_column(String(240), index=True)
+    definition: Mapped[str] = mapped_column(Text)
+
 Base.metadata.create_all(engine)
 app = FastAPI(title="AWS AIF / MLA Study API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -199,3 +207,14 @@ async def ai_generate(data: GenerateIn):
         raise HTTPException(502,f"AI provider returned HTTP {e.response.status_code}")
     except (ValueError,KeyError,TypeError) as e:
         raise HTTPException(502,f"AI response could not be validated: {e}")
+
+@app.get("/api/glossary")
+def list_glossary(exam: str | None = None, q: str = "", limit: int = 500):
+    with Session() as s:
+        stmt=select(Glossary)
+        if exam: stmt=stmt.where(Glossary.exam==exam)
+        rows=list(s.scalars(stmt.limit(min(limit,1000))))
+        if q:
+            needle=q.casefold()
+            rows=[x for x in rows if needle in x.term.casefold() or needle in x.definition.casefold() or needle in x.domain.casefold()]
+        return [{"id":x.id,"exam":x.exam,"domain":x.domain,"term":x.term,"definition":x.definition} for x in rows]
