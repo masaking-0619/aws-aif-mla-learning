@@ -824,7 +824,8 @@
       "explanation": "売上のような連続した数値の予測には回帰を使う。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-1",
@@ -841,7 +842,8 @@
       "explanation": "正解ラベルなしでデータ構造やグループを見つけるのが教師なし学習。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-2",
@@ -858,7 +860,8 @@
       "explanation": "離散的なラベルを予測する手法が分類。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-3",
@@ -875,7 +878,8 @@
       "explanation": "将来情報の混入がデータリーク。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-4",
@@ -892,7 +896,8 @@
       "explanation": "特定クラスの件数が極端に少ない状態。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-5",
@@ -909,7 +914,8 @@
       "explanation": "判断理由が見えにくい問題。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-6",
@@ -926,7 +932,8 @@
       "explanation": "EDAはモデル化前にデータを知る工程。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-7",
@@ -943,7 +950,8 @@
       "explanation": "まず問題を定義し、最後にデプロイする。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-8",
@@ -960,7 +968,8 @@
       "explanation": "F1は適合率と再現率の調和平均。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-9",
@@ -977,7 +986,8 @@
       "explanation": "BLEUは翻訳品質の評価に使う。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-10",
@@ -994,7 +1004,8 @@
       "explanation": "ROUGEは要約タスクの評価に使う。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-11",
@@ -1011,7 +1022,8 @@
       "explanation": "BERTScoreは意味的な類似性を評価できる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-12",
@@ -1028,7 +1040,8 @@
       "explanation": "AHTは平均処理時間。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-13",
@@ -1045,7 +1058,8 @@
       "explanation": "再現率は見つけたい対象をどれだけ拾えたかの割合。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-14",
@@ -1062,7 +1076,8 @@
       "explanation": "例を少数示すのがFew-shot。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-15",
@@ -1079,7 +1094,8 @@
       "explanation": "段階的に推論させる技術。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-16",
@@ -1096,7 +1112,8 @@
       "explanation": "温度が高いほど出力が多様になる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-17",
@@ -1113,7 +1130,8 @@
       "explanation": "外部文書を検索して回答に組み合わせる。再学習は不要。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-18",
@@ -1130,7 +1148,8 @@
       "explanation": "既存モデルを特定タスク向けに適応させる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-19",
@@ -1147,7 +1166,8 @@
       "explanation": "画像生成の最先端技術。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-20",
@@ -1164,7 +1184,8 @@
       "explanation": "文章を数値ベクトルに変換する。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-21",
@@ -1181,7 +1202,8 @@
       "explanation": "安全策の迂回がジェイルブレイク。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-22",
@@ -1198,7 +1220,8 @@
       "explanation": "サイズ削減により端末上で動かせる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-23",
@@ -1215,7 +1238,8 @@
       "explanation": "再学習のコストを抑えられる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-24",
@@ -1232,7 +1256,8 @@
       "explanation": "入力が上限を超えると情報が欠けるため。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-25",
@@ -1249,7 +1274,8 @@
       "explanation": "BedrockはAPI利用、SageMakerは開発向け。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-26",
@@ -1266,7 +1292,8 @@
       "explanation": "不適切な内容をブロックし、出力の安全性を高める。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-27",
@@ -1283,7 +1310,8 @@
       "explanation": "各ステップを一貫したフローで管理できる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-28",
@@ -1300,7 +1328,8 @@
       "explanation": "音声をテキストに変換するサービス。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-29",
@@ -1317,7 +1346,8 @@
       "explanation": "スキャン文書からテキストを抽出する。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-30",
@@ -1334,7 +1364,8 @@
       "explanation": "NLUとASRを備えた対話型サービス。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-31",
@@ -1351,7 +1382,8 @@
       "explanation": "画像・動画の分析に使う。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-32",
@@ -1368,7 +1400,8 @@
       "explanation": "ForecastはAmazonの時系列予測サービス。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-33",
@@ -1385,7 +1418,8 @@
       "explanation": "レコメンドに特化している。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-34",
@@ -1402,7 +1436,8 @@
       "explanation": "ガバナンスや透明性の確保に使う。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-35",
@@ -1419,7 +1454,8 @@
       "explanation": "操作の証跡を残す。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-36",
@@ -1436,7 +1472,8 @@
       "explanation": "設定の記録と評価が役割。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-37",
@@ -1453,7 +1490,8 @@
       "explanation": "証憑を取得・管理するハブ。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-38",
@@ -1470,7 +1508,8 @@
       "explanation": "自社で行う範囲が広いほど責任が増える。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-39",
@@ -1487,7 +1526,8 @@
       "explanation": "インターネットを経由しない接続を実現する。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-40",
@@ -1504,7 +1544,8 @@
       "explanation": "組み込みフレームワークで独自スクリプトを実行できる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-41",
@@ -1521,7 +1562,8 @@
       "explanation": "本番モデルを継続的に監視する。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-42",
@@ -1538,7 +1580,8 @@
       "explanation": "データラベリングのサービス。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-43",
@@ -1555,7 +1598,8 @@
       "explanation": "S3のデータに直接SQLを実行できる。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-44",
@@ -1572,7 +1616,8 @@
       "explanation": "RMSEは回帰モデル用の指標。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-oq-45",
@@ -1589,7 +1634,8 @@
       "explanation": "段階的に展開してリスクを抑える。",
       "source": "legacy-original",
       "difficulty": 2,
-      "approved": true
+      "approved": true,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-0",
@@ -1610,7 +1656,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-1",
@@ -1631,7 +1678,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-2",
@@ -1652,7 +1700,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-3",
@@ -1683,7 +1732,8 @@
           4
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-4",
@@ -1718,7 +1768,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-5",
@@ -1739,7 +1790,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-6",
@@ -1760,7 +1812,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-7",
@@ -1781,7 +1834,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-8",
@@ -1802,7 +1856,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-9",
@@ -1823,7 +1878,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-10",
@@ -1844,7 +1900,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-11",
@@ -1875,7 +1932,8 @@
           4
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-12-case-0",
@@ -1907,7 +1965,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-12-case-1",
@@ -1939,7 +1998,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-12-case-2",
@@ -1971,7 +2031,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-13",
@@ -1992,7 +2053,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-14",
@@ -2013,7 +2075,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-xq-15",
@@ -2034,7 +2097,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-16",
@@ -2055,7 +2119,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-17",
@@ -2076,7 +2141,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-18",
@@ -2097,7 +2163,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-19",
@@ -2118,7 +2185,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-20",
@@ -2139,7 +2207,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-21",
@@ -2160,7 +2229,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-22",
@@ -2181,7 +2251,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-23",
@@ -2202,7 +2273,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-24",
@@ -2223,7 +2295,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-25",
@@ -2244,7 +2317,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-26",
@@ -2265,7 +2339,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-27",
@@ -2286,7 +2361,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-28",
@@ -2307,7 +2383,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-29",
@@ -2328,7 +2405,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-30",
@@ -2349,7 +2427,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-xq-31",
@@ -2370,7 +2449,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-0",
@@ -2391,7 +2471,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-1",
@@ -2412,7 +2493,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-2",
@@ -2433,7 +2515,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-3",
@@ -2454,7 +2537,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-4",
@@ -2475,7 +2559,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-5",
@@ -2496,7 +2581,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-6",
@@ -2517,7 +2603,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-7",
@@ -2552,7 +2639,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-8",
@@ -2583,7 +2671,8 @@
           4
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-9",
@@ -2604,7 +2693,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-10",
@@ -2625,7 +2715,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-11",
@@ -2646,7 +2737,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-12",
@@ -2667,7 +2759,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-13",
@@ -2688,7 +2781,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-14",
@@ -2709,7 +2803,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-15",
@@ -2730,7 +2825,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-16",
@@ -2751,7 +2847,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-17",
@@ -2772,7 +2869,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-18",
@@ -2793,7 +2891,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-19",
@@ -2814,7 +2913,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-20",
@@ -2835,7 +2935,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-21",
@@ -2856,7 +2957,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-22",
@@ -2877,7 +2979,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-23",
@@ -2898,7 +3001,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-24",
@@ -2919,7 +3023,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-25",
@@ -2940,7 +3045,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-26",
@@ -2961,7 +3067,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-27",
@@ -2982,7 +3089,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-28",
@@ -3003,7 +3111,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-29",
@@ -3024,7 +3133,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-30",
@@ -3045,7 +3155,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-31",
@@ -3066,7 +3177,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-32",
@@ -3087,7 +3199,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-33",
@@ -3108,7 +3221,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-34",
@@ -3139,7 +3253,8 @@
           4
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-35",
@@ -3160,7 +3275,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-36",
@@ -3181,7 +3297,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-37",
@@ -3202,7 +3319,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-38",
@@ -3223,7 +3341,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-39",
@@ -3244,7 +3363,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-40",
@@ -3279,7 +3399,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-41",
@@ -3300,7 +3421,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-42",
@@ -3321,7 +3443,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-43",
@@ -3342,7 +3465,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-44",
@@ -3363,7 +3487,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-45",
@@ -3384,7 +3509,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-46",
@@ -3405,7 +3531,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-47-case-0",
@@ -3437,7 +3564,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-47-case-1",
@@ -3469,7 +3597,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-47-case-2",
@@ -3501,7 +3630,8 @@
           }
         ]
       },
-      "pilot": false
+      "pilot": false,
+      "integrated_pilot": false
     },
     {
       "id": "legacy-int-48",
@@ -3522,7 +3652,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-49",
@@ -3543,7 +3674,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-50",
@@ -3564,7 +3696,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-51",
@@ -3585,7 +3718,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-52",
@@ -3606,7 +3740,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-53",
@@ -3627,7 +3762,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-54",
@@ -3648,7 +3784,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-55",
@@ -3669,7 +3806,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-56",
@@ -3690,7 +3828,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-57",
@@ -3711,7 +3850,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-58",
@@ -3732,7 +3872,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-59",
@@ -3753,7 +3894,8 @@
       "approved": true,
       "kind": "mc",
       "structure": {},
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-60-case-0",
@@ -3785,7 +3927,8 @@
           }
         ]
       },
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-60-case-1",
@@ -3817,7 +3960,8 @@
           }
         ]
       },
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     },
     {
       "id": "legacy-int-60-case-2",
@@ -3849,7 +3993,8 @@
           }
         ]
       },
-      "pilot": true
+      "pilot": true,
+      "integrated_pilot": true
     }
   ]
 }
