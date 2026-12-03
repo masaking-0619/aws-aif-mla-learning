@@ -247,3 +247,25 @@ def legacy_status():
         if not row: return {"imported":False,"keys":[]}
         payload=json.loads(row.payload)
         return {"imported":True,"keys":list(payload),"wrong_terms":len(payload.get("aws_wrong",{})),"personal_memos":len(payload.get("aws_memos",[]))}
+
+@app.get("/api/mistakes")
+def list_mistakes(limit: int = 200):
+    with Session() as s:
+        attempts=list(s.scalars(select(Attempt).where(Attempt.correct==False).order_by(Attempt.answered_at.desc()).limit(2000)))
+        grouped={}
+        for a in attempts:
+            grouped[a.question_id]=grouped.get(a.question_id,0)+1
+        out=[]
+        for qid,count in grouped.items():
+            q=s.get(Question,qid)
+            if q: out.append({**pack(q),"wrong_count":count})
+        return out[:min(limit,500)]
+@app.get("/api/history")
+def list_history(limit: int = 100):
+    with Session() as s:
+        rows=list(s.scalars(select(Attempt).order_by(Attempt.answered_at.desc()).limit(min(limit,500))))
+        out=[]
+        for a in rows:
+            q=s.get(Question,a.question_id)
+            out.append({"question":pack(q) if q else None,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()})
+        return out
