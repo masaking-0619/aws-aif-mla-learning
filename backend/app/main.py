@@ -156,7 +156,7 @@ def import_questions(data: ImportIn):
             import uuid
             q=Question(id=qid or str(uuid.uuid4()),exam=item.exam,domain=item.domain,topic=item.topic,
               prompt=item.prompt,options=json.dumps(item.options,ensure_ascii=False),answer=item.answer,
-              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=item.approved,kind=item.kind,structure=json.dumps(item.structure,ensure_ascii=False))
+              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=False,kind=item.kind,structure=json.dumps(item.structure,ensure_ascii=False))
             s.add(q); created.append(q.id)
         s.commit()
     return {"created":created,"skipped_duplicates":skipped}
@@ -229,6 +229,7 @@ class GenerateIn(BaseModel):
     count: int = Field(default=5, ge=1, le=20)
     exam: str = "A"
     domain: str = ""
+    kinds: list[str] = Field(default_factory=lambda:["mc"])
 @app.post("/api/ai/generate")
 async def ai_generate(data: GenerateIn):
     # OpenAI-compatible endpoint. Secrets stay exclusively in backend environment variables.
@@ -239,7 +240,8 @@ async def ai_generate(data: GenerateIn):
     if not api_key:
         raise HTTPException(503,"AI_API_KEY is not configured on the server")
     system=("あなたはAWS認定試験の学習問題作成者です。実際の流出問題を再現せず、オリジナルの練習問題を作成してください。"
-            "正解は一つ、解説を含むJSON配列で返してください。形式: {questions:[{prompt,options,answer,explanation,domain,difficulty}]}。"
+            "正解と解説を含むJSON配列を返してください。形式: {questions:[{kind,prompt,options,answer,explanation,domain,difficulty,structure}]}。"
+            "kindはmc, ordering, matching, caseのいずれか。orderingはstructure.itemsとstructure.correct_order(0始まりindex配列)、matchingはstructure.pairs([{left,right}])、caseはstructure.scenarioとstructure.subquestions([{prompt,options,answer,explanation}])を含めます。"
             "AWSの現行仕様に確信がない場合はその論点を避けてください。")
     user=f"試験:{data.exam} 分野:{data.domain} 問題数:{data.count} 要望:{data.prompt}"
     try:
@@ -256,10 +258,14 @@ async def ai_generate(data: GenerateIn):
             for item in items[:data.count]:
                 if not all(isinstance(item.get(k),str) and item[k].strip() for k in ("prompt","answer","explanation")): continue
                 if not isinstance(item.get("options"),list) or len(item["options"])<2: continue
+                kind=item.get("kind","mc");structure=item.get("structure",{})
+                if kind not in data.kinds: continue
+                try: _validate_question(kind,structure,item["options"],item["answer"])
+                except HTTPException: continue
                 clean.append({"exam":data.exam,"domain":item.get("domain") or data.domain,"topic":"",
                     "prompt":item["prompt"],"options":item["options"],"answer":item["answer"],
-                    "explanation":item["explanation"],"source":"ai-generated","difficulty":int(item.get("difficulty",3)),
-                    "approved":False})
+                    "explanation":item["explanation"],"source":"ai-generated","difficulty":max(1,min(5,int(item.get("difficulty",3)))),
+                    "kind":kind,"structure":structure,"approved":False})
             if not clean: raise ValueError("No valid question objects")
             return {"questions":clean,"approved":False,"model":model}
     except httpx.HTTPStatusError as e:
@@ -600,3 +606,24 @@ def review_queue(exam: str = "A", limit: int = 200):
             if r is None or r.next_review_at.replace(tzinfo=timezone.utc)<=now:
                 out.append({**pack(q),"review":None if r is None else {"interval_days":r.interval_days,"streak":r.streak,"next_review_at":r.next_review_at.isoformat()}})
         return out[:min(limit,500)]
+
+class GlossaryIn(BaseModel):
+    exam: str = "A"
+    domain: str = ""
+    term: str
+    definition: str
+@app.post("/api/glossary")
+def create_glossary(data: GlossaryIn):
+    gid="user-term-"+hashlib.sha256((data.exam+data.term).casefold().encode()).hexdigest()[:24]
+    with Session() as s:
+        existing=s.get(Glossary,gid)
+        if existing:
+            existing.definition=data.definition;existing.domain=data.domain;s.commit();return {"id":gid,"updated":True}
+        s.add(Glossary(id=gid,exam=data.exam,domain=data.domain,term=data.term,definition=data.definition));s.commit()
+        return {"id":gid,"created":True}
+@app.delete("/api/glossary/{term_id}")
+def delete_glossary(term_id: str):
+    with Session() as s:
+        x=s.get(Glossary,term_id)
+        if not x: raise HTTPException(404,"Term not found")
+        s.delete(x);s.commit();return {"deleted":term_id}
