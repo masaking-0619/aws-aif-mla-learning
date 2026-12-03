@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, os
+import json, os, httpx
 from datetime import datetime, timedelta, timezone
 from typing import Any
 from fastapi import FastAPI, HTTPException
@@ -245,8 +245,7 @@ class GenerateIn(BaseModel):
     kinds: list[str] = Field(default_factory=lambda:["mc"])
 @app.post("/api/ai/generate")
 async def ai_generate(data: GenerateIn):
-    # OpenAI-compatible endpoint. Secrets stay exclusively in backend environment variables.
-    import httpx
+    # OpenAI-compatible / Anthropic endpoint. Secrets stay exclusively in backend environment variables.
     api_key=os.getenv("AI_API_KEY")
     provider=os.getenv("AI_PROVIDER","openai").strip().lower()
     default_base="https://api.anthropic.com/v1" if provider=="anthropic" else "https://api.openai.com/v1"
@@ -426,10 +425,14 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
                 explanation=x.get("explanation",""),source=x.get("source","backup"),difficulty=x.get("difficulty",2),
                 approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False),integrated_pilot=x.get("integrated_pilot",False),created_at=datetime.fromisoformat(x["created_at"].replace("Z","+00:00")) if x.get("created_at") else datetime.now(timezone.utc)));counts["questions"]+=1
         s.flush()
+        existing_attempt_ids=set(s.scalars(select(Attempt.id)))
         for x in payload.get("attempts",[]):
+            attempt_id=x.get("id")
+            if attempt_id is not None and attempt_id in existing_attempt_ids: continue
             if s.get(Question,x["question_id"]):
                 stamp=datetime.fromisoformat(x["answered_at"].replace("Z","+00:00")) if x.get("answered_at") else datetime.now(timezone.utc)
-                s.add(Attempt(id=x.get("id"),question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp,session_id=x.get("session_id")));counts["attempts"]+=1
+                s.add(Attempt(id=attempt_id,question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp,session_id=x.get("session_id")));counts["attempts"]+=1
+                if attempt_id is not None: existing_attempt_ids.add(attempt_id)
         for x in payload.get("reviews",[]):
             if not s.get(Question,x["question_id"]): continue
             if s.get(Review,x["question_id"]): continue
