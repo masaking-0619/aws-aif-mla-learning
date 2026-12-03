@@ -67,6 +67,12 @@ export default function App(){
     finally{setLoading(false)}
   }
   useEffect(()=>{refresh()},[]);
+  useEffect(()=>{
+    if(!current)return;
+    if(current.kind==="ordering")setCurrentAnswer(shuffle((current.structure.items||[]).map((_:any,i:number)=>i)));
+    else if(current.kind==="matching"||current.kind==="case")setCurrentAnswer({});
+    else setCurrentAnswer("");
+  },[quizIndex,quiz]);
   const domains=useMemo(()=>Array.from(new Set(questions.filter(q=>exam==="all"||q.exam===exam).map(q=>q.domain).filter(Boolean))).sort(),[questions,exam]);
   const filtered=useMemo(()=>questions.filter(q=>(exam==="all"||q.exam===exam)&&(domain==="すべて"||q.domain===domain)&&
     (!search||[q.prompt,q.domain,q.topic,q.explanation,...q.options.map(x=>typeof x==="string"?x:x.label||"")].join(" ").toLowerCase().includes(search.toLowerCase()))&&
@@ -84,7 +90,7 @@ export default function App(){
   async function beginSession(mode:string,list:Question[],config:any,fb:boolean){
     if(!list.length){notify("出題できる問題がありません。条件を変えてください。");return}
     try{
-      const s=await request<any>("/sessions",{method:"POST",body:JSON.stringify({mode,exam:exam,config,question_ids:list.map(q=>q.id)})});
+      const s=await request<any>("/sessions",{method:"POST",body:JSON.stringify({mode,exam:mode==="integrated"?"A":exam,config,question_ids:list.map(q=>q.id)})});
       setSessionId(s.id);setQuiz(list);setQuizMode(mode);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);setRecords([]);setResultView(null);setFeedbackEnabled(fb);setPage("quiz");
     }catch(e:any){notify("演習を開始できません: "+e.message)}
   }
@@ -100,7 +106,7 @@ export default function App(){
   async function startMock(){
     try{
       const pool=await makePool(exam,domain);
-      const selected=shuffle(pool.filter(q=>q.approved)).slice(0,count);
+      const eligible=pool.filter(q=>q.approved&&(sourceFilter==="all"||(sourceFilter==="legacy"&&q.source==="legacy-original")||(sourceFilter==="generated"&&q.source==="glossary-generated")||(sourceFilter==="manual"&&q.source==="manual")));const selected=shuffle(eligible).slice(0,count);
       await beginSession("mock",selected,{domain,count:count,source:sourceFilter,passLine:70},feedbackEnabled);
     }catch(e:any){notify(e.message)}
   }
@@ -141,7 +147,7 @@ export default function App(){
   }
   async function finishQuiz(finalRecords:AttemptResult[]){
     const scored=finalRecords.filter(x=>!x.unscored&&x.correct!==null),correct=scored.filter(x=>x.correct).length;
-    if(sessionId){try{await request("/sessions/"+sessionId+"/complete",{method:"PATCH",body:JSON.stringify({total:scored.length,correct,score:scored.length?Math.round(correct/scored.length*100):0})})}catch{}}
+    if(sessionId){try{await request("/sessions/"+sessionId+"/complete",{method:"PATCH",body:JSON.stringify({total:scored.length,correct,score:scored.length?(quizMode==="integrated"?Math.round(100+900*correct/scored.length):Math.round(correct/scored.length*100)):0})})}catch{}}
     setResultView(finalRecords);setFeedback(null);setPage("quiz");await refresh();
   }
   async function nextQuestion(){
@@ -193,7 +199,7 @@ export default function App(){
         let kind=x.kind||"mc",structure=x.structure||{};
         if(x.t==="ord"){kind="ordering";structure={items:x.s||[],correct_order:(x.s||[]).map((_:any,i:number)=>i)}}
         if(x.t==="mat"){kind="matching";structure={pairs:x.p||[]}}
-        if(x.t==="case"){kind="case";structure={scenario:x.sc,subquestions:x.qs||[]}}
+        if(x.t==="case"){kind="case";structure={scenario:x.sc,subquestions:(x.qs||[]).map((y:any)=>({prompt:y.prompt||y.q,options:y.options||(y.w?[y.answer||y.a,...y.w]:[]),answer:y.answer||y.a,explanation:y.explanation||y.x||""}))}}
         const options=x.options||(x.w?[x.answer||x.a,...x.w]:[]);
         return {...x,exam:x.exam||"A",domain:x.domain||x.category||"",topic:x.topic||"",prompt:x.prompt||x.q,options,answer:x.answer||x.a||kind,explanation:x.explanation||x.x||"",kind,structure,source:"external-ai",approved:false};
       });
@@ -235,7 +241,7 @@ export default function App(){
       return <div className="answer-structure"><p>正しい順番になるように並べ替えてください。</p>{order.map((n:number,i:number)=><div className="order-row" key={n}><span>{i+1}. {items[n]}</span><button disabled={i===0} onClick={()=>{const a=[...order];[a[i-1],a[i]]=[a[i],a[i-1]];setAnswer(a)}}>↑</button><button disabled={i===order.length-1} onClick={()=>{const a=[...order];[a[i+1],a[i]]=[a[i],a[i+1]];setAnswer(a)}}>↓</button></div>)}</div>
     }
     if(q.kind==="matching"){
-      const pairs=q.structure?.pairs||[],rights=shuffle(pairs.map((p:any)=>p.right));
+      const pairs=q.structure?.pairs||[],rights=pairs.map((p:any)=>p.right);
       return <div className="answer-structure"><p>左右の項目を正しく組み合わせてください。</p>{pairs.map((p:any)=><label className="match-row" key={p.left}>{p.left}<select value={answer?.[p.left]||""} onChange={e=>setAnswer({...answer,[p.left]:e.target.value})}><option value="">選択してください</option>{rights.map((r:string)=><option key={r}>{r}</option>)}</select></label>)}</div>
     }
     if(q.kind==="case"){
