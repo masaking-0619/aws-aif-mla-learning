@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from sqlalchemy import create_engine, String, Text, Integer, Boolean, DateTime, ForeignKey, select
+from sqlalchemy import create_engine, String, Text, Integer, Boolean, DateTime, ForeignKey, select, inspect, text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 DB_URL = os.getenv("DATABASE_URL", "sqlite:///./study.db")
@@ -26,6 +26,8 @@ class Question(Base):
     source: Mapped[str] = mapped_column(String(30), default="manual")
     difficulty: Mapped[int] = mapped_column(Integer, default=2)
     approved: Mapped[bool] = mapped_column(Boolean, default=False)
+    kind: Mapped[str] = mapped_column(String(20), default="mc")
+    structure: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
 class Attempt(Base):
     __tablename__ = "attempts"
@@ -34,6 +36,7 @@ class Attempt(Base):
     user_answer: Mapped[str] = mapped_column(Text)
     correct: Mapped[bool] = mapped_column(Boolean)
     answered_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    session_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
 class Review(Base):
     __tablename__ = "review_schedule"
     question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), primary_key=True)
@@ -56,13 +59,46 @@ class Glossary(Base):
     term: Mapped[str] = mapped_column(String(240), index=True)
     definition: Mapped[str] = mapped_column(Text)
 
+class StudyMemo(Base):
+    __tablename__ = "study_memos"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    term: Mapped[str] = mapped_column(String(240), default="")
+    body: Mapped[str] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(30), default="memo")
+    metadata_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+class QuizSession(Base):
+    __tablename__ = "quiz_sessions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    mode: Mapped[str] = mapped_column(String(30))
+    exam: Mapped[str] = mapped_column(String(8), default="A")
+    config_json: Mapped[str] = mapped_column(Text, default="{}")
+    question_ids_json: Mapped[str] = mapped_column(Text, default="[]")
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    correct: Mapped[int] = mapped_column(Integer, default=0)
+    score: Mapped[float] = mapped_column(Integer, default=0)
+
 Base.metadata.create_all(engine)
+# Additive migrations preserve existing local SQLite databases.
+with engine.begin() as conn:
+    cols={x["name"] for x in inspect(engine).get_columns("questions")}
+    if "kind" not in cols: conn.execute(text("ALTER TABLE questions ADD COLUMN kind VARCHAR(20) NOT NULL DEFAULT 'mc'"))
+    if "structure" not in cols: conn.execute(text("ALTER TABLE questions ADD COLUMN structure TEXT NOT NULL DEFAULT '{}'"))
+    acols={x["name"] for x in inspect(engine).get_columns("attempts")}
+    if "session_id" not in acols: conn.execute(text("ALTER TABLE attempts ADD COLUMN session_id VARCHAR(64)"))
 app = FastAPI(title="AWS AIF / MLA Study API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 class QuestionIn(BaseModel):
     id: str | None = None
     exam: str = "A"
+    kind: str = "mc"
+    structure: dict[str, Any] = Field(default_factory=dict)
     domain: str = ""
     topic: str = ""
     prompt: str
@@ -73,14 +109,15 @@ class QuestionIn(BaseModel):
     difficulty: int = Field(default=2, ge=1, le=5)
     approved: bool = False
 class AttemptIn(BaseModel):
-    user_answer: str
+    user_answer: Any
 class ImportIn(BaseModel):
     questions: list[QuestionIn]
 
 def pack(q: Question):
     return {"id":q.id,"exam":q.exam,"domain":q.domain,"topic":q.topic,"prompt":q.prompt,
             "options":json.loads(q.options),"answer":q.answer,"explanation":q.explanation,
-            "source":q.source,"difficulty":q.difficulty,"approved":q.approved}
+            "source":q.source,"difficulty":q.difficulty,"approved":q.approved,
+            "kind":getattr(q,"kind","mc"),"structure":json.loads(getattr(q,"structure","{}") or "{}")}
 
 @app.get("/api/health")
 def health(): return {"status":"ok","database":"connected"}
@@ -103,7 +140,7 @@ def create_question(data: QuestionIn):
         if s.get(Question,qid): raise HTTPException(409,"question id already exists")
         q=Question(id=qid,exam=data.exam,domain=data.domain,topic=data.topic,prompt=data.prompt,
           options=json.dumps(data.options,ensure_ascii=False),answer=data.answer,explanation=data.explanation,
-          source=data.source,difficulty=data.difficulty,approved=data.approved)
+          source=data.source,difficulty=data.difficulty,approved=data.approved,kind=data.kind,structure=json.dumps(data.structure,ensure_ascii=False))
         s.add(q); s.commit(); return pack(q)
 @app.post("/api/questions/import")
 def import_questions(data: ImportIn):
@@ -115,7 +152,7 @@ def import_questions(data: ImportIn):
             import uuid
             q=Question(id=qid or str(uuid.uuid4()),exam=item.exam,domain=item.domain,topic=item.topic,
               prompt=item.prompt,options=json.dumps(item.options,ensure_ascii=False),answer=item.answer,
-              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=item.approved)
+              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=item.approved,kind=item.kind,structure=json.dumps(item.structure,ensure_ascii=False))
             s.add(q); created.append(q.id)
         s.commit()
     return {"created":created,"skipped_duplicates":skipped}
@@ -128,16 +165,28 @@ def record_attempt(question_id: str, data: AttemptIn):
     with Session() as s:
         q=s.get(Question,question_id)
         if not q: raise HTTPException(404,"question not found")
-        correct=data.user_answer.strip()==q.answer.strip()
-        s.add(Attempt(question_id=question_id,user_answer=data.user_answer,correct=correct,answered_at=now))
+        structure=json.loads(q.structure or "{}")
+        if q.kind=="ordering":
+            correct=list(data.user_answer or [])==list(structure.get("correct_order",[]))
+        elif q.kind=="matching":
+            expected={str(x.get("left")):str(x.get("right")) for x in structure.get("pairs",[])}
+            correct={str(k):str(v) for k,v in (data.user_answer or {}).items()}==expected
+        elif q.kind=="case":
+            answers=data.user_answer if isinstance(data.user_answer,dict) else {}
+            subs=structure.get("subquestions",[])
+            correct=bool(subs) and all(str(answers.get(str(i),""))==str(x.get("answer","")) for i,x in enumerate(subs))
+        else:
+            correct=str(data.user_answer).strip()==q.answer.strip()
+        s.add(Attempt(question_id=question_id,user_answer=json.dumps(data.user_answer,ensure_ascii=False),correct=correct,answered_at=now))
         r=s.get(Review,question_id)
         if r is None: r=Review(question_id=question_id); s.add(r)
         r.streak=(r.streak or 0)+1 if correct else 0
-        r.interval_days=min(60,max(1,round((r.interval_days or 1)*2.2))) if correct else 1
+        ease=max(1.45,2.55-(q.difficulty-1)*0.22)
+        r.interval_days=min(90,max(1,round((r.interval_days or 1)*ease))) if correct else 1
         r.next_review_at=now+timedelta(days=r.interval_days)
         r.last_seen_at=now
         s.commit()
-        return {"correct":correct,"answer":q.answer,"explanation":q.explanation,"next_review_at":r.next_review_at.isoformat(),"interval_days":r.interval_days}
+        return {"correct":correct,"answer":q.answer,"explanation":q.explanation,"kind":q.kind,"structure":structure,"next_review_at":r.next_review_at.isoformat(),"interval_days":r.interval_days}
 @app.get("/api/stats")
 def stats():
     with Session() as s:
@@ -274,7 +323,7 @@ def list_history(limit: int = 100):
 def full_backup():
     with Session() as s:
         questions=[pack(q) for q in s.scalars(select(Question))]
-        attempts=[{"id":a.id,"question_id":a.question_id,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()} for a in s.scalars(select(Attempt))]
+        attempts=[{"id":a.id,"question_id":a.question_id,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat(),"session_id":a.session_id} for a in s.scalars(select(Attempt))]
         reviews=[{"question_id":r.question_id,"interval_days":r.interval_days,"streak":r.streak,
                   "next_review_at":r.next_review_at.isoformat() if r.next_review_at else None,
                   "last_seen_at":r.last_seen_at.isoformat() if r.last_seen_at else None} for r in s.scalars(select(Review))]
@@ -282,6 +331,8 @@ def full_backup():
         legacy=s.get(LegacyArchive,"legacy-browser-backup")
         return {"format":"aws-study-full-backup","version":1,"exported_at":datetime.now(timezone.utc).isoformat(),
                 "questions":questions,"attempts":attempts,"reviews":reviews,"glossary":glossary,
+                "memos":[{"id":m.id,"question_id":m.question_id,"term":m.term,"body":m.body,"category":m.category,"metadata":json.loads(m.metadata_json)} for m in s.scalars(select(StudyMemo))],
+                "sessions":[{"id":x.id,"mode":x.mode,"exam":x.exam,"config":json.loads(x.config_json),"question_ids":json.loads(x.question_ids_json),"started_at":x.started_at.isoformat(),"completed_at":x.completed_at.isoformat() if x.completed_at else None,"total":x.total,"correct":x.correct,"score":x.score} for x in s.scalars(select(QuizSession))],
                 "legacy_archive":json.loads(legacy.payload) if legacy else None}
 @app.post("/api/backup/import")
 def restore_backup(payload: Dict[str, Any] = Body(...)):
@@ -293,12 +344,12 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
             s.add(Question(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),topic=x.get("topic",""),
                 prompt=x["prompt"],options=json.dumps(x.get("options",[]),ensure_ascii=False),answer=x["answer"],
                 explanation=x.get("explanation",""),source=x.get("source","backup"),difficulty=x.get("difficulty",2),
-                approved=x.get("approved",False)));counts["questions"]+=1
+                approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False)));counts["questions"]+=1
         s.flush()
         for x in payload.get("attempts",[]):
             if s.get(Question,x["question_id"]):
                 stamp=datetime.fromisoformat(x["answered_at"].replace("Z","+00:00")) if x.get("answered_at") else datetime.now(timezone.utc)
-                s.add(Attempt(id=x.get("id"),question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp));counts["attempts"]+=1
+                s.add(Attempt(id=x.get("id"),question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp,session_id=x.get("session_id")));counts["attempts"]+=1
         for x in payload.get("reviews",[]):
             if not s.get(Question,x["question_id"]): continue
             if s.get(Review,x["question_id"]): continue
