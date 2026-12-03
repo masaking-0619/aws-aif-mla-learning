@@ -245,22 +245,36 @@ async def ai_generate(data: GenerateIn):
     # OpenAI-compatible endpoint. Secrets stay exclusively in backend environment variables.
     import httpx
     api_key=os.getenv("AI_API_KEY")
-    base=os.getenv("AI_BASE_URL","https://api.openai.com/v1").rstrip("/")
-    model=os.getenv("AI_MODEL","gpt-4o-mini")
+    provider=os.getenv("AI_PROVIDER","openai").strip().lower()
+    default_base="https://api.anthropic.com/v1" if provider=="anthropic" else "https://api.openai.com/v1"
+    base=os.getenv("AI_BASE_URL",default_base).rstrip("/")
+    default_model="claude-3-5-sonnet-latest" if provider=="anthropic" else "gpt-4o-mini"
+    model=os.getenv("AI_MODEL",default_model)
     if not api_key:
         raise HTTPException(503,"AI_API_KEY is not configured on the server")
+    if provider not in {"openai","openai-compatible","anthropic"}:
+        raise HTTPException(400,"AI_PROVIDER must be openai, openai-compatible or anthropic")
     system=("あなたはAWS認定試験の学習問題作成者です。実際の流出問題を再現せず、オリジナルの練習問題を作成してください。"
             "正解と解説を含むJSON配列を返してください。形式: {questions:[{kind,prompt,options,answer,explanation,domain,difficulty,structure}]}。"
             "kindはmc, ordering, matching, caseのいずれか。orderingはstructure.itemsとstructure.correct_order(0始まりindex配列)、matchingはstructure.pairs([{left,right}])、caseはstructure.scenarioとstructure.subquestions([{prompt,options,answer,explanation}])を含めます。"
             "AWSの現行仕様に確信がない場合はその論点を避けてください。")
     user=f"試験:{data.exam} 分野:{data.domain} 問題数:{data.count} 要望:{data.prompt}"
     try:
-        async with httpx.AsyncClient(timeout=90) as client:
-            resp=await client.post(base+"/chat/completions",headers={"Authorization":f"Bearer {api_key}"},
-                json={"model":model,"temperature":0.4,"response_format":{"type":"json_object"},
-                      "messages":[{"role":"system","content":system},{"role":"user","content":user}]})
-            resp.raise_for_status()
-            raw=resp.json()["choices"][0]["message"]["content"]
+        async with httpx.AsyncClient(timeout=120) as client:
+            if provider=="anthropic":
+                resp=await client.post(base+"/messages",headers={"x-api-key":api_key,"anthropic-version":"2023-06-01"},
+                    json={"model":model,"max_tokens":8192,"temperature":0.4,"system":system,
+                          "messages":[{"role":"user","content":user+" JSONオブジェクトのみを返してください。"}]})
+                resp.raise_for_status()
+                raw="".join(part.get("text","") for part in resp.json().get("content",[]) if part.get("type")=="text").strip()
+            else:
+                resp=await client.post(base+"/chat/completions",headers={"Authorization":f"Bearer {api_key}"},
+                    json={"model":model,"temperature":0.4,"response_format":{"type":"json_object"},
+                          "messages":[{"role":"system","content":system},{"role":"user","content":user}]})
+                resp.raise_for_status()
+                raw=resp.json()["choices"][0]["message"]["content"]
+            if raw.startswith("```"):
+                raw=raw.split("\n",1)[1].rsplit("```",1)[0].strip()
             parsed=json.loads(raw)
             items=parsed.get("questions",[])
             if not isinstance(items,list) or not items: raise ValueError("questions array missing")
