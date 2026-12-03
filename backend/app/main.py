@@ -476,16 +476,26 @@ def _memo(m):
             "metadata":json.loads(m.metadata_json or "{}"),"created_at":m.created_at.isoformat(),"updated_at":m.updated_at.isoformat()}
 def _validate_question(kind, structure, options, answer):
     if kind not in {"mc","ordering","matching","case"}: raise HTTPException(400,"Unsupported question kind")
-    if kind=="mc" and len(options)<2: raise HTTPException(400,"Multiple-choice questions need at least two options")
+    def values(items):
+        return [str(x.get("value",x.get("label",""))) if isinstance(x,dict) else str(x) for x in items]
+    if kind=="mc":
+        vals=values(options)
+        if len(vals)<2 or len(set(vals))!=len(vals): raise HTTPException(400,"Multiple-choice questions need at least two unique options")
+        if str(answer) not in vals: raise HTTPException(400,"The correct answer must match one of the options")
     if kind=="ordering":
         items=structure.get("items",[]); order=structure.get("correct_order",[])
-        if len(items)<2 or len(items)!=len(order) or sorted(order)!=list(range(len(items))): raise HTTPException(400,"Ordering requires items and a valid correct_order index list")
+        if len(items)<2 or any(not str(x).strip() for x in items) or len(set(items))!=len(items) or len(items)!=len(order) or sorted(order)!=list(range(len(items))): raise HTTPException(400,"Ordering requires unique items and a valid correct_order index list")
     if kind=="matching":
         pairs=structure.get("pairs",[])
         if len(pairs)<2 or any(not x.get("left") or not x.get("right") for x in pairs): raise HTTPException(400,"Matching requires at least two complete pairs")
+        if len({str(x["left"]) for x in pairs})!=len(pairs) or len({str(x["right"]) for x in pairs})!=len(pairs): raise HTTPException(400,"Matching left and right values must be unique")
     if kind=="case":
         subs=structure.get("subquestions",[])
-        if not structure.get("scenario") or len(subs)<1 or any(len(x.get("options",[]))<2 or not x.get("answer") for x in subs): raise HTTPException(400,"Case study requires a scenario and at least two complete subquestions")
+        if not structure.get("scenario") or len(subs)<1: raise HTTPException(400,"Case study requires a scenario and at least one subquestion")
+        for x in subs:
+            vals=values(x.get("options",[]))
+            if not x.get("prompt") or len(vals)<2 or len(set(vals))!=len(vals) or str(x.get("answer","")) not in vals:
+                raise HTTPException(400,"Each case subquestion needs a prompt, unique options and a valid answer")
 
 @app.get("/api/questions/full")
 def list_questions_full(exam: str | None = None, kind: str | None = None, domain: str | None = None, q: str = "", approved: bool | None = None, limit: int = 1000):
