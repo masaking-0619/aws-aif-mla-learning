@@ -11,6 +11,7 @@ def test_create_and_attempt():
     q=r.json()
     a=client.post(f"/api/questions/{q['id']}/attempt",json={'user_answer':'A'})
     assert a.status_code==200 and a.json()['correct'] is True
+    assert client.get('/api/history').json()[0]['user_answer']=='A'
 def test_import_rejects_duplicate_id():
     payload={'questions':[{'id':'stable-test-id','exam':'A','domain':'test','prompt':'Q','options':['A','B'],'answer':'A'}]}
     assert client.post('/api/questions/import',json=payload).status_code==200
