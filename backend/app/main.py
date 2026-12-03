@@ -596,15 +596,17 @@ def build_glossary_practice(exam: str = "A", domain: str = ""):
         terms=list(s.scalars(stmt))
         created=[]
         for x in terms:
-            peers=[y for y in terms if y.id!=x.id]
+            peers=[y for y in terms if y.id!=x.id and y.exam==x.exam]
             if len(peers)<3: peers=[y for y in s.scalars(select(Glossary).where(Glossary.exam==x.exam)) if y.id!=x.id]
             if len(peers)<1: continue
             distractors=sorted(peers,key=lambda y:hashlib.sha256((x.id+y.id).encode()).hexdigest())[:3]
+            if not distractors: continue
             for direction in ("term-to-definition","definition-to-term"):
                 qid="glossary-"+hashlib.sha256((x.id+direction).encode()).hexdigest()[:24]
                 if s.get(Question,qid): continue
                 correct=x.definition if direction=="term-to-definition" else x.term
-                opts=[correct]+[y.definition if direction=="term-to-definition" else y.term for y in distractors]
+                opts=list(dict.fromkeys([correct]+[y.definition if direction=="term-to-definition" else y.term for y in distractors]))
+                if len(opts)<2: continue
                 opts=sorted(opts,key=lambda v:hashlib.sha256((qid+v).encode()).hexdigest())
                 q=Question(id=qid,exam=x.exam,domain=x.domain,topic=x.term,
                     prompt=(f"「{x.term}」の説明として正しいものはどれですか。" if direction=="term-to-definition" else f"次の説明に該当する用語はどれですか。\n{x.definition}"),
