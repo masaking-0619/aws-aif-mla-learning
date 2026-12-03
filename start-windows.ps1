@@ -38,6 +38,8 @@ Pop-Location
 $ApiCommand = "Set-Location '$Backend'; .\.venv\Scripts\Activate.ps1; uvicorn app.main:app --reload"
 $WebCommand = "Set-Location '$Frontend'; npm run dev"
 Start-Process powershell -ArgumentList "-NoExit","-ExecutionPolicy","Bypass","-Command",$ApiCommand
+# The API child process has inherited its environment. Do not pass provider secrets to the Vite process.
+Remove-Item Env:AI_API_KEY,Env:AI_MODEL,Env:AI_BASE_URL -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 2
 Start-Process powershell -ArgumentList "-NoExit","-ExecutionPolicy","Bypass","-Command",$WebCommand
 Start-Sleep -Seconds 3
