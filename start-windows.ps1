@@ -15,6 +15,22 @@ Push-Location $Backend
 & $VenvPython (Join-Path $Backend "seed_legacy.py")
 Pop-Location
 
+# Optional local AI provider settings; backend/.env is ignored by Git.
+$EnvFile = Join-Path $Backend ".env"
+if (Test-Path $EnvFile) {
+    Get-Content $EnvFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith("#")) {
+            $pair = $line -split "=", 2
+            if ($pair.Length -eq 2) {
+                $key = $pair[0].Trim()
+                $value = $pair[1].Trim().Trim('"').Trim("'")
+                [Environment]::SetEnvironmentVariable($key, $value, "Process")
+            }
+        }
+    }
+}
+
 Push-Location $Frontend
 if (-not (Test-Path (Join-Path $Frontend "node_modules"))) { npm install }
 Pop-Location
