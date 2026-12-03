@@ -269,3 +269,48 @@ def list_history(limit: int = 100):
             q=s.get(Question,a.question_id)
             out.append({"question":pack(q) if q else None,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()})
         return out
+
+@app.get("/api/backup")
+def full_backup():
+    with Session() as s:
+        questions=[pack(q) for q in s.scalars(select(Question))]
+        attempts=[{"question_id":a.question_id,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()} for a in s.scalars(select(Attempt))]
+        reviews=[{"question_id":r.question_id,"interval_days":r.interval_days,"streak":r.streak,
+                  "next_review_at":r.next_review_at.isoformat() if r.next_review_at else None,
+                  "last_seen_at":r.last_seen_at.isoformat() if r.last_seen_at else None} for r in s.scalars(select(Review))]
+        glossary=[{"id":g.id,"exam":g.exam,"domain":g.domain,"term":g.term,"definition":g.definition} for g in s.scalars(select(Glossary))]
+        legacy=s.get(LegacyArchive,"legacy-browser-backup")
+        return {"format":"aws-study-full-backup","version":1,"exported_at":datetime.now(timezone.utc).isoformat(),
+                "questions":questions,"attempts":attempts,"reviews":reviews,"glossary":glossary,
+                "legacy_archive":json.loads(legacy.payload) if legacy else None}
+@app.post("/api/backup/import")
+def restore_backup(payload: Dict[str, Any] = Body(...)):
+    if payload.get("format")!="aws-study-full-backup": raise HTTPException(400,"Unsupported backup format")
+    counts={"questions":0,"attempts":0,"reviews":0,"glossary":0}
+    with Session() as s:
+        for x in payload.get("questions",[]):
+            if s.get(Question,x["id"]): continue
+            s.add(Question(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),topic=x.get("topic",""),
+                prompt=x["prompt"],options=json.dumps(x.get("options",[]),ensure_ascii=False),answer=x["answer"],
+                explanation=x.get("explanation",""),source=x.get("source","backup"),difficulty=x.get("difficulty",2),
+                approved=x.get("approved",False)));counts["questions"]+=1
+        s.flush()
+        for x in payload.get("attempts",[]):
+            if s.get(Question,x["question_id"]):
+                stamp=datetime.fromisoformat(x["answered_at"].replace("Z","+00:00")) if x.get("answered_at") else datetime.now(timezone.utc)
+                s.add(Attempt(question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp));counts["attempts"]+=1
+        for x in payload.get("reviews",[]):
+            if not s.get(Question,x["question_id"]): continue
+            if s.get(Review,x["question_id"]): continue
+            s.add(Review(question_id=x["question_id"],interval_days=x.get("interval_days",1),streak=x.get("streak",0),
+                next_review_at=datetime.fromisoformat(x["next_review_at"].replace("Z","+00:00")) if x.get("next_review_at") else datetime.now(timezone.utc),
+                last_seen_at=datetime.fromisoformat(x["last_seen_at"].replace("Z","+00:00")) if x.get("last_seen_at") else None));counts["reviews"]+=1
+        for x in payload.get("glossary",[]):
+            if s.get(Glossary,x["id"]): continue
+            s.add(Glossary(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),term=x["term"],definition=x["definition"]));counts["glossary"]+=1
+        legacy=payload.get("legacy_archive")
+        if legacy:
+            row=s.get(LegacyArchive,"legacy-browser-backup")
+            if row is None: s.add(LegacyArchive(id="legacy-browser-backup",payload=json.dumps(legacy,ensure_ascii=False)))
+        s.commit()
+    return {"imported":counts,"duplicates_skipped":True}
