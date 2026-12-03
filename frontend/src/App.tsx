@@ -114,7 +114,7 @@ export default function App(){
     try{
       setExam("A");const pool=await makePool("A","すべて",true);const scored:Question[]=[];const quotas=[10,12,14,7,7];
       for(let k=1;k<=5;k++){const group=shuffle(pool.filter(q=>!q.pilot&&domainKey(q)===k&&!scored.some(x=>x.id===q.id)));scored.push(...group.slice(0,quotas[k-1]))}
-      if(scored.length<65){const used=new Set(scored.map(q=>q.id));scored.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,65-scored.length))}
+      if(scored.length<65){const used=new Set(scored.map(q=>q.id));scored.push(...shuffle(pool.filter(q=>!q.pilot&&!used.has(q.id))).slice(0,65-scored.length))}
       if(scored.length<65){notify("統合模擬試験に必要な65問がありません。用語から問題を生成してください。現在: "+scored.length+"問");return}
       const used=new Set(scored.map(q=>q.id));const legacyPilots=shuffle(pool.filter(q=>q.pilot&&!used.has(q.id)));const fallbackPilots=shuffle(pool.filter(q=>!used.has(q.id)&&!q.pilot));const pilots=legacyPilots.concat(fallbackPilots).slice(0,unscoredCount).map(q=>({...q,unscored:true}));
       const list=shuffle(scored.slice(0,65).concat(pilots));
