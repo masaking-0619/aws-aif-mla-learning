@@ -71,6 +71,8 @@ def test_memos_glossary_and_backup_roundtrip():
     backup=client.get('/api/backup').json()
     assert any(x['term']=='RAG' for x in backup['memos'])
     assert any(x['term']=='Unit test term' for x in backup['glossary'])
+    restored=client.post('/api/backup/import',json=backup)
+    assert restored.status_code==200 and restored.json()['duplicates_skipped'] is True
 
 def test_full_legacy_seed_inventory():
     import json
