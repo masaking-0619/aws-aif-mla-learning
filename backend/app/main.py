@@ -633,13 +633,14 @@ def list_history_full(limit: int = 200):
 def review_queue(exam: str = "A", limit: int = 200):
     now=datetime.now(timezone.utc)
     with Session() as s:
-        qs=list(s.scalars(select(Question).where(Question.approved==True,Question.pilot==False,Question.source!="legacy-integrated").limit(2000)))
-        if exam!="all": qs=[q for q in qs if q.exam==exam]
+        reviews=list(s.scalars(select(Review).order_by(Review.next_review_at.asc()).limit(3000)))
         out=[]
-        for q in qs:
-            r=s.get(Review,q.id)
-            if r is None or r.next_review_at.replace(tzinfo=timezone.utc)<=now:
-                out.append({**pack(q),"review":None if r is None else {"interval_days":r.interval_days,"streak":r.streak,"next_review_at":r.next_review_at.isoformat()}})
+        for r in reviews:
+            if r.next_review_at.replace(tzinfo=timezone.utc)>now: continue
+            q=s.get(Question,r.question_id)
+            if not q or not q.approved or q.pilot or q.source=="legacy-integrated": continue
+            if exam!="all" and q.exam!=exam: continue
+            out.append({**pack(q),"review":{"interval_days":r.interval_days,"streak":r.streak,"next_review_at":r.next_review_at.isoformat(),"last_seen_at":r.last_seen_at.isoformat() if r.last_seen_at else None}})
         return out[:min(limit,500)]
 
 class GlossaryIn(BaseModel):
