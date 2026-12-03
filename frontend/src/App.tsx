@@ -99,14 +99,14 @@ export default function App(){
       let pool=await makePool(exam,domain);
       if(!pool.length)pool=questions.filter(q=>q.approved&&(exam==="all"||q.exam===exam));
       const dueIds=new Set(due.map(q=>q.id));
-      const sourcePool=pool.filter(q=>practiceSource==="all"||(practiceSource==="terms"&&q.source==="glossary-generated")||(practiceSource==="original"&&q.source!=="glossary-generated"));const duePool=sourcePool.filter(q=>dueIds.has(q.id));const preferred=duePool.length?duePool:sourcePool;const selected=shuffle(preferred).slice(0,Math.min(count,preferred.length));
+      const sourcePool=pool.filter(q=>practiceSource==="all"||(practiceSource==="terms"&&q.source==="glossary-generated")||(practiceSource==="original"&&q.source!=="glossary-generated"));const duePool=shuffle(sourcePool.filter(q=>dueIds.has(q.id)));const freshPool=shuffle(sourcePool.filter(q=>!dueIds.has(q.id)));const selected=duePool.concat(freshPool).slice(0,count);if(selected.length<count)notify("条件に合う問題は"+selected.length+"件です。");
       await beginSession("practice",selected,{domain,prioritizeDue:true,count:selected.length},true);
     }catch(e:any){notify(e.message)}
   }
   async function startMock(){
     try{
       const pool=await makePool(exam,domain);
-      const eligible=pool.filter(q=>q.approved&&(mockSource==="all"||(mockSource==="terms"&&q.source==="glossary-generated")||(mockSource==="original"&&q.source!=="glossary-generated")));const selected=shuffle(eligible).slice(0,count);
+      const eligible=pool.filter(q=>q.approved&&(mockSource==="all"||(mockSource==="terms"&&q.source==="glossary-generated")||(mockSource==="original"&&q.source!=="glossary-generated")));const selected=shuffle(eligible).slice(0,count);if(selected.length<count)notify("条件に合う問題は"+selected.length+"件です。");
       await beginSession("mock",selected,{domain,count:count,source:mockSource,passLine:70},feedbackEnabled);
     }catch(e:any){notify(e.message)}
   }
