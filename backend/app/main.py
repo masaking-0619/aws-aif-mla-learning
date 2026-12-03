@@ -110,6 +110,7 @@ class QuestionIn(BaseModel):
     approved: bool = False
 class AttemptIn(BaseModel):
     user_answer: Any
+    session_id: str | None = None
 class ImportIn(BaseModel):
     questions: list[QuestionIn]
 
@@ -177,7 +178,7 @@ def record_attempt(question_id: str, data: AttemptIn):
             correct=bool(subs) and all(str(answers.get(str(i),""))==str(x.get("answer","")) for i,x in enumerate(subs))
         else:
             correct=str(data.user_answer).strip()==q.answer.strip()
-        s.add(Attempt(question_id=question_id,user_answer=json.dumps(data.user_answer,ensure_ascii=False),correct=correct,answered_at=now))
+        s.add(Attempt(question_id=question_id,user_answer=json.dumps(data.user_answer,ensure_ascii=False),correct=correct,answered_at=now,session_id=data.session_id))
         r=s.get(Review,question_id)
         if r is None: r=Review(question_id=question_id); s.add(r)
         r.streak=(r.streak or 0)+1 if correct else 0
@@ -283,19 +284,35 @@ def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
     with Session() as s:
         row=s.get(LegacyArchive,"legacy-browser-backup")
         if row is None:
-            row=LegacyArchive(id="legacy-browser-backup",payload=json.dumps(cleaned,ensure_ascii=False))
-            s.add(row)
+            row=LegacyArchive(id="legacy-browser-backup",payload=json.dumps(cleaned,ensure_ascii=False));s.add(row)
         else:
             old=json.loads(row.payload); old.update(cleaned); row.payload=json.dumps(old,ensure_ascii=False)
+        migrated={"memos":0,"mistakes":0}
+        # Turn the legacy personal notebook into editable first-class memos while retaining the untouched raw archive.
+        for i,item in enumerate(cleaned.get("aws_memos",[]) if isinstance(cleaned.get("aws_memos"),list) else []):
+            body=str(item.get("text","") if isinstance(item,dict) else item).strip()
+            if body and not s.get(StudyMemo,"legacy-memo-"+str(i)):
+                s.add(StudyMemo(id="legacy-memo-"+str(i),body=body,term="",category="memo",metadata_json=json.dumps({"legacy":True,"source_item":item},ensure_ascii=False)));migrated["memos"]+=1
+        wrong=cleaned.get("aws_wrong",{})
+        if isinstance(wrong,dict):
+            for term,item in wrong.items():
+                if not isinstance(item,dict): item={"n":1,"memo":str(item)}
+                memo=str(item.get("memo","")).strip()
+                body=f"旧版の間違いノート: {int(item.get('n',0) or 0)}回誤答 / 復習正解 {int(item.get('ok',0) or 0)}回"
+                if memo: body+="\n"+memo
+                mid="legacy-wrong-"+str(abs(hash(term)))
+                if not s.get(StudyMemo,mid):
+                    s.add(StudyMemo(id=mid,term=str(term),body=body,category="mistake",metadata_json=json.dumps({"legacy":True,"wrong_count":item.get("n",0),"corrected_count":item.get("ok",0),"last":item.get("last")},ensure_ascii=False)));migrated["mistakes"]+=1
         s.commit()
-        return {"saved_keys":list(cleaned),"message":"Legacy browser data safely archived in the local database."}
+        return {"saved_keys":list(cleaned),"migrated":migrated,"message":"Raw legacy data archived; memo and mistake-note items migrated."}
 @app.get("/api/legacy/status")
 def legacy_status():
     with Session() as s:
         row=s.get(LegacyArchive,"legacy-browser-backup")
         if not row: return {"imported":False,"keys":[]}
         payload=json.loads(row.payload)
-        return {"imported":True,"keys":list(payload),"wrong_terms":len(payload.get("aws_wrong",{})),"personal_memos":len(payload.get("aws_memos",[]))}
+        memos=list(s.scalars(select(StudyMemo)))
+        return {"imported":True,"keys":list(payload),"wrong_terms":len(payload.get("aws_wrong",{})),"personal_memos":len(payload.get("aws_memos",[])),"migrated_memos":len([m for m in memos if m.metadata_json and json.loads(m.metadata_json).get("legacy")])}
 
 @app.get("/api/mistakes")
 def list_mistakes(limit: int = 200):
@@ -359,9 +376,224 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
         for x in payload.get("glossary",[]):
             if s.get(Glossary,x["id"]): continue
             s.add(Glossary(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),term=x["term"],definition=x["definition"]));counts["glossary"]+=1
+        for x in payload.get("memos",[]):
+            if s.get(StudyMemo,x["id"]): continue
+            s.add(StudyMemo(id=x["id"],question_id=x.get("question_id"),term=x.get("term",""),body=x["body"],category=x.get("category","memo"),metadata_json=json.dumps(x.get("metadata",{}),ensure_ascii=False)));counts.setdefault("memos",0);counts["memos"]+=1
+        for x in payload.get("sessions",[]):
+            if s.get(QuizSession,x["id"]): continue
+            s.add(QuizSession(id=x["id"],mode=x["mode"],exam=x.get("exam","A"),config_json=json.dumps(x.get("config",{}),ensure_ascii=False),question_ids_json=json.dumps(x.get("question_ids",[]),ensure_ascii=False),started_at=datetime.fromisoformat(x["started_at"].replace("Z","+00:00")),completed_at=datetime.fromisoformat(x["completed_at"].replace("Z","+00:00")) if x.get("completed_at") else None,total=x.get("total",0),correct=x.get("correct",0),score=x.get("score",0)));counts.setdefault("sessions",0);counts["sessions"]+=1
         legacy=payload.get("legacy_archive")
         if legacy:
             row=s.get(LegacyArchive,"legacy-browser-backup")
             if row is None: s.add(LegacyArchive(id="legacy-browser-backup",payload=json.dumps(legacy,ensure_ascii=False)))
         s.commit()
     return {"imported":counts,"duplicates_skipped":True}
+
+
+# Full-feature workflows: sessions, memos, question formats, glossary-generated practice.
+import uuid, hashlib, re
+from pydantic import BaseModel, Field
+class MemoIn(BaseModel):
+    question_id: str | None = None
+    term: str = ""
+    body: str
+    category: str = "memo"
+    metadata: dict[str, Any] = Field(default_factory=dict)
+class MemoUpdate(BaseModel):
+    term: str | None = None
+    body: str | None = None
+    category: str | None = None
+class SessionIn(BaseModel):
+    mode: str
+    exam: str = "A"
+    config: dict[str, Any] = Field(default_factory=dict)
+    question_ids: list[str] = Field(default_factory=list)
+class SessionComplete(BaseModel):
+    total: int
+    correct: int
+    score: float = 0
+class FullQuestionUpdate(BaseModel):
+    exam: str | None = None
+    domain: str | None = None
+    topic: str | None = None
+    prompt: str | None = None
+    options: list[Any] | None = None
+    answer: str | None = None
+    explanation: str | None = None
+    difficulty: int | None = None
+    kind: str | None = None
+    structure: dict[str, Any] | None = None
+    approved: bool | None = None
+
+def _memo(m):
+    return {"id":m.id,"question_id":m.question_id,"term":m.term,"body":m.body,"category":m.category,
+            "metadata":json.loads(m.metadata_json or "{}"),"created_at":m.created_at.isoformat(),"updated_at":m.updated_at.isoformat()}
+def _validate_question(kind, structure, options, answer):
+    if kind not in {"mc","ordering","matching","case"}: raise HTTPException(400,"Unsupported question kind")
+    if kind=="mc" and len(options)<2: raise HTTPException(400,"Multiple-choice questions need at least two options")
+    if kind=="ordering":
+        items=structure.get("items",[]); order=structure.get("correct_order",[])
+        if len(items)<2 or len(items)!=len(order) or sorted(order)!=list(range(len(items))): raise HTTPException(400,"Ordering requires items and a valid correct_order index list")
+    if kind=="matching":
+        pairs=structure.get("pairs",[])
+        if len(pairs)<2 or any(not x.get("left") or not x.get("right") for x in pairs): raise HTTPException(400,"Matching requires at least two complete pairs")
+    if kind=="case":
+        subs=structure.get("subquestions",[])
+        if not structure.get("scenario") or len(subs)<2 or any(len(x.get("options",[]))<2 or not x.get("answer") for x in subs): raise HTTPException(400,"Case study requires a scenario and at least two complete subquestions")
+
+@app.get("/api/questions/full")
+def list_questions_full(exam: str | None = None, kind: str | None = None, domain: str | None = None, q: str = "", approved: bool | None = None, limit: int = 1000):
+    with Session() as s:
+        stmt=select(Question)
+        if exam: stmt=stmt.where(Question.exam==exam)
+        if kind: stmt=stmt.where(Question.kind==kind)
+        if domain: stmt=stmt.where(Question.domain==domain)
+        if approved is not None: stmt=stmt.where(Question.approved==approved)
+        rows=list(s.scalars(stmt.order_by(Question.created_at.desc()).limit(min(limit,2000))))
+        needle=q.casefold().strip()
+        if needle: rows=[x for x in rows if needle in (x.prompt+" "+x.domain+" "+x.topic).casefold()]
+        return [pack(x) for x in rows]
+
+@app.post("/api/questions/full")
+def create_full_question(data: QuestionIn):
+    _validate_question(data.kind,data.structure,data.options,data.answer)
+    qid=data.id or str(uuid.uuid4())
+    with Session() as s:
+        if s.get(Question,qid): raise HTTPException(409,"Question ID already exists")
+        q=Question(id=qid,exam=data.exam,domain=data.domain,topic=data.topic,prompt=data.prompt,
+            options=json.dumps(data.options,ensure_ascii=False),answer=data.answer,explanation=data.explanation,
+            source=data.source,difficulty=data.difficulty,approved=data.approved,kind=data.kind,
+            structure=json.dumps(data.structure,ensure_ascii=False))
+        s.add(q);s.commit();return pack(q)
+
+@app.put("/api/questions/{question_id}/full")
+def update_full_question(question_id: str, data: FullQuestionUpdate):
+    with Session() as s:
+        q=s.get(Question,question_id)
+        if not q: raise HTTPException(404,"Question not found")
+        vals=data.model_dump(exclude_unset=True)
+        kind=vals.get("kind",q.kind);structure=vals.get("structure",json.loads(q.structure or "{}"))
+        options=vals.get("options",json.loads(q.options or "[]"));answer=vals.get("answer",q.answer)
+        _validate_question(kind,structure,options,answer)
+        for k,v in vals.items():
+            if k=="options": q.options=json.dumps(v,ensure_ascii=False)
+            elif k=="structure": q.structure=json.dumps(v,ensure_ascii=False)
+            else: setattr(q,k,v)
+        s.commit();return pack(q)
+
+@app.delete("/api/questions/{question_id}")
+def delete_question(question_id: str):
+    with Session() as s:
+        q=s.get(Question,question_id)
+        if not q: raise HTTPException(404,"Question not found")
+        for a in list(s.scalars(select(Attempt).where(Attempt.question_id==question_id))): s.delete(a)
+        r=s.get(Review,question_id)
+        if r: s.delete(r)
+        for m in list(s.scalars(select(StudyMemo).where(StudyMemo.question_id==question_id))): s.delete(m)
+        s.delete(q);s.commit();return {"deleted":question_id}
+
+@app.get("/api/memos")
+def list_memos(category: str | None = None, q: str = "", limit: int = 500):
+    with Session() as s:
+        stmt=select(StudyMemo).order_by(StudyMemo.updated_at.desc())
+        if category: stmt=stmt.where(StudyMemo.category==category)
+        rows=list(s.scalars(stmt.limit(min(limit,1000))))
+        needle=q.casefold()
+        if needle: rows=[m for m in rows if needle in (m.term+" "+m.body).casefold()]
+        return [_memo(m) for m in rows]
+@app.post("/api/memos")
+def create_memo(data: MemoIn):
+    mid=str(uuid.uuid4());now=datetime.now(timezone.utc)
+    with Session() as s:
+        m=StudyMemo(id=mid,question_id=data.question_id,term=data.term,body=data.body,category=data.category,
+            metadata_json=json.dumps(data.metadata,ensure_ascii=False),created_at=now,updated_at=now)
+        s.add(m);s.commit();return _memo(m)
+@app.put("/api/memos/{memo_id}")
+def update_memo(memo_id: str, data: MemoUpdate):
+    with Session() as s:
+        m=s.get(StudyMemo,memo_id)
+        if not m: raise HTTPException(404,"Memo not found")
+        for k,v in data.model_dump(exclude_unset=True).items(): setattr(m,k,v)
+        m.updated_at=datetime.now(timezone.utc);s.commit();return _memo(m)
+@app.delete("/api/memos/{memo_id}")
+def delete_memo(memo_id: str):
+    with Session() as s:
+        m=s.get(StudyMemo,memo_id)
+        if not m: raise HTTPException(404,"Memo not found")
+        s.delete(m);s.commit();return {"deleted":memo_id}
+
+@app.post("/api/sessions")
+def start_session(data: SessionIn):
+    sid=str(uuid.uuid4())
+    with Session() as s:
+        x=QuizSession(id=sid,mode=data.mode,exam=data.exam,config_json=json.dumps(data.config,ensure_ascii=False),
+            question_ids_json=json.dumps(data.question_ids,ensure_ascii=False))
+        s.add(x);s.commit()
+        return {"id":sid,"mode":x.mode,"started_at":x.started_at.isoformat()}
+@app.patch("/api/sessions/{session_id}/complete")
+def complete_session(session_id: str, data: SessionComplete):
+    with Session() as s:
+        x=s.get(QuizSession,session_id)
+        if not x: raise HTTPException(404,"Session not found")
+        x.total=data.total;x.correct=data.correct;x.score=data.score;x.completed_at=datetime.now(timezone.utc)
+        s.commit();return {"id":x.id,"total":x.total,"correct":x.correct,"score":x.score,"completed_at":x.completed_at.isoformat()}
+@app.get("/api/sessions")
+def list_sessions(limit: int = 100):
+    with Session() as s:
+        rows=list(s.scalars(select(QuizSession).order_by(QuizSession.started_at.desc()).limit(min(limit,500))))
+        return [{"id":x.id,"mode":x.mode,"exam":x.exam,"config":json.loads(x.config_json),"question_ids":json.loads(x.question_ids_json),"started_at":x.started_at.isoformat(),"completed_at":x.completed_at.isoformat() if x.completed_at else None,"total":x.total,"correct":x.correct,"score":x.score} for x in rows]
+
+@app.post("/api/practice/glossary")
+def build_glossary_practice(exam: str = "A", domain: str = ""):
+    with Session() as s:
+        stmt=select(Glossary)
+        if exam!="all": stmt=stmt.where(Glossary.exam==exam)
+        if domain: stmt=stmt.where(Glossary.domain==domain)
+        terms=list(s.scalars(stmt))
+        created=[]
+        for x in terms:
+            peers=[y for y in terms if y.id!=x.id]
+            if len(peers)<3: peers=[y for y in s.scalars(select(Glossary).where(Glossary.exam==x.exam)) if y.id!=x.id]
+            if len(peers)<1: continue
+            distractors=sorted(peers,key=lambda y:hashlib.sha256((x.id+y.id).encode()).hexdigest())[:3]
+            for direction in ("term-to-definition","definition-to-term"):
+                qid="glossary-"+hashlib.sha256((x.id+direction).encode()).hexdigest()[:24]
+                if s.get(Question,qid): continue
+                correct=x.definition if direction=="term-to-definition" else x.term
+                opts=[correct]+[y.definition if direction=="term-to-definition" else y.term for y in distractors]
+                opts=sorted(opts,key=lambda v:hashlib.sha256((qid+v).encode()).hexdigest())
+                q=Question(id=qid,exam=x.exam,domain=x.domain,topic=x.term,
+                    prompt=(f"「{x.term}」の説明として正しいものはどれですか。" if direction=="term-to-definition" else f"次の説明に該当する用語はどれですか。\n{x.definition}"),
+                    options=json.dumps(opts,ensure_ascii=False),answer=correct,
+                    explanation=f"{x.term}: {x.definition}",source="glossary-generated",difficulty=2,approved=True,kind="mc",structure="{}")
+                s.add(q);created.append(qid)
+        s.commit()
+        ids=set(created)
+        # Include all matching generated items, including those created on previous runs.
+        rows=list(s.scalars(select(Question).where(Question.source=="glossary-generated")))
+        if exam!="all": rows=[q for q in rows if q.exam==exam]
+        if domain: rows=[q for q in rows if q.domain==domain]
+        return [pack(q) for q in rows]
+
+@app.get("/api/history")
+def list_history_full(limit: int = 200):
+    with Session() as s:
+        rows=list(s.scalars(select(Attempt).order_by(Attempt.answered_at.desc()).limit(min(limit,1000))))
+        out=[]
+        for a in rows:
+            q=s.get(Question,a.question_id)
+            out.append({"question":pack(q) if q else None,"user_answer":json.loads(a.user_answer) if a.user_answer.startswith(("[","{")) else a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat(),"session_id":a.session_id})
+        return out
+
+@app.get("/api/review/queue")
+def review_queue(exam: str = "A", limit: int = 200):
+    now=datetime.now(timezone.utc)
+    with Session() as s:
+        qs=list(s.scalars(select(Question).where(Question.approved==True).limit(2000)))
+        if exam!="all": qs=[q for q in qs if q.exam==exam]
+        out=[]
+        for q in qs:
+            r=s.get(Review,q.id)
+            if r is None or r.next_review_at.replace(tzinfo=timezone.utc)<=now:
+                out.append({**pack(q),"review":None if r is None else {"interval_days":r.interval_days,"streak":r.streak,"next_review_at":r.next_review_at.isoformat()}})
+        return out[:min(limit,500)]
