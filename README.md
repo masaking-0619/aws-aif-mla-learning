@@ -40,10 +40,10 @@ npm run dev
 
 ## AI問題生成
 `backend/.env.example` を `backend/.env` にコピーし、`AI_API_KEY` を自分のプロバイダーキーに置き換えてください。APIキーをフロントエンドやGitHubへ登録しないでください。`.env` は `.gitignore` で除外されています。
-```powershell
-$env:AI_API_KEY="あなたのAPIキー"
-$env:AI_MODEL="gpt-4o-mini"
-$env:AI_BASE_URL="https://api.openai.com/v1"
+```dotenv
+AI_API_KEY=あなたのAPIキー
+AI_MODEL=gpt-4o-mini
+AI_BASE_URL=https://api.openai.com/v1
 ```
 AI生成問題は自動的に未承認で保存されます。APIキー未設定でも、手動作成と外部JSONインポートは利用できます。
 
