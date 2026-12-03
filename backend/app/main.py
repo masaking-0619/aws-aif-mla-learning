@@ -325,7 +325,28 @@ def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
                 if not s.get(StudyMemo,mid):
                     s.add(StudyMemo(id=mid,term=str(term),body=body,category="mistake",metadata_json=json.dumps({"legacy":True,"wrong_count":item.get("n",0),"corrected_count":item.get("ok",0),"last":item.get("last")},ensure_ascii=False)));migrated["mistakes"]+=1
         s.commit()
-        return {"saved_keys":list(cleaned),"migrated":migrated,"message":"Raw legacy data archived; memo and mistake-note items migrated."}
+        # Build stable glossary question IDs, then schedule every legacy wrong term for review.
+        if isinstance(wrong,dict) and wrong:
+            build_glossary_practice(exam="all",domain="")
+            with Session() as s2:
+                all_terms=list(s2.scalars(select(Glossary)))
+                for term,item in wrong.items():
+                    g=next((x for x in all_terms if x.term.casefold()==str(term).casefold()),None)
+                    if not g: continue
+                    for direction in ("term-to-definition","definition-to-term"):
+                        qid="glossary-"+hashlib.sha256((g.id+direction).encode()).hexdigest()[:24]
+                        if not s2.get(Question,qid): continue
+                        r=s2.get(Review,qid)
+                        if r is None: r=Review(question_id=qid);s2.add(r)
+                        r.interval_days=1;r.streak=0;r.next_review_at=datetime.now(timezone.utc)
+                        if isinstance(item,dict) and item.get("last"):
+                            try:
+                                stamp=float(item["last"]);stamp=stamp/1000 if stamp>100000000000 else stamp
+                                r.last_seen_at=datetime.fromtimestamp(stamp,timezone.utc)
+                            except (ValueError,TypeError,OverflowError): pass
+                        migrated["memos"]+=0;migrated.setdefault("review_questions",0);migrated["review_questions"]+=1
+                s2.commit()
+        return {"saved_keys":list(cleaned),"migrated":migrated,"message":"Raw legacy data archived; memo, mistake-note and review-queue items migrated."}
 @app.get("/api/legacy/status")
 def legacy_status():
     with Session() as s:
