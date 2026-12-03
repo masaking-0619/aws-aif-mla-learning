@@ -1,20 +1,298 @@
-import{useEffect,useMemo,useState}from'react';
-type Q={id:string;exam:string;domain:string;topic:string;prompt:string;options:(string|{label:string;value:string})[];answer:string;explanation:string;source:string;difficulty:number;approved:boolean};
-const API='http://localhost:8000/api';
-const demo:Q[]=[];
-async function request<T>(path:string,init?:RequestInit):Promise<T>{const r=await fetch(API+path,{headers:{'Content-Type':'application/json',...(init?.headers||{})},...init});if(!r.ok)throw new Error(await r.text());return r.json()}
-function GlossaryPanel({exam}:{exam:string}){const [items,setItems]=useState<any[]>([]),[term,setTerm]=useState('');useEffect(()=>{request<any[]>('/glossary?limit=1000').then(setItems).catch(()=>setItems([]))},[]);const list=items.filter(x=>(exam==='all'||x.exam===exam)&&(!term||[x.term,x.definition,x.domain].join(' ').toLowerCase().includes(term.toLowerCase())));return <section className="panel"><h3>用語集</h3><input placeholder="用語・説明・分野を検索" value={term} onChange={e=>setTerm(e.target.value)}/><p>{list.length}件</p>{list.map(x=><div className="gloss" key={x.id}><small>{x.exam==='A'?'AIF':'MLA'} / {x.domain}</small><b>{x.term}</b><p>{x.definition}</p></div>)}</section>}
-export default function App(){const[page,setPage]=useState('dashboard'),[questions,setQuestions]=useState<Q[]>([]),[mistakes,setMistakes]=useState<any[]>([]),[dueQuestions,setDueQuestions]=useState<Q[]>([]),[stats,setStats]=useState({questions:0,attempts:0,correct:0,accuracy:0}),[dueCount,setDueCount]=useState(0),[err,setErr]=useState(''),[loading,setLoading]=useState(true),[exam,setExam]=useState('A'),[domain,setDomain]=useState('すべて'),[search,setSearch]=useState(''),[quiz,setQuiz]=useState<Q[]>([]),[index,setIndex]=useState(0),[choice,setChoice]=useState(''),[feedback,setFeedback]=useState<any>(null),[draft,setDraft]=useState({exam:'A',domain:'生成AI',topic:'',prompt:'',options:'',answer:'',explanation:'',difficulty:2}),[toast,setToast]=useState('');
-async function refresh(){setLoading(true);try{const[q,s,d,m]=await Promise.all([request<Q[]>('/questions?limit=1000'),request<any>('/stats'),request<Q[]>('/review/due'),request<any[]>('/mistakes')]);setQuestions(q);setStats(s);setDueCount(d.length);setDueQuestions(d);setMistakes(m);setErr('')}catch(e:any){setErr('APIに接続できません。backendを起動してください。 '+e.message)}finally{setLoading(false)}}
-useEffect(()=>{refresh()},[]);
-const filtered=useMemo(()=>questions.filter(q=>(exam==='all'||q.exam===exam)&&(domain==='すべて'||q.domain===domain)&&(!search||[q.prompt,q.domain,q.topic,...q.options.map(o=>typeof o==='string'?o:o.label)].join(' ').toLowerCase().includes(search.toLowerCase()))),[questions,exam,domain,search]);
-const domains=[...new Set(questions.filter(q=>exam==='all'||q.exam===exam).map(q=>q.domain).filter(Boolean))];const titles:Record<string,string>={dashboard:'学習ダッシュボード',practice:'問題演習',questions:'問題バンク',editor:'オリジナル問題の作成',import:'外部AI問題の取り込み',glossary:'用語・問題検索',mistakes:'間違いノート',quiz:'演習中'};const [aiPrompt,setAiPrompt]=useState('AWS AIFの実務シナリオ型の4択問題を作成してください');const [aiCount,setAiCount]=useState(5);const [aiDomain,setAiDomain]=useState('生成AI');
-function notify(s:string){setToast(s);setTimeout(()=>setToast(''),2600)}
-function startQuiz(){const dueIds=new Set(dueQuestions.map(q=>q.id));const duePool=filtered.filter(q=>q.approved&&dueIds.has(q.id));const pool=duePool.length?duePool:filtered.filter(q=>q.approved);if(!pool.length){notify('承認済みの問題がありません。問題を承認するかインポートしてください。');return}setQuiz([...pool].sort(()=>Math.random()-.5).slice(0,Math.min(20,pool.length)));setIndex(0);setChoice('');setFeedback(null);setPage('quiz')}
-async function submit(){const q=quiz[index];if(!q||!choice)return;try{const r=await request<any>(`/questions/${q.id}/attempt`,{method:'POST',body:JSON.stringify({user_answer:choice})});setFeedback(r);await refresh()}catch(e:any){notify(e.message)}}
-function next(){if(index+1>=quiz.length){setPage('dashboard');setFeedback(null);notify('今回の演習を終了しました');return}setIndex(index+1);setChoice('');setFeedback(null)}
-async function create(){try{const opts=draft.options.split('\n').map(x=>x.trim()).filter(Boolean);if(!draft.prompt.trim()||!draft.answer.trim())throw new Error('問題文と正解は必須です');await request('/questions',{method:'POST',body:JSON.stringify({...draft,options:opts,source:'manual',approved:false})});setDraft({...draft,topic:'',prompt:'',options:'',answer:'',explanation:''});await refresh();notify('問題を下書き保存しました。内容を確認して承認してください。')}catch(e:any){notify(e.message)}}
-async function approve(q:Q){try{await request('/questions/'+q.id,{method:'PATCH',body:JSON.stringify({approved:!q.approved})});await refresh();notify(q.approved?'承認を解除しました':'問題を承認しました')}catch(e:any){notify(e.message)}}
-async function importFile(file:File){try{const obj=JSON.parse(await file.text());if(obj.format==='aws-study-full-backup'){const r=await request<any>('/backup/import',{method:'POST',body:JSON.stringify(obj)});await refresh();notify('バックアップ復元: '+JSON.stringify(r.imported));return}if(obj.format==='aws-study-legacy-backup'){const r=await request<any>('/legacy/import',{method:'POST',body:JSON.stringify(obj)});notify('旧版の学習履歴を保存しました: '+r.saved_keys.join(', '));return}const items=Array.isArray(obj)?obj:obj.questions||obj.items;if(!Array.isArray(items))throw new Error('questions配列が見つかりません');const normalized=items.map((q:any)=>({...q,exam:q.exam||'A',domain:q.domain||q.category||'',topic:q.topic||'',prompt:q.prompt||q.q,options:q.options||(q.w?[q.answer||q.a,...q.w]:[]),answer:q.answer||q.a,explanation:q.explanation||q.x||'',source:q.source||'external-ai',approved:false}));const r=await request<any>('/questions/import',{method:'POST',body:JSON.stringify({questions:normalized})});await refresh();notify(`取り込み ${r.created.length}件 / 重複スキップ ${r.skipped_duplicates.length}件。すべて未承認です。`)}catch(e:any){notify('取り込み失敗: '+e.message)}}
-async function exportFile(){try{const data=await request<any>('/backup');const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aws-study-backup.json';a.click();URL.revokeObjectURL(a.href)}catch(e:any){notify(e.message)}}
-async function generateAI(){try{const r=await request<any>('/ai/generate',{method:'POST',body:JSON.stringify({prompt:aiPrompt,count:aiCount,exam:exam==='all'?'A':exam,domain:aiDomain})});const saved=await request<any>('/questions/import',{method:'POST',body:JSON.stringify({questions:r.questions})});await refresh();notify('AI生成 '+saved.created.length+'件。すべて未承認で保存しました。')}catch(e:any){notify('AI生成エラー: '+e.message)}}const q=quiz[index];return <div className="shell"><aside><div className="brand">☁ AWS Study<span>WORKBENCH</span></div><nav>{[['dashboard','▦','ダッシュボード'],['practice','◉','問題演習'],['questions','▤','問題バンク'],['editor','＋','問題を作成'],['import','⇧','AI問題を取り込む'],['glossary','⌕','用語・問題検索'],['mistakes','↻','間違いノート']].map(([id,ic,t])=><button className={page===id?'active':''} onClick={()=>setPage(id)} key={id}><b>{ic}</b>{t}</button>)}</nav><div className="sidefoot">AIF優先 / MLAデータ保持<br/>ローカル学習環境</div></aside><main><header><div><small>LEARNING CONSOLE / AWS CERTIFICATION</small><h1>{titles[page]||'AWS Study'}</h1></div><button className="ghost" onClick={exportFile}>↓ バックアップ</button></header>{err&&<div className="alert">{err}</div>}{loading?<div className="panel">データを読み込んでいます…</div>:<>{page==='dashboard'&&<><div className="hero"><div><span className="eyebrow">YOUR LEARNING, YOUR PACE</span><h2>知識を、使える力に。</h2><p>AWS AIFの合格を最優先に、解答履歴から復習タイミングを調整します。</p><button className="primary" onClick={()=>setPage('practice')}>学習を始める →</button></div><div className="heroicon">AIF<span>01</span></div></div><section className="metrics"><article><small>登録問題数</small><strong>{stats.questions}</strong><em>問題バンク</em></article><article><small>累計解答数</small><strong>{stats.attempts}</strong><em>学習記録</em></article><article><small>正答率</small><strong>{stats.accuracy}%</strong><em>{stats.correct}問正解</em></article><article><small>復習待ち</small><strong>{dueCount}</strong><em>今日の復習対象</em></article></section><div className="columns"><section className="panel"><h3>今日の学習</h3><p>出題は正誤履歴・最終回答日・難易度に応じて調整されます。固定周期のローテーションは使いません。</p><button className="primary" onClick={()=>setPage('practice')}>問題を選ぶ</button></section><section className="panel"><h3>データの安全性</h3><p>外部AIから取り込んだ問題は未承認で保存されます。内容を確認してから正式な演習に使えます。</p><button onClick={()=>setPage('import')}>問題を取り込む</button></section></div></>}{page==='practice'&&<section className="panel"><h3>演習条件</h3><div className="filters"><label>試験<select value={exam} onChange={e=>{setExam(e.target.value);setDomain('すべて')}}><option value="A">AWS AI Practitioner (AIF)</option><option value="M">ML Engineer Associate (MLA)</option><option value="all">AIF + MLA</option></select></label><label>分野<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(d=><option key={d}>{d}</option>)}</select></label></div><p>{filtered.filter(q=>q.approved).length}件の承認済み問題が出題対象です。</p><button className="primary" onClick={startQuiz}>ランダム演習を開始（最大20問）</button></section>}{page==='quiz'&&q&&<section className="panel quiz"><div className="progress">QUESTION {index+1} / {quiz.length}</div><div className="bar"><i style={{width:(index/quiz.length*100)+'%'}}/></div><p className="tag">{q.exam==='A'?'AIF':'MLA'} / {q.domain}</p><h2>{q.prompt}</h2>{q.options.map((o,i)=>{const v=typeof o==='string'?o:o.value;return <button key={i} className={'option '+(choice===v?'chosen':'')} disabled={!!feedback} onClick={()=>setChoice(v)}>{String.fromCharCode(65+i)}　{typeof o==='string'?o:o.label}</button>})}{feedback?<div className={feedback.correct?'good':'bad'}><b>{feedback.correct?'正解！':'不正解'}</b><p>正解：{feedback.answer}</p><p>{feedback.explanation}</p><small>次回復習: {feedback.interval_days}日後</small><button className="primary" onClick={next}>次の問題へ</button></div>:<button className="primary" disabled={!choice} onClick={submit}>回答する</button>}</section>}{page==='questions'&&<><div className="toolbar"><input placeholder="問題文・分野で検索" value={search} onChange={e=>setSearch(e.target.value)}/><select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option><option value="all">すべて</option></select></div>{filtered.map(q=><article className="panel qcard" key={q.id}><div className="qmeta">{q.exam} / {q.domain} / {q.source} <span className={q.approved?'approved':'pending'}>{q.approved?'承認済み':'確認待ち'}</span></div><b>{q.prompt}</b><p>{q.options.map(o=>typeof o==='string'?o:o.label).join('　 /　 ')}</p>{!q.approved&&<button onClick={()=>approve(q)}>内容を確認して承認</button>}<details><summary>正解・解説を見る</summary><p>正解：{q.answer}</p><p>{q.explanation}</p></details></article>)}</>}{page==='editor'&&<section className="panel form"><p className="muted">手作りの問題は下書きとして保存されます。正解・解説を確認後に承認する運用です。</p><label>試験<select value={draft.exam} onChange={e=>setDraft({...draft,exam:e.target.value})}><option value="A">AIF</option><option value="M">MLA</option></select></label><label>分野<input value={draft.domain} onChange={e=>setDraft({...draft,domain:e.target.value})}/></label><label>トピック<input value={draft.topic} onChange={e=>setDraft({...draft,topic:e.target.value})}/></label><label>問題文<textarea value={draft.prompt} onChange={e=>setDraft({...draft,prompt:e.target.value})}/></label><label>選択肢（1行に1つ）<textarea value={draft.options} onChange={e=>setDraft({...draft,options:e.target.value})}/></label><label>正解<input value={draft.answer} onChange={e=>setDraft({...draft,answer:e.target.value})}/></label><label>解説<textarea value={draft.explanation} onChange={e=>setDraft({...draft,explanation:e.target.value})}/></label><button className="primary" onClick={create}>下書き保存</button></section>}{page==='import'&&<section className="panel"><h3>AIで問題を新規作成</h3><p>サーバー側に設定したAIプロバイダーを利用します。APIキーはブラウザへ渡しません。</p><label>試験<select value={exam==='all'?'A':exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option></select></label><label>分野<input value={aiDomain} onChange={e=>setAiDomain(e.target.value)}/></label><label>問題数<input type="number" min="1" max="20" value={aiCount} onChange={e=>setAiCount(Math.max(1,Math.min(20,+e.target.value)))}/></label><label>作成指示<textarea value={aiPrompt} onChange={e=>setAiPrompt(e.target.value)}/></label><button className="primary" onClick={generateAI}>AIで問題を生成する（未承認で保存）</button><hr/><h3>ChatGPT / Claudeなど外部で作成した問題を取り込む</h3><p>JSON形式の問題集を読み込みます。取り込んだ問題はすべて未承認で保存され、重複IDはスキップされます。</p><div className="drop"><input type="file" accept=".json,application/json" onChange={e=>e.target.files?.[0]&&importFile(e.target.files[0])}/></div><h4>対応形式の例</h4><pre>{JSON.stringify({questions:[{exam:'A',domain:'生成AI',prompt:'問題文',options:['選択肢A','選択肢B'],answer:'選択肢A',explanation:'解説',source:'external-ai',approved:false}]},null,2)}</pre><button onClick={()=>{const blob=new Blob([JSON.stringify({questions:[]},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='question-template.json';a.click()}}>JSONテンプレートを保存</button></section>}{page==='glossary'&&<GlossaryPanel exam={exam}/>}{page==='mistakes'&&<section className="panel"><h3>間違いノート</h3><p>間違えた問題を自動で集計しています。再挑戦すると復習間隔も更新されます。</p>{mistakes.length===0?<p>今のところ間違いはありません。</p>:mistakes.map(q=><article className="panel qcard" key={q.id}><div className="qmeta">{q.exam==='A'?'AIF':'MLA'} / {q.domain} <span className="pending">誤答 {q.wrong_count}回</span></div><b>{q.prompt}</b><p>正解：{q.answer}</p><p>{q.explanation}</p><button className="primary" onClick={()=>{setQuiz([q]);setIndex(0);setChoice('');setFeedback(null);setPage('quiz')}}>この問題を復習する</button></article>)}</section>}</>}</main>{toast&&<div className="toast">{toast}</div>}</div>}
+import { useEffect, useMemo, useState } from "react";
+
+type Kind = "mc" | "ordering" | "matching" | "case";
+type Question = {
+  id:string; exam:string; domain:string; topic:string; prompt:string; options:any[];
+  answer:string; explanation:string; source:string; difficulty:number; approved:boolean;
+  kind:Kind; structure:any; unscored?:boolean;
+};
+type Memo = {id:string;question_id?:string|null;term:string;body:string;category:string;metadata:any;created_at:string;updated_at:string};
+type AttemptResult = {question:Question;answer:any;correct:boolean|null;explanation?:string;unscored?:boolean};
+type Page = "dashboard"|"practice"|"mock"|"integrated"|"endless"|"quiz"|"questions"|"editor"|"import"|"glossary"|"notes"|"history"|"sessions";
+const API="http://localhost:8000/api";
+async function request<T>(path:string,init?:RequestInit):Promise<T>{
+  const r=await fetch(API+path,{headers:{"Content-Type":"application/json",...(init?.headers||{})},...init});
+  if(!r.ok){let message=await r.text();try{message=JSON.parse(message).detail||message}catch{}throw new Error(message)}
+  return r.json();
+}
+const shuffle=<T,>(a:T[])=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+const domainKey=(q:Question)=>{
+  const s=(q.domain+" "+q.topic+" "+q.prompt).toLowerCase();
+  if(/機械学習|評価指標|データ基盤|手法・指標/.test(s))return 1;
+  if(/生成ai|プロンプト|rag|トークン|ハルシネーション/.test(s))return 2;
+  if(/aws ai|bedrock|sagemaker|基盤モデル|推論|エージェント/.test(s))return 3;
+  if(/clarify|公平|バイアス|説明可能|透明性|モデルカード|責任あるai/.test(s))return 4;
+  if(/ガバナンス|セキュリティ|guardrail|iam|暗号|個人情報|コンプライアンス/.test(s))return 5;
+  return 0;
+};
+const labels:Record<string,string>={dashboard:"ダッシュボード",practice:"範囲別演習",mock:"模擬試験",integrated:"統合模擬試験",endless:"無限連鎖",questions:"問題バンク",editor:"問題作成",import:"AI・JSON取り込み",glossary:"用語検索",notes:"間違いノート・メモ",history:"解答履歴",sessions:"受験履歴",quiz:"演習中"};
+const emptyDraft={exam:"A",domain:"生成AI",topic:"",prompt:"",options:"",answer:"",explanation:"",difficulty:2,kind:"mc" as Kind,items:"",pairs:"",scenario:"",subquestions:""};
+export default function App(){
+  const [page,setPage]=useState<Page>("dashboard");
+  const [questions,setQuestions]=useState<Question[]>([]);
+  const [glossary,setGlossary]=useState<any[]>([]);
+  const [memos,setMemos]=useState<Memo[]>([]);
+  const [mistakes,setMistakes]=useState<any[]>([]);
+  const [due,setDue]=useState<Question[]>([]);
+  const [history,setHistory]=useState<any[]>([]);
+  const [sessions,setSessions]=useState<any[]>([]);
+  const [stats,setStats]=useState<any>({questions:0,attempts:0,correct:0,accuracy:0});
+  const [legacy,setLegacy]=useState<any>({imported:false});
+  const [loading,setLoading]=useState(true),[error,setError]=useState(""),[toast,setToast]=useState("");
+  const [exam,setExam]=useState("A"),[domain,setDomain]=useState("すべて"),[search,setSearch]=useState("");
+  const [count,setCount]=useState(20),[feedbackEnabled,setFeedbackEnabled]=useState(true),[sourceFilter,setSourceFilter]=useState("all");
+  const [quiz,setQuiz]=useState<Question[]>([]),[quizMode,setQuizMode]=useState("practice"),[quizIndex,setQuizIndex]=useState(0);
+  const [currentAnswer,setCurrentAnswer]=useState<any>(""),[feedback,setFeedback]=useState<any>(null),[records,setRecords]=useState<AttemptResult[]>([]);
+  const [sessionId,setSessionId]=useState<string|null>(null),[resultView,setResultView]=useState<AttemptResult[]|null>(null);
+  const [draft,setDraft]=useState(emptyDraft),[editingId,setEditingId]=useState<string|null>(null);
+  const [memoText,setMemoText]=useState(""),[memoTerm,setMemoTerm]=useState(""),[memoQuery,setMemoQuery]=useState("");
+  const [glossaryQuery,setGlossaryQuery]=useState("");
+  const [aiPrompt,setAiPrompt]=useState("AWS AIFの実務シナリオ型問題を、選択肢と詳しい解説付きで作成してください。");
+  const [aiCount,setAiCount]=useState(5),[aiDomain,setAiDomain]=useState("生成AI"),[aiKinds,setAiKinds]=useState<Kind[]>(["mc"]),[aiBusy,setAiBusy]=useState(false);
+  const [unscoredCount,setUnscoredCount]=useState(15);
+  const [legacyStatus,setLegacyStatus]=useState<any>(null);
+
+  function notify(s:string){setToast(s);window.setTimeout(()=>setToast(""),3500)}
+  async function refresh(){
+    setLoading(true);
+    try{
+      const [q,s,d,m,g,h,se,l]=await Promise.all([
+        request<Question[]>("/questions/full?limit=2000"),request<any>("/stats"),request<Question[]>("/review/queue?exam=all&limit=500"),
+        request<any[]>("/mistakes"),request<any[]>("/glossary?limit=2000"),request<any[]>("/history?limit=500"),
+        request<any[]>("/sessions?limit=200"),request<any>("/legacy/status")
+      ]);
+      setQuestions(q);setStats(s);setDue(d);setMistakes(m);setGlossary(g);setHistory(h);setSessions(se);setLegacy(l);setLegacyStatus(l);
+      setMemos(await request<Memo[]>("/memos?limit=1000"));setError("");
+    }catch(e:any){setError("APIに接続できません。backendが起動しているか確認してください。 "+e.message)}
+    finally{setLoading(false)}
+  }
+  useEffect(()=>{refresh()},[]);
+  const domains=useMemo(()=>Array.from(new Set(questions.filter(q=>exam==="all"||q.exam===exam).map(q=>q.domain).filter(Boolean))).sort(),[questions,exam]);
+  const filtered=useMemo(()=>questions.filter(q=>(exam==="all"||q.exam===exam)&&(domain==="すべて"||q.domain===domain)&&
+    (!search||[q.prompt,q.domain,q.topic,q.explanation,...q.options.map(x=>typeof x==="string"?x:x.label||"")].join(" ").toLowerCase().includes(search.toLowerCase()))&&
+    (sourceFilter==="all"||(sourceFilter==="legacy"&&q.source==="legacy-original")||(sourceFilter==="generated"&&q.source==="glossary-generated")||(sourceFilter==="manual"&&q.source==="manual"))),[questions,exam,domain,search,sourceFilter]);
+  const current=quiz[quizIndex];
+  const dueCount=due.filter(q=>exam==="all"||q.exam===exam).length;
+
+  function go(p:Page){setPage(p);setError("");setResultView(null)}
+  async function makePool(e:string,d:string){
+    const generated=await request<Question[]>("/practice/glossary?exam="+encodeURIComponent(e)+"&domain="+encodeURIComponent(d==="すべて"?"":d),{method:"POST"});
+    const base=questions.filter(q=>q.approved&&(e==="all"||q.exam===e)&&(d==="すべて"||q.domain===d));
+    const map=new Map<string,Question>();base.concat(generated).forEach(q=>map.set(q.id,q));
+    return Array.from(map.values());
+  }
+  async function beginSession(mode:string,list:Question[],config:any,fb:boolean){
+    if(!list.length){notify("出題できる問題がありません。条件を変えてください。");return}
+    try{
+      const s=await request<any>("/sessions",{method:"POST",body:JSON.stringify({mode,exam:exam,config,question_ids:list.map(q=>q.id)})});
+      setSessionId(s.id);setQuiz(list);setQuizMode(mode);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);setRecords([]);setResultView(null);setFeedbackEnabled(fb);setPage("quiz");
+    }catch(e:any){notify("演習を開始できません: "+e.message)}
+  }
+  async function startPractice(){
+    try{
+      let pool=await makePool(exam,domain);
+      if(!pool.length)pool=questions.filter(q=>q.approved&&(exam==="all"||q.exam===exam));
+      const dueIds=new Set(due.map(q=>q.id));const first=pool.filter(q=>dueIds.has(q.id));
+      const selected=shuffle(first.length?first:pool).slice(0,Math.min(count,first.length||pool.length));
+      await beginSession("practice",selected,{domain,prioritizeDue:true,count:selected.length},true);
+    }catch(e:any){notify(e.message)}
+  }
+  async function startMock(){
+    try{
+      const pool=await makePool(exam,domain);
+      const selected=shuffle(pool.filter(q=>q.approved)).slice(0,count);
+      await beginSession("mock",selected,{domain,count:count,source:sourceFilter,passLine:70},feedbackEnabled);
+    }catch(e:any){notify(e.message)}
+  }
+  async function startIntegrated(){
+    try{
+      setExam("A");const pool=await makePool("A","すべて");const scored:Question[]=[];const quotas=[10,12,14,7,7];
+      for(let k=1;k<=5;k++){const group=shuffle(pool.filter(q=>domainKey(q)===k&&!scored.some(x=>x.id===q.id)));scored.push(...group.slice(0,quotas[k-1]))}
+      if(scored.length<65){const used=new Set(scored.map(q=>q.id));scored.push(...shuffle(pool.filter(q=>!used.has(q.id))).slice(0,65-scored.length))}
+      if(scored.length<65){notify("統合模擬試験に必要な65問がありません。用語から問題を生成してください。現在: "+scored.length+"問");return}
+      const used=new Set(scored.map(q=>q.id));const pilots=shuffle(pool.filter(q=>!used.has(q.id))).slice(0,unscoredCount).map(q=>({...q,unscored:true}));
+      const list=shuffle(scored.slice(0,65).concat(pilots));
+      await beginSession("integrated",list,{scored:65,unscored:pilots.length,domainQuota:quotas,passScore:700},feedbackEnabled);
+    }catch(e:any){notify("統合模擬試験を準備できません: "+e.message)}
+  }
+  async function startEndless(){
+    try{const pool=await makePool(exam,domain);const selected=shuffle(pool.filter(q=>q.approved));await beginSession("endless",selected,{endless:true,domain},true)}
+    catch(e:any){notify(e.message)}
+  }
+  async function startReview(){
+    const selected=shuffle(due.filter(q=>exam==="all"||q.exam===exam)).slice(0,count);
+    await beginSession("review",selected,{reviewQueue:true,count:selected.length},true);
+  }
+  function answerComplete(q:Question,a:any){
+    if(q.kind==="ordering")return Array.isArray(a)&&a.length===q.structure.items.length;
+    if(q.kind==="matching")return q.structure.pairs.every((p:any)=>a&&a[p.left]);
+    if(q.kind==="case")return q.structure.subquestions.every((_:any,i:number)=>a&&a[String(i)]);
+    return typeof a==="string"&&a.length>0;
+  }
+  async function submitAnswer(){
+    if(!current||!answerComplete(current,currentAnswer))return;
+    try{
+      let result:any={correct:null,answer:current.answer,explanation:current.explanation};
+      if(!current.unscored)result=await request<any>("/questions/"+current.id+"/attempt",{method:"POST",body:JSON.stringify({user_answer:currentAnswer,session_id:sessionId})});
+      const record:AttemptResult={question:current,answer:currentAnswer,correct:current.unscored?null:!!result.correct,explanation:result.explanation,unscored:!!current.unscored};
+      setRecords(prev=>prev.concat(record));setFeedback(result);
+      await refresh();
+    }catch(e:any){notify("回答を保存できません: "+e.message)}
+  }
+  async function finishQuiz(finalRecords:AttemptResult[]){
+    const scored=finalRecords.filter(x=>!x.unscored&&x.correct!==null),correct=scored.filter(x=>x.correct).length;
+    if(sessionId){try{await request("/sessions/"+sessionId+"/complete",{method:"PATCH",body:JSON.stringify({total:scored.length,correct,score:scored.length?Math.round(correct/scored.length*100):0})})}catch{}}
+    setResultView(finalRecords);setFeedback(null);setPage("quiz");await refresh();
+  }
+  async function nextQuestion(){
+    if(!feedback)return;
+    if(quizMode==="endless"&&quizIndex>=quiz.length-1){
+      const next=shuffle(quiz);setQuiz(next);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);setRecords([]);notify("問題を一巡したので、順番を入れ替えて続けます。");return;
+    }
+    if(quizIndex>=quiz.length-1){await finishQuiz(records);return}
+    setQuizIndex(x=>x+1);setCurrentAnswer("");setFeedback(null);
+  }
+  function stopEndless(){finishQuiz(records)}
+  function retryWrong(){
+    if(!resultView)return;const wrong=resultView.filter(x=>!x.unscored&&!x.correct).map(x=>x.question);
+    if(wrong.length)beginSession("retry",shuffle(wrong),{retry:true},true);else notify("間違えた問題はありません。");
+  }
+  function domainSummary(rows:AttemptResult[]){
+    const map:Record<string,{ok:number;total:number}>={};
+    rows.filter(x=>!x.unscored&&x.correct!==null).forEach(x=>{const key=x.question.domain||"その他";map[key]=map[key]||{ok:0,total:0};map[key].total++;if(x.correct)map[key].ok++});
+    return Object.entries(map).map(([name,v])=>({name,ok:v.ok,total:v.total,rate:Math.round(v.ok/v.total*100)}));
+  }
+
+  async function saveDraft(){
+    try{
+      let kind=draft.kind,structure:any={},options=draft.options.split("\n").map(x=>x.trim()).filter(Boolean),answer=draft.answer;
+      if(kind==="ordering"){const items=draft.items.split("\n").map(x=>x.trim()).filter(Boolean);structure={items,correct_order:items.map((_:string,i:number)=>i)};options=[];answer="ordering"}
+      if(kind==="matching"){const pairs=draft.pairs.split("\n").map(x=>x.split("=>").map(y=>y.trim())).filter(x=>x.length===2&&x[0]&&x[1]).map(x=>({left:x[0],right:x[1]}));structure={pairs};options=[];answer="matching"}
+      if(kind==="case"){structure={scenario:draft.scenario,subquestions:JSON.parse(draft.subquestions||"[]")};options=[];answer="case"}
+      const payload={exam:draft.exam,domain:draft.domain,topic:draft.topic,prompt:draft.prompt,options,answer,explanation:draft.explanation,difficulty:draft.difficulty,kind,structure,source:"manual",approved:false};
+      if(!draft.prompt.trim())throw new Error("問題文は必須です");
+      if(editingId){await request("/questions/"+editingId+"/full",{method:"PUT",body:JSON.stringify(payload)});notify("問題を更新しました。承認状態は内容確認後に設定してください。")}
+      else{await request("/questions/full",{method:"POST",body:JSON.stringify(payload)});notify("問題を下書き保存しました。")}
+      setDraft(emptyDraft);setEditingId(null);await refresh();setPage("questions");
+    }catch(e:any){notify("保存できません: "+e.message)}
+  }
+  function editQuestion(q:Question){
+    setEditingId(q.id);setDraft({...emptyDraft,exam:q.exam,domain:q.domain,topic:q.topic,prompt:q.prompt,options:q.options.map(x=>typeof x==="string"?x:x.label).join("\n"),answer:q.answer,explanation:q.explanation,difficulty:q.difficulty,kind:q.kind||"mc",
+      items:(q.structure?.items||[]).join("\n"),pairs:(q.structure?.pairs||[]).map((p:any)=>p.left+" => "+p.right).join("\n"),scenario:q.structure?.scenario||"",subquestions:JSON.stringify(q.structure?.subquestions||[],null,2)});
+    setPage("editor");
+  }
+  async function approve(q:Question){try{await request("/questions/"+q.id,{method:"PATCH",body:JSON.stringify({approved:!q.approved})});await refresh();notify(q.approved?"承認を解除しました":"問題を承認しました")}catch(e:any){notify(e.message)}}
+  async function removeQuestion(q:Question){if(!window.confirm("この問題と関連する解答履歴を削除しますか？"))return;try{await request("/questions/"+q.id,{method:"DELETE"});await refresh();notify("問題を削除しました")}catch(e:any){notify(e.message)}}
+  async function importFile(file:File){
+    try{
+      const obj=JSON.parse(await file.text());
+      if(obj.format==="aws-study-full-backup"){const r=await request<any>("/backup/import",{method:"POST",body:JSON.stringify(obj)});notify("バックアップ復元: "+JSON.stringify(r.imported));await refresh();return}
+      if(obj.format==="aws-study-legacy-backup"){const r=await request<any>("/legacy/import",{method:"POST",body:JSON.stringify(obj)});notify("旧版データを保存・移行: "+JSON.stringify(r.migrated));await refresh();return}
+      const items=Array.isArray(obj)?obj:obj.questions||obj.items;if(!Array.isArray(items))throw new Error("questions配列がありません");
+      const normalized=items.map((x:any)=>{
+        let kind=x.kind||"mc",structure=x.structure||{};
+        if(x.t==="ord"){kind="ordering";structure={items:x.s||[],correct_order:(x.s||[]).map((_:any,i:number)=>i)}}
+        if(x.t==="mat"){kind="matching";structure={pairs:x.p||[]}}
+        if(x.t==="case"){kind="case";structure={scenario:x.sc,subquestions:x.qs||[]}}
+        const options=x.options||(x.w?[x.answer||x.a,...x.w]:[]);
+        return {...x,exam:x.exam||"A",domain:x.domain||x.category||"",topic:x.topic||"",prompt:x.prompt||x.q,options,answer:x.answer||x.a||kind,explanation:x.explanation||x.x||"",kind,structure,source:"external-ai",approved:false};
+      });
+      const r=await request<any>("/questions/import",{method:"POST",body:JSON.stringify({questions:normalized})});
+      await refresh();notify("取り込み "+r.created.length+"件 / 重複・既存 "+r.skipped_duplicates.length+"件。すべて未承認です。");
+    }catch(e:any){notify("取り込み失敗: "+e.message)}
+  }
+  async function exportBackup(){
+    try{const data=await request<any>("/backup");const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="aws-study-full-backup.json";a.click();URL.revokeObjectURL(url)}
+    catch(e:any){notify(e.message)}
+  }
+  async function generateAI(){
+    setAiBusy(true);
+    try{const r=await request<any>("/ai/generate",{method:"POST",body:JSON.stringify({prompt:aiPrompt,count:aiCount,exam:exam==="all"?"A":exam,domain:aiDomain,kinds:aiKinds})});
+      const saved=await request<any>("/questions/import",{method:"POST",body:JSON.stringify({questions:r.questions})});await refresh();notify("AI生成 "+saved.created.length+"件。すべて未承認で保存しました。")}
+    catch(e:any){notify("AI生成エラー: "+e.message)}finally{setAiBusy(false)}
+  }
+  async function saveMemo(){
+    if(!memoText.trim()){notify("メモを入力してください");return}
+    try{await request("/memos",{method:"POST",body:JSON.stringify({term:memoTerm,body:memoText,category:"memo",metadata:{}})});setMemoText("");setMemoTerm("");setMemos(await request<Memo[]>("/memos?limit=1000"));notify("メモを保存しました")}
+    catch(e:any){notify(e.message)}
+  }
+  async function deleteMemo(m:Memo){if(!window.confirm("このメモを削除しますか？"))return;await request("/memos/"+m.id,{method:"DELETE"});setMemos(await request<Memo[]>("/memos?limit=1000"))}
+  async function addMemoToGlossary(m:Memo){
+    const match=m.body.match(/^(.+?)(?:→|=>|:|：)\s*(.+)$/s);
+    if(!match){notify("「用語→説明」の形式でメモを書いてください");return}
+    try{await request("/glossary",{method:"POST",body:JSON.stringify({exam:"A",domain:"ユーザー追加",term:match[1].trim(),definition:match[2].trim()})});await refresh();notify("用語集に登録しました")}
+    catch(e:any){notify(e.message)}
+  }
+  const navGroups:[string,Page,string][]=[
+    ["学習","dashboard","ダッシュボード"],["学習","practice","範囲別演習"],["試験","mock","模擬試験"],["試験","integrated","統合模擬試験"],["学習","endless","無限連鎖"],["管理","questions","問題バンク"],["管理","editor","問題作成"],["管理","import","AI・JSON取り込み"],["学習","glossary","用語検索"],["学習","notes","間違いノート・メモ"],["記録","history","解答履歴"],["記録","sessions","受験履歴"]
+  ];
+  const navButton=(id:Page,label:string)=><button className={page===id?"active":""} onClick={()=>go(id)} key={id}>{label}</button>;
+
+  function renderQuestion(q:Question,answer:any,setAnswer:(x:any)=>void){
+    if(q.kind==="ordering"){
+      const items=q.structure?.items||[];
+      const order=Array.isArray(answer)&&answer.length===items.length?answer:shuffle(items.map((_:any,i:number)=>i));
+      return <div className="answer-structure"><p>正しい順番になるように並べ替えてください。</p>{order.map((n:number,i:number)=><div className="order-row" key={n}><span>{i+1}. {items[n]}</span><button disabled={i===0} onClick={()=>{const a=[...order];[a[i-1],a[i]]=[a[i],a[i-1]];setAnswer(a)}}>↑</button><button disabled={i===order.length-1} onClick={()=>{const a=[...order];[a[i+1],a[i]]=[a[i],a[i+1]];setAnswer(a)}}>↓</button></div>)}</div>
+    }
+    if(q.kind==="matching"){
+      const pairs=q.structure?.pairs||[],rights=shuffle(pairs.map((p:any)=>p.right));
+      return <div className="answer-structure"><p>左右の項目を正しく組み合わせてください。</p>{pairs.map((p:any)=><label className="match-row" key={p.left}>{p.left}<select value={answer?.[p.left]||""} onChange={e=>setAnswer({...answer,[p.left]:e.target.value})}><option value="">選択してください</option>{rights.map((r:string)=><option key={r}>{r}</option>)}</select></label>)}</div>
+    }
+    if(q.kind==="case"){
+      const st=q.structure||{};
+      return <div className="case-box"><div className="scenario">{st.scenario}</div>{(st.subquestions||[]).map((sub:any,i:number)=><div className="case-sub" key={i}><b>{i+1}. {sub.prompt}</b>{(sub.options||[]).map((o:any,j:number)=>{const v=typeof o==="string"?o:o.value||o.label;return <label className="choice-row" key={j}><input type="radio" name={"case-"+q.id+"-"+i} checked={answer?.[String(i)]===v} onChange={()=>setAnswer({...answer,[String(i)]:v})}/>{String.fromCharCode(65+j)}. {typeof o==="string"?o:o.label}</label>})}</div>)}</div>
+    }
+    return <div className="choice-list">{q.options.map((o:any,i:number)=>{const v=typeof o==="string"?o:o.value||o.label;return <label className={"choice-row "+(answer===v?"selected":"")} key={i}><input type="radio" name={"q-"+q.id} checked={answer===v} onChange={()=>setAnswer(v)}/>{String.fromCharCode(65+i)}. {typeof o==="string"?o:o.label}</label>})}</div>
+  }
+
+  if(resultView){
+    const scored=resultView.filter(x=>!x.unscored&&x.correct!==null),ok=scored.filter(x=>x.correct).length,rate=scored.length?Math.round(ok/scored.length*100):0;
+    return <div className="shell"><aside><div className="brand">☁ AWS Study<span>WORKBENCH</span></div>{navGroups.map(x=>navButton(x[1],x[2]))}</aside><main><header><div><small>RESULT</small><h1>演習結果</h1></div><button onClick={()=>{setResultView(null);go("dashboard")}}>ダッシュボードへ</button></header>
+      <section className="result-hero"><strong>{quizMode==="integrated"?Math.round(100+900*ok/Math.max(1,scored.length))+" / 1000":rate+"%"}</strong><p>{ok} / {scored.length}問正解　{resultView.filter(x=>x.unscored).length}問は採点対象外</p><b>{quizMode==="integrated"?(ok/Math.max(1,scored.length)>=.667?"合格目安をクリア":"合格目安に未達"):(rate>=70?"70%の目安をクリア":"70%の目安に未達")}</b><small>統合模試の換算点は学習用の簡易目安で、AWS公式の採点方式ではありません。</small></section>
+      <section className="panel"><h3>分野別の結果</h3>{domainSummary(resultView).map(x=><div className="domain-result" key={x.name}><span>{x.name}</span><b>{x.ok}/{x.total} ({x.rate}%)</b><div className="bar"><i style={{width:x.rate+"%"}}/></div></div>)}</section>
+      <section className="panel"><h3>回答の振り返り</h3>{resultView.map((r,i)=><article className="review-row" key={r.question.id}><b>{i+1}. {r.question.prompt}</b><span>{r.unscored?"採点対象外":r.correct?"正解":"不正解"}</span><p>あなたの回答: {JSON.stringify(r.answer)}</p><p>解説: {r.explanation||r.question.explanation}</p></article>)}</section>
+      <button className="primary" onClick={retryWrong}>間違えた問題だけ再挑戦</button> <button onClick={()=>{setResultView(null);go("dashboard")}}>終了</button>
+    </main></div>
+  }
+
+  return <div className="shell">
+    <aside><div className="brand">☁ AWS Study<span>WORKBENCH / AIF FIRST</span></div>
+      <div className="nav-caption">LEARNING</div>{navGroups.filter(x=>x[0]==="学習").map(x=>navButton(x[1],x[2]))}
+      <div className="nav-caption">EXAMS</div>{navGroups.filter(x=>x[0]==="試験").map(x=>navButton(x[1],x[2]))}
+      <div className="nav-caption">MANAGEMENT</div>{navGroups.filter(x=>x[0]==="管理").map(x=>navButton(x[1],x[2]))}
+      <div className="nav-caption">RECORDS</div>{navGroups.filter(x=>x[0]==="記録").map(x=>navButton(x[1],x[2]))}
+      <div className="sidefoot">AIF合格を優先 / MLAデータ保持<br/>ローカル学習環境</div>
+    </aside>
+    <main><header><div><small>LEARNING CONSOLE / AWS CERTIFICATION</small><h1>{labels[page]}</h1></div><button className="ghost" onClick={exportBackup}>↓ 全データバックアップ</button></header>
+      {error&&<div className="alert">{error}<button onClick={refresh}>再接続</button></div>}
+      {loading?<section className="panel">データを読み込んでいます…</section>:<>
+        {page==="dashboard"&&<><div className="hero"><div><span className="eyebrow">YOUR LEARNING, YOUR PACE</span><h2>AWS AIF 合格に向けて。</h2><p>問題を解き、間違いを記録し、理解度に合わせて復習。MLAのデータも保持できます。</p><button className="primary" onClick={()=>go("practice")}>学習を始める →</button></div><div className="heroicon">AIF<span>01</span></div></div>
+          <section className="metrics"><article><small>登録問題</small><strong>{stats.questions}</strong><em>承認済み {stats.approved||0}</em></article><article><small>累計解答</small><strong>{stats.attempts}</strong><em>{stats.correct}問正解</em></article><article><small>正答率</small><strong>{stats.accuracy}%</strong><em>全期間</em></article><article><small>復習待ち</small><strong>{dueCount}</strong><em>今すぐ復習できる問題</em></article></section>
+          <div className="quick-grid"><button className="quick" onClick={()=>go("practice")}><b>範囲別演習</b><span>分野を選んで弱点を補強</span></button><button className="quick" onClick={()=>go("mock")}><b>模擬試験</b><span>50問・100問の試験形式</span></button><button className="quick" onClick={()=>go("integrated")}><b>統合模擬試験</b><span>分野配分を意識した65問＋調査問題</span></button><button className="quick" onClick={()=>go("endless")}><b>無限連鎖</b><span>止めるまで演習を継続</span></button></div>
+          <div className="columns"><section className="panel"><h3>今日の復習</h3><p>{dueCount}問が復習対象です。正解が続くほど間隔を延ばし、間違えた問題は短い間隔で再出題します。</p><button className="primary" onClick={()=>{setExam("A");startReview()}}>復習を開始</button></section><section className="panel"><h3>データの安全性</h3><p>旧版データの移行状態: {legacy.imported?"移行データあり":"未取り込み"}。元データはアーカイブにも保持されます。</p><button onClick={()=>go("import")}>データを取り込む</button></section></div>
+        </>}
+        {page==="practice"&&<section className="panel form"><h3>範囲別演習</h3><p>用語集から「用語→説明」「説明→用語」の2方向の問題を生成し、承認済みのオリジナル問題と組み合わせます。</p><label>試験<select value={exam} onChange={e=>{setExam(e.target.value);setDomain("すべて")}}><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="all">AIF + MLA</option></select></label><label>分野<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><label>出題数<select value={count} onChange={e=>setCount(+e.target.value)}>{[10,20,30,50,100].map(n=><option key={n} value={n}>{n}問</option>)}</select></label><button className="primary" onClick={startPractice}>範囲別演習を開始</button></section>}
+        {page==="mock"&&<section className="panel form"><h3>模擬試験</h3><p>本番を想定し、最後にまとめて採点するモードも選べます。</p><label>試験<select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AWS AIF</option><option value="M">AWS MLA</option><option value="all">AIF + MLA</option></select></label><label>出題範囲<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><label>問題数<select value={count} onChange={e=>setCount(+e.target.value)}><option value={50}>50問</option><option value={100}>100問</option><option value={20}>20問（短縮）</option></select></label><label>採点方法<select value={feedbackEnabled?"immediate":"final"} onChange={e=>setFeedbackEnabled(e.target.value==="immediate")}><option value="immediate">1問ごとに正誤・解説を表示</option><option value="final">最後にまとめて採点</option></select></label><button className="primary" onClick={startMock}>模擬試験を開始</button></section>}
+        {page==="integrated"&&<section className="panel form"><h3>AIF 統合模擬試験</h3><p>旧版の出題配分を引き継ぎ、5分野の出題目標を10・12・14・7・7問（計65問）に設定。追加の調査問題は採点対象外として扱います。</p><div className="quota-grid">{["AIとMLの基礎 10","GenAIの基礎 12","基盤モデルの応用 14","責任あるAI 7","セキュリティ・ガバナンス 7"].map(x=><span key={x}>{x}</span>)}</div><label>調査問題数<select value={unscoredCount} onChange={e=>setUnscoredCount(+e.target.value)}><option value={0}>なし</option><option value={5}>5問</option><option value={10}>10問</option><option value={15}>15問</option></select></label><label>採点方法<select value={feedbackEnabled?"immediate":"final"} onChange={e=>setFeedbackEnabled(e.target.value==="immediate")}><option value="immediate">1問ごとに正誤・解説を表示</option><option value="final">最後にまとめて採点</option></select></label><button className="primary" onClick={startIntegrated}>統合模擬試験を開始</button></section>}
+        {page==="endless"&&<section className="panel form"><h3>無限連鎖モード</h3><p>選択した試験・分野の承認済み問題を一巡し、順番を入れ替えて繰り返します。終了ボタンを押すまで続きます。</p><label>試験<select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option><option value="all">AIF + MLA</option></select></label><label>分野<select value={domain} onChange={e=>setDomain(e.target.value)}><option>すべて</option>{domains.map(x=><option key={x}>{x}</option>)}</select></label><button className="primary" onClick={startEndless}>無限連鎖を開始</button></section>}
+        {page==="quiz"&&current&&<section className="panel quiz"><div className="progress">{quizMode.toUpperCase()} / QUESTION {quizIndex+1} / {quiz.length}</div><div className="bar"><i style={{width:((quizIndex+1)/quiz.length*100)+"%"}}/></div><p className="tag">{current.exam==="A"?"AIF":"MLA"} / {current.domain} / {current.kind==="mc"?"4択":current.kind==="ordering"?"並べ替え":current.kind==="matching"?"組み合わせ":"ケーススタディ"} {current.unscored?" / 採点対象外":""}</p><h2>{current.prompt}</h2>
+          {renderQuestion(current,currentAnswer,setCurrentAnswer)}
+          {feedback?<div className={feedbackEnabled?(feedback.correct?"good":"bad"):"neutral-feedback"}><b>{current.unscored?"調査問題":feedbackEnabled?(feedback.correct?"正解！":"不正解"):"回答を記録しました"}</b>{feedbackEnabled&&<><p>正解: {current.kind==="mc"?current.answer:current.kind==="ordering"?(current.structure.items||[]).join(" → "):current.kind==="matching"?(current.structure.pairs||[]).map((p:any)=>p.left+" ⇔ "+p.right).join(" / "):"ケース内の各設問を確認してください"}</p><p>{feedback.explanation||current.explanation}</p></>}<button className="primary" onClick={nextQuestion}>{quizIndex===quiz.length-1?"結果を見る":"次の問題へ"}</button></div>:<div className="quiz-actions"><button className="primary" disabled={!answerComplete(current,currentAnswer)} onClick={submitAnswer}>回答を確定</button>{quizMode==="endless"&&<button onClick={stopEndless}>無限連鎖を終了</button>}</div>}
+        </section>}
+        {page==="questions"&&<><div className="toolbar"><input placeholder="問題文・分野・解説で検索" value={search} onChange={e=>setSearch(e.target.value)}/><select value={exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option><option value="all">すべて</option></select><select value={sourceFilter} onChange={e=>setSourceFilter(e.target.value)}><option value="all">全出題元</option><option value="legacy">旧版オリジナル</option><option value="generated">用語から生成</option><option value="manual">手動作成</option></select><button onClick={()=>{setDraft(emptyDraft);setEditingId(null);go("editor")}}>＋ 新規問題</button></div><p>{filtered.length}件</p>{filtered.map(q=><article className="panel qcard" key={q.id}><div className="qmeta">{q.exam} / {q.domain} / {q.source} / {q.kind}<span className={q.approved?"approved":"pending"}>{q.approved?"承認済み":"確認待ち"}</span></div><b>{q.prompt}</b><p>{q.kind==="mc"?q.options.map(o=>typeof o==="string"?o:o.label).join(" / "):q.kind==="ordering"?"並べ替え: "+(q.structure.items||[]).join(" → "):q.kind==="matching"?"組み合わせ: "+(q.structure.pairs||[]).length+"組": "ケース: "+(q.structure.subquestions||[]).length+"設問"}</p><details><summary>正解・解説</summary><p>正解: {q.answer}</p><p>{q.explanation}</p></details><div className="row-actions"><button onClick={()=>editQuestion(q)}>編集</button><button onClick={()=>approve(q)}>{q.approved?"承認解除":"承認する"}</button><button className="danger" onClick={()=>removeQuestion(q)}>削除</button></div></article>)}</>}
+        {page==="editor"&&<section className="panel form"><h3>{editingId?"問題を編集":"オリジナル問題を作成"}</h3><label>問題形式<select value={draft.kind} onChange={e=>setDraft({...draft,kind:e.target.value as Kind})}><option value="mc">4択・選択問題</option><option value="ordering">並べ替え</option><option value="matching">組み合わせ</option><option value="case">ケーススタディ</option></select></label><label>試験<select value={draft.exam} onChange={e=>setDraft({...draft,exam:e.target.value})}><option value="A">AIF</option><option value="M">MLA</option></select></label><label>分野<input value={draft.domain} onChange={e=>setDraft({...draft,domain:e.target.value})}/></label><label>トピック<input value={draft.topic} onChange={e=>setDraft({...draft,topic:e.target.value})}/></label><label>問題文<input value={draft.prompt} onChange={e=>setDraft({...draft,prompt:e.target.value})}/></label>
+          {draft.kind==="mc"&&<><label>選択肢（1行に1つ）<textarea value={draft.options} onChange={e=>setDraft({...draft,options:e.target.value})}/></label><label>正解（選択肢と同じ文字列）<input value={draft.answer} onChange={e=>setDraft({...draft,answer:e.target.value})}/></label></>}
+          {draft.kind==="ordering"&&<label>正しい順番で項目を入力（1行に1つ）<textarea value={draft.items} onChange={e=>setDraft({...draft,items:e.target.value})}/></label>}
+          {draft.kind==="matching"&&<label>正しい組み合わせを1行ずつ入力（左 => 右）<textarea value={draft.pairs} onChange={e=>setDraft({...draft,pairs:e.target.value})}/></label>}
+          {draft.kind==="case"&&<><label>共通シナリオ<textarea value={draft.scenario} onChange={e=>setDraft({...draft,scenario:e.target.value})}/></label><label>小問JSON（prompt/options/answer/explanationを持つ配列）<textarea rows={10} value={draft.subquestions} onChange={e=>setDraft({...draft,subquestions:e.target.value})}/></label></>}
+          <label>解説<textarea value={draft.explanation} onChange={e=>setDraft({...draft,explanation:e.target.value})}/></label><label>難易度<select value={draft.difficulty} onChange={e=>setDraft({...draft,difficulty:+e.target.value})}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></label><button className="primary" onClick={saveDraft}>下書き保存</button><button onClick={()=>{setDraft(emptyDraft);setEditingId(null);go("questions")}}>キャンセル</button></section>}
+        {page==="import"&&<section className="panel form"><h3>AIで問題を生成</h3><p>バックエンドに設定したAIプロバイダーを使います。APIキーはブラウザへ渡しません。生成問題は未承認で保存されます。</p><label>試験<select value={exam==="all"?"A":exam} onChange={e=>setExam(e.target.value)}><option value="A">AIF</option><option value="M">MLA</option></select></label><label>分野<input value={aiDomain} onChange={e=>setAiDomain(e.target.value)}/></label><label>問題数<input type="number" min="1" max="20" value={aiCount} onChange={e=>setAiCount(Math.max(1,Math.min(20,+e.target.value)))}/></label><div className="kind-checks"><span>生成形式:</span>{(["mc","ordering","matching","case"] as Kind[]).map(k=><label key={k}><input type="checkbox" checked={aiKinds.includes(k)} onChange={e=>setAiKinds(e.target.checked?aiKinds.concat(k):aiKinds.filter(x=>x!==k))}/>{k}</label>)}</div><label>生成指示<textarea value={aiPrompt} onChange={e=>setAiPrompt(e.target.value)}/></label><button className="primary" disabled={aiBusy||!aiKinds.length} onClick={generateAI}>{aiBusy?"生成中…":"AIで問題を生成"}</button><hr/><h3>外部AIの問題を取り込む</h3><p>ChatGPT・Claudeなどで作成したJSONを選択できます。問題は未承認で取り込まれます。</p><input type="file" accept=".json,application/json" onChange={e=>e.target.files?.[0]&&importFile(e.target.files[0])}/><button onClick={()=>{const data={questions:[{exam:"A",domain:"生成AI",kind:"mc",prompt:"問題文",options:["選択肢A","選択肢B"],answer:"選択肢A",explanation:"解説",approved:false}]};const a=document.createElement("a");const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="aws-study-question-template.json";a.click();URL.revokeObjectURL(u)}}>JSONテンプレート</button><hr/><h3>旧版の学習データ</h3><p>旧版HTMLの画面でエクスポートした aws-study-legacy-browser-data.json を取り込めます。誤答ノートと個人メモを新しいメモ機能に移し、元データもそのままアーカイブします。</p><p>移行状態: {legacy.imported?"取り込み済み":"未取り込み"}</p></section>}
+        {page==="glossary"&&<section className="panel"><h3>用語検索</h3><input placeholder="用語・説明・分野を検索" value={glossaryQuery} onChange={e=>setGlossaryQuery(e.target.value)}/><p>{glossary.filter(x=>(exam==="all"||x.exam===exam)&&(!glossaryQuery||[x.term,x.definition,x.domain].join(" ").toLowerCase().includes(glossaryQuery.toLowerCase()))).length}件</p>{glossary.filter(x=>(exam==="all"||x.exam===exam)&&(!glossaryQuery||[x.term,x.definition,x.domain].join(" ").toLowerCase().includes(glossaryQuery.toLowerCase()))).map(x=><div className="gloss" key={x.id}><small>{x.exam==="A"?"AIF":"MLA"} / {x.domain}</small><b>{x.term}</b><p>{x.definition}</p></div>)}</section>}
+        {page==="notes"&&<><section className="panel form"><h3>自分用メモを追加</h3><label>関連用語（任意）<input value={memoTerm} onChange={e=>setMemoTerm(e.target.value)}/></label><label>メモ<textarea value={memoText} onChange={e=>setMemoText(e.target.value)} placeholder="覚え方、間違えた理由、補足など"/></label><button className="primary" onClick={saveMemo}>メモを保存</button></section><section className="panel"><h3>間違いノート（問題）</h3>{mistakes.length?mistakes.map(q=><article className="review-row" key={q.id}><b>{q.prompt}</b><span>誤答 {q.wrong_count}回</span><p>{q.explanation}</p><button onClick={()=>beginSession("mistake-review",[q],{questionId:q.id},true)}>この問題を復習</button></article>):<p>問題演習で間違えた問題はここに蓄積されます。</p>}</section><section className="panel"><h3>個人メモ・旧版から移行したメモ</h3><input placeholder="メモを検索" value={memoQuery} onChange={e=>setMemoQuery(e.target.value)}/>{memos.filter(m=>(m.term+" "+m.body).toLowerCase().includes(memoQuery.toLowerCase())).map(m=><article className="memo-card" key={m.id}><small>{m.category} {m.term&&" / "+m.term}</small><p>{m.body}</p><div className="row-actions">{m.category!=="mistake"&&<button onClick={()=>addMemoToGlossary(m)}>用語集へ登録</button>}<button className="danger" onClick={()=>deleteMemo(m)}>削除</button></div></article>)}</section></>}
+        {page==="history"&&<section className="panel"><h3>解答履歴</h3>{history.map((x,i)=><article className="review-row" key={i}><span>{x.correct?"正解":"不正解"}</span><b>{x.question?.prompt||"旧版からの履歴"}</b><p>回答: {JSON.stringify(x.user_answer)} / {new Date(x.answered_at).toLocaleString("ja-JP")}</p></article>)}</section>}
+        {page==="sessions"&&<section className="panel"><h3>受験履歴</h3>{sessions.map(s=><article className="review-row" key={s.id}><b>{s.mode} / {s.exam==="A"?"AIF":s.exam==="M"?"MLA":"全試験"}</b><p>{s.completed_at?"完了: "+new Date(s.completed_at).toLocaleString("ja-JP"):"未完了"} / {s.correct}/{s.total}問正解 / {s.score}%</p></article>)}</section>}
+      </>}
+    </main>
+    {toast&&<div className="toast">{toast}</div>}
+  </div>;
+}
