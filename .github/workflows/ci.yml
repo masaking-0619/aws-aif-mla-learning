@@ -17,6 +17,8 @@ jobs:
       - run: pip install -r backend/requirements-dev.txt
       - run: pytest -q
         working-directory: backend
+      - run: python seed_legacy.py
+        working-directory: backend
   frontend:
     runs-on: ubuntu-latest
     steps:
