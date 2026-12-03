@@ -25,3 +25,20 @@
 `cd backend` → `python -m venv .venv` → 仮想環境を有効化 → `pip install -r requirements.txt` → `uvicorn app.main:app --reload`
 
 API: `http://localhost:8000/docs`
+
+
+## 2026-12-03 追加実装
+- 旧版RAWから115用語、OQから46問を抽出してseed化（既存IDをスキップするため再実行可能）。
+- 旧版ブラウザデータ（aws_wrong / aws_memos / aws_hist / aws_intHist）のローカルJSON出力ヘルパーと、新DBへの安全なアーカイブAPIを追加。
+- 問題承認API、復習対象API、間違いノートAPI、解答履歴APIを追加。
+- フルバックアップ／復元APIを追加。問題・解答履歴・復習状態・用語・旧版アーカイブをJSONに含める。
+- React画面に問題バンク、演習、手動作成、AI生成、外部JSON取込、用語検索、間違いノート、復習優先出題を追加。
+- Windows用 `start-windows.ps1` を追加。
+- GitHub Actions: 最新の確認済み実行でフロントエンドbuild成功、バックエンドpytest成功。
+
+## なお未完了
+- 旧版の並べ替え・組み合わせ・ケーススタディ問題形式の完全移植。
+- 旧版の統合模擬試験・無限連鎖モードの完全移植。
+- 旧版の個人履歴アーカイブを、復習履歴・個人メモとして新画面に再構成する処理（現在はデータを安全に保管）。
+- AI生成問題の品質検査・類似問題検出・AWS公式情報に基づく検証フロー。
+- ブラウザでの実利用テスト、配布用パッケージ作成。
