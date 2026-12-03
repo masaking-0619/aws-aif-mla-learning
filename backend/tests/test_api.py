@@ -25,3 +25,48 @@ def test_full_backup_and_legacy_archive():
     assert legacy.status_code==200
     assert 'aws_wrong' in legacy.json()['saved_keys']
     assert client.get('/api/legacy/status').json()['imported'] is True
+
+def test_structured_question_types_and_sessions():
+    ordering=client.post('/api/questions/full',json={
+        'exam':'A','domain':'test','prompt':'Put steps in order','kind':'ordering',
+        'options':[],'answer':'ordering','structure':{'items':['A','B','C'],'correct_order':[0,1,2]},
+        'approved':True
+    })
+    assert ordering.status_code==200
+    q=ordering.json()
+    assert q['kind']=='ordering'
+    attempt=client.post(f"/api/questions/{q['id']}/attempt",json={'user_answer':[0,1,2]})
+    assert attempt.status_code==200 and attempt.json()['correct'] is True
+
+    matching=client.post('/api/questions/full',json={
+        'exam':'A','domain':'test','prompt':'Match terms','kind':'matching',
+        'options':[],'answer':'matching','structure':{'pairs':[{'left':'A','right':'1'},{'left':'B','right':'2'}]},
+        'approved':True
+    })
+    assert matching.status_code==200
+    mq=matching.json()
+    assert client.post(f"/api/questions/{mq['id']}/attempt",json={'user_answer':{'A':'1','B':'2'}}).json()['correct'] is True
+
+    case=client.post('/api/questions/full',json={
+        'exam':'A','domain':'test','prompt':'Case','kind':'case','options':[],'answer':'case',
+        'structure':{'scenario':'Scenario','subquestions':[{'prompt':'Q1','options':['yes','no'],'answer':'yes'},{'prompt':'Q2','options':['x','y'],'answer':'y'}]},
+        'approved':True
+    })
+    assert case.status_code==200
+    cq=case.json()
+    assert client.post(f"/api/questions/{cq['id']}/attempt",json={'user_answer':{'0':'yes','1':'y'}}).json()['correct'] is True
+
+    session=client.post('/api/sessions',json={'mode':'mock','exam':'A','config':{'count':1},'question_ids':[q['id']]})
+    assert session.status_code==200
+    sid=session.json()['id']
+    assert client.patch(f"/api/sessions/{sid}/complete",json={'total':1,'correct':1,'score':100}).status_code==200
+
+def test_memos_glossary_and_backup_roundtrip():
+    memo=client.post('/api/memos',json={'term':'RAG','body':'RAG means retrieval augmented generation','category':'memo'})
+    assert memo.status_code==200
+    assert any(x['term']=='RAG' for x in client.get('/api/memos').json())
+    term=client.post('/api/glossary',json={'exam':'A','domain':'test','term':'Unit test term','definition':'A definition'})
+    assert term.status_code==200
+    backup=client.get('/api/backup').json()
+    assert any(x['term']=='RAG' for x in backup['memos'])
+    assert any(x['term']=='Unit test term' for x in backup['glossary'])
