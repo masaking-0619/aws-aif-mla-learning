@@ -150,6 +150,9 @@ def import_questions(data: ImportIn):
         for item in data.questions:
             qid=item.id
             if qid and s.get(Question,qid): skipped.append(qid); continue
+            normalized=" ".join(item.prompt.casefold().split())
+            if any(" ".join(x.prompt.casefold().split())==normalized for x in s.scalars(select(Question).limit(3000))):
+                skipped.append(qid or "duplicate-prompt"); continue
             import uuid
             q=Question(id=qid or str(uuid.uuid4()),exam=item.exam,domain=item.domain,topic=item.topic,
               prompt=item.prompt,options=json.dumps(item.options,ensure_ascii=False),answer=item.answer,
@@ -192,7 +195,7 @@ def record_attempt(question_id: str, data: AttemptIn):
 def stats():
     with Session() as s:
         qs=list(s.scalars(select(Question))); ats=list(s.scalars(select(Attempt)))
-        return {"questions":len(qs),"attempts":len(ats),"correct":sum(a.correct for a in ats),"accuracy":round(100*sum(a.correct for a in ats)/len(ats),1) if ats else 0}
+        return {"questions":len(qs),"approved":sum(q.approved for q in qs),"attempts":len(ats),"correct":sum(a.correct for a in ats),"accuracy":round(100*sum(a.correct for a in ats)/len(ats),1) if ats else 0,"sessions":len(list(s.scalars(select(QuizSession))))}
 
 
 # Explicit review/approval workflow. Imported and AI-generated questions stay unapproved by default.
@@ -300,7 +303,7 @@ def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
                 memo=str(item.get("memo","")).strip()
                 body=f"旧版の間違いノート: {int(item.get('n',0) or 0)}回誤答 / 復習正解 {int(item.get('ok',0) or 0)}回"
                 if memo: body+="\n"+memo
-                mid="legacy-wrong-"+str(abs(hash(term)))
+                mid="legacy-wrong-"+hashlib.sha256(str(term).encode()).hexdigest()[:24]
                 if not s.get(StudyMemo,mid):
                     s.add(StudyMemo(id=mid,term=str(term),body=body,category="mistake",metadata_json=json.dumps({"legacy":True,"wrong_count":item.get("n",0),"corrected_count":item.get("ok",0),"last":item.get("last")},ensure_ascii=False)));migrated["mistakes"]+=1
         s.commit()
@@ -333,7 +336,7 @@ def list_history(limit: int = 100):
         out=[]
         for a in rows:
             q=s.get(Question,a.question_id)
-            out.append({"question":pack(q) if q else None,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()})
+            out.append({"question":pack(q) if q else None,"user_answer":json.loads(a.user_answer) if a.user_answer.startswith(("[","{")) else a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat(),"session_id":a.session_id})
         return out
 
 @app.get("/api/backup")
