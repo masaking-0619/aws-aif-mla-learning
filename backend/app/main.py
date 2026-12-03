@@ -42,6 +42,12 @@ class Review(Base):
     next_review_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
+class LegacyArchive(Base):
+    __tablename__ = "legacy_archives"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    payload: Mapped[str] = mapped_column(Text)
+    imported_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
+
 class Glossary(Base):
     __tablename__ = "glossary_terms"
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -218,3 +224,26 @@ def list_glossary(exam: str | None = None, q: str = "", limit: int = 500):
             needle=q.casefold()
             rows=[x for x in rows if needle in x.term.casefold() or needle in x.definition.casefold() or needle in x.domain.casefold()]
         return [{"id":x.id,"exam":x.exam,"domain":x.domain,"term":x.term,"definition":x.definition} for x in rows]
+
+from typing import Dict
+@app.post("/api/legacy/import")
+def import_legacy_browser_data(payload: Dict[str, Any] = Body(...)):
+    allowed={"aws_wrong","aws_memos","aws_hist","aws_intHist"}
+    cleaned={k:payload[k] for k in allowed if k in payload}
+    if not cleaned: raise HTTPException(400,"No recognized legacy browser data keys")
+    with Session() as s:
+        row=s.get(LegacyArchive,"legacy-browser-backup")
+        if row is None:
+            row=LegacyArchive(id="legacy-browser-backup",payload=json.dumps(cleaned,ensure_ascii=False))
+            s.add(row)
+        else:
+            old=json.loads(row.payload); old.update(cleaned); row.payload=json.dumps(old,ensure_ascii=False)
+        s.commit()
+        return {"saved_keys":list(cleaned),"message":"Legacy browser data safely archived in the local database."}
+@app.get("/api/legacy/status")
+def legacy_status():
+    with Session() as s:
+        row=s.get(LegacyArchive,"legacy-browser-backup")
+        if not row: return {"imported":False,"keys":[]}
+        payload=json.loads(row.payload)
+        return {"imported":True,"keys":list(payload),"wrong_terms":len(payload.get("aws_wrong",{})),"personal_memos":len(payload.get("aws_memos",[]))}
