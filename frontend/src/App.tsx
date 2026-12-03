@@ -140,7 +140,7 @@ export default function App(){
     try{
       let result:any={correct:null,answer:current.answer,explanation:current.explanation};
       if(!(current.unscored||current.pilot))result=await request<any>("/questions/"+current.id+"/attempt",{method:"POST",body:JSON.stringify({user_answer:currentAnswer,session_id:sessionId})});
-      const record:AttemptResult={question:current,answer:currentAnswer,correct:current.unscored?null:!!result.correct,explanation:result.explanation,unscored:!!(current.unscored||current.pilot)};
+      const record:AttemptResult={question:current,answer:currentAnswer,correct:(current.unscored||current.pilot)?null:!!result.correct,explanation:result.explanation,unscored:!!(current.unscored||current.pilot)};
       setRecords(prev=>prev.concat(record));setFeedback(result);
       await refresh();
     }catch(e:any){notify("回答を保存できません: "+e.message)}
@@ -153,7 +153,7 @@ export default function App(){
   async function nextQuestion(){
     if(!feedback)return;
     if(quizMode==="endless"&&quizIndex>=quiz.length-1){
-      const next=shuffle(quiz);setQuiz(next);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);setRecords([]);notify("問題を一巡したので、順番を入れ替えて続けます。");return;
+      const next=shuffle(quiz);setQuiz(next);setQuizIndex(0);setCurrentAnswer("");setFeedback(null);notify("問題を一巡したので、順番を入れ替えて続けます。");return;
     }
     if(quizIndex>=quiz.length-1){await finishQuiz(records);return}
     setQuizIndex(x=>x+1);setCurrentAnswer("");setFeedback(null);
@@ -162,6 +162,19 @@ export default function App(){
   function retryWrong(){
     if(!resultView)return;const wrong=resultView.filter(x=>!x.unscored&&!x.correct).map(x=>x.question);
     if(wrong.length)beginSession("retry",shuffle(wrong),{retry:true},true);else notify("間違えた問題はありません。");
+  }
+  function answerDisplay(r:AttemptResult){
+    const q=r.question,a=r.answer;
+    if(q.kind==="ordering"&&Array.isArray(a))return a.map((n:number)=>q.structure.items[n]).join(" → ");
+    if(q.kind==="matching"&&a)return (q.structure.pairs||[]).map((p:any)=>p.left+" ⇔ "+a[p.left]).join(" / ");
+    if(q.kind==="case"&&a)return (q.structure.subquestions||[]).map((s:any,i:number)=>(i+1)+". "+s.prompt+" → "+a[String(i)]).join(" / ");
+    return String(a??"未回答");
+  }
+  function correctDisplay(q:Question){
+    if(q.kind==="ordering")return (q.structure.items||[]).join(" → ");
+    if(q.kind==="matching")return (q.structure.pairs||[]).map((p:any)=>p.left+" ⇔ "+p.right).join(" / ");
+    if(q.kind==="case")return (q.structure.subquestions||[]).map((s:any,i:number)=>(i+1)+". "+s.answer).join(" / ");
+    return q.answer;
   }
   function domainSummary(rows:AttemptResult[]){
     const map:Record<string,{ok:number;total:number}>={};
@@ -255,9 +268,9 @@ export default function App(){
   if(resultView){
     const scored=resultView.filter(x=>!x.unscored&&x.correct!==null),ok=scored.filter(x=>x.correct).length,rate=scored.length?Math.round(ok/scored.length*100):0;
     return <div className="shell"><aside><div className="brand">☁ AWS Study<span>WORKBENCH</span></div>{navGroups.map(x=>navButton(x[1],x[2]))}</aside><main><header><div><small>RESULT</small><h1>演習結果</h1></div><button onClick={()=>{setResultView(null);go("dashboard")}}>ダッシュボードへ</button></header>
-      <section className="result-hero"><strong>{quizMode==="integrated"?Math.round(100+900*ok/Math.max(1,scored.length))+" / 1000":rate+"%"}</strong><p>{ok} / {scored.length}問正解　{resultView.filter(x=>x.unscored).length}問は採点対象外</p><b>{quizMode==="integrated"?(ok/Math.max(1,scored.length)>=.667?"合格目安をクリア":"合格目安に未達"):(rate>=70?"70%の目安をクリア":"70%の目安に未達")}</b><small>統合模試の換算点は学習用の簡易目安で、AWS公式の採点方式ではありません。</small></section>
+      <section className="result-hero"><strong>{quizMode==="integrated"?Math.round(100+900*ok/Math.max(1,scored.length))+" / 1000":rate+"%"}</strong><p>{ok} / {scored.length}問正解　{resultView.filter(x=>x.unscored).length}問は採点対象外</p><b>{quizMode==="integrated"?(ok/Math.max(1,scored.length)>=.667?"合格目安をクリア":"合格目安に未達"):quizMode==="mock"?(rate>=70?"70%の目安をクリア":"70%の目安に未達"):"演習結果"}</b><small>統合模試の換算点は学習用の簡易目安で、AWS公式の採点方式ではありません。</small></section>
       <section className="panel"><h3>分野別の結果</h3>{domainSummary(resultView).map(x=><div className="domain-result" key={x.name}><span>{x.name}</span><b>{x.ok}/{x.total} ({x.rate}%)</b><div className="bar"><i style={{width:x.rate+"%"}}/></div></div>)}</section>
-      <section className="panel"><h3>回答の振り返り</h3>{resultView.map((r,i)=><article className="review-row" key={r.question.id}><b>{i+1}. {r.question.prompt}</b><span>{r.unscored?"採点対象外":r.correct?"正解":"不正解"}</span><p>あなたの回答: {JSON.stringify(r.answer)}</p><p>解説: {r.explanation||r.question.explanation}</p></article>)}</section>
+      <section className="panel"><h3>回答の振り返り</h3>{resultView.map((r,i)=><article className="review-row" key={r.question.id}><b>{i+1}. {r.question.prompt}</b><span>{r.unscored?"採点対象外":r.correct?"正解":"不正解"}</span><p>あなたの回答: {answerDisplay(r)}</p><p>正解: {correctDisplay(r.question)}</p><p>解説: {r.explanation||r.question.explanation}</p></article>)}</section>
       <button className="primary" onClick={retryWrong}>間違えた問題だけ再挑戦</button> <button onClick={()=>{setResultView(null);go("dashboard")}}>終了</button>
     </main></div>
   }
