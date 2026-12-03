@@ -28,6 +28,7 @@ class Question(Base):
     approved: Mapped[bool] = mapped_column(Boolean, default=False)
     kind: Mapped[str] = mapped_column(String(20), default="mc")
     structure: Mapped[str] = mapped_column(Text, default="{}")
+    pilot: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(timezone.utc))
 class Attempt(Base):
     __tablename__ = "attempts"
@@ -89,6 +90,7 @@ with engine.begin() as conn:
     cols={x["name"] for x in inspect(engine).get_columns("questions")}
     if "kind" not in cols: conn.execute(text("ALTER TABLE questions ADD COLUMN kind VARCHAR(20) NOT NULL DEFAULT 'mc'"))
     if "structure" not in cols: conn.execute(text("ALTER TABLE questions ADD COLUMN structure TEXT NOT NULL DEFAULT '{}'"))
+    if "pilot" not in cols: conn.execute(text("ALTER TABLE questions ADD COLUMN pilot BOOLEAN NOT NULL DEFAULT 0"))
     acols={x["name"] for x in inspect(engine).get_columns("attempts")}
     if "session_id" not in acols: conn.execute(text("ALTER TABLE attempts ADD COLUMN session_id VARCHAR(64)"))
 app = FastAPI(title="AWS AIF / MLA Study API", version="0.1.0")
@@ -99,6 +101,7 @@ class QuestionIn(BaseModel):
     exam: str = "A"
     kind: str = "mc"
     structure: dict[str, Any] = Field(default_factory=dict)
+    pilot: bool = False
     domain: str = ""
     topic: str = ""
     prompt: str
@@ -118,7 +121,7 @@ def pack(q: Question):
     return {"id":q.id,"exam":q.exam,"domain":q.domain,"topic":q.topic,"prompt":q.prompt,
             "options":json.loads(q.options),"answer":q.answer,"explanation":q.explanation,
             "source":q.source,"difficulty":q.difficulty,"approved":q.approved,
-            "kind":getattr(q,"kind","mc"),"structure":json.loads(getattr(q,"structure","{}") or "{}")}
+            "kind":getattr(q,"kind","mc"),"structure":json.loads(getattr(q,"structure","{}") or "{}"),"pilot":getattr(q,"pilot",False)}
 
 @app.get("/api/health")
 def health(): return {"status":"ok","database":"connected"}
@@ -141,7 +144,7 @@ def create_question(data: QuestionIn):
         if s.get(Question,qid): raise HTTPException(409,"question id already exists")
         q=Question(id=qid,exam=data.exam,domain=data.domain,topic=data.topic,prompt=data.prompt,
           options=json.dumps(data.options,ensure_ascii=False),answer=data.answer,explanation=data.explanation,
-          source=data.source,difficulty=data.difficulty,approved=data.approved,kind=data.kind,structure=json.dumps(data.structure,ensure_ascii=False))
+          source=data.source,difficulty=data.difficulty,approved=data.approved,kind=data.kind,structure=json.dumps(data.structure,ensure_ascii=False),pilot=data.pilot)
         s.add(q); s.commit(); return pack(q)
 @app.post("/api/questions/import")
 def import_questions(data: ImportIn):
@@ -158,7 +161,7 @@ def import_questions(data: ImportIn):
             import uuid
             q=Question(id=qid or str(uuid.uuid4()),exam=item.exam,domain=item.domain,topic=item.topic,
               prompt=item.prompt,options=json.dumps(item.options,ensure_ascii=False),answer=item.answer,
-              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=False,kind=item.kind,structure=json.dumps(item.structure,ensure_ascii=False))
+              explanation=item.explanation,source=item.source, difficulty=item.difficulty,approved=False,kind=item.kind,structure=json.dumps(item.structure,ensure_ascii=False),pilot=item.pilot)
             s.add(q); created.append(q.id)
         s.commit()
     return {"created":created,"skipped_duplicates":skipped}
@@ -180,7 +183,8 @@ def record_attempt(question_id: str, data: AttemptIn):
         elif q.kind=="case":
             answers=data.user_answer if isinstance(data.user_answer,dict) else {}
             subs=structure.get("subquestions",[])
-            correct=bool(subs) and all(str(answers.get(str(i),""))==str(x.get("answer","")) for i,x in enumerate(subs))
+            scored=[(i,x) for i,x in enumerate(subs) if not x.get("unscored")]
+            correct=bool(scored) and all(str(answers.get(str(i),""))==str(x.get("answer","")) for i,x in scored)
         else:
             correct=str(data.user_answer).strip()==q.answer.strip()
         s.add(Attempt(question_id=question_id,user_answer=json.dumps(data.user_answer,ensure_ascii=False),correct=correct,answered_at=now,session_id=data.session_id))
@@ -378,7 +382,7 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
             s.add(Question(id=x["id"],exam=x.get("exam","A"),domain=x.get("domain",""),topic=x.get("topic",""),
                 prompt=x["prompt"],options=json.dumps(x.get("options",[]),ensure_ascii=False),answer=x["answer"],
                 explanation=x.get("explanation",""),source=x.get("source","backup"),difficulty=x.get("difficulty",2),
-                approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False)));counts["questions"]+=1
+                approved=x.get("approved",False),kind=x.get("kind","mc"),structure=json.dumps(x.get("structure",{}),ensure_ascii=False),pilot=x.get("pilot",False)));counts["questions"]+=1
         s.flush()
         for x in payload.get("attempts",[]):
             if s.get(Question,x["question_id"]):
@@ -456,7 +460,7 @@ def _validate_question(kind, structure, options, answer):
         if len(pairs)<2 or any(not x.get("left") or not x.get("right") for x in pairs): raise HTTPException(400,"Matching requires at least two complete pairs")
     if kind=="case":
         subs=structure.get("subquestions",[])
-        if not structure.get("scenario") or len(subs)<2 or any(len(x.get("options",[]))<2 or not x.get("answer") for x in subs): raise HTTPException(400,"Case study requires a scenario and at least two complete subquestions")
+        if not structure.get("scenario") or len(subs)<1 or any(len(x.get("options",[]))<2 or not x.get("answer") for x in subs): raise HTTPException(400,"Case study requires a scenario and at least two complete subquestions")
 
 @app.get("/api/questions/full")
 def list_questions_full(exam: str | None = None, kind: str | None = None, domain: str | None = None, q: str = "", approved: bool | None = None, limit: int = 1000):
