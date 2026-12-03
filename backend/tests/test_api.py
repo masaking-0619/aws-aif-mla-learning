@@ -16,3 +16,12 @@ def test_import_rejects_duplicate_id():
     assert client.post('/api/questions/import',json=payload).status_code==200
     r=client.post('/api/questions/import',json=payload)
     assert r.json()['skipped_duplicates']==['stable-test-id']
+
+def test_full_backup_and_legacy_archive():
+    backup=client.get('/api/backup')
+    assert backup.status_code==200
+    assert backup.json()['format']=='aws-study-full-backup'
+    legacy=client.post('/api/legacy/import',json={'aws_wrong':{'RAG':{'n':2}},'aws_memos':[{'text':'RAG→検索拡張生成'}]})
+    assert legacy.status_code==200
+    assert 'aws_wrong' in legacy.json()['saved_keys']
+    assert client.get('/api/legacy/status').json()['imported'] is True
