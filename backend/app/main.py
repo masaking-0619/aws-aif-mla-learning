@@ -132,8 +132,8 @@ def record_attempt(question_id: str, data: AttemptIn):
         s.add(Attempt(question_id=question_id,user_answer=data.user_answer,correct=correct,answered_at=now))
         r=s.get(Review,question_id)
         if r is None: r=Review(question_id=question_id); s.add(r)
-        r.streak=r.streak+1 if correct else 0
-        r.interval_days=min(60,max(1,round(r.interval_days*(2.2 if correct else 0.35)))) if correct else 1
+        r.streak=(r.streak or 0)+1 if correct else 0
+        r.interval_days=min(60,max(1,round((r.interval_days or 1)*2.2))) if correct else 1
         r.next_review_at=now+timedelta(days=r.interval_days)
         r.last_seen_at=now
         s.commit()
