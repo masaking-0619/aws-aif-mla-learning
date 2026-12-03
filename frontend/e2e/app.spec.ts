@@ -11,7 +11,7 @@ test("seeded API, range practice and core navigation", async ({ page, request })
   expect((await glossary.json()).length).toBeGreaterThanOrEqual(115);
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "学習ダッシュボード" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ダッシュボード" })).toBeVisible();
 
   await page.getByRole("button", { name: "範囲別演習" }).click();
   await expect(page.getByText("出題分野（複数選択可）")).toBeVisible();
