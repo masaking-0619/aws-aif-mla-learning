@@ -37,7 +37,7 @@ export default function App(){
   const [history,setHistory]=useState<any[]>([]);
   const [sessions,setSessions]=useState<any[]>([]);
   const [stats,setStats]=useState<any>({questions:0,attempts:0,correct:0,accuracy:0});
-  const [legacy,setLegacy]=useState<any>({imported:false});
+  const [legacy,setLegacy]=useState<any>({imported:false}),[legacyArchive,setLegacyArchive]=useState<any>({imported:false,data:{}});
   const [loading,setLoading]=useState(true),[error,setError]=useState(""),[toast,setToast]=useState("");
   const [exam,setExam]=useState("A"),[domain,setDomain]=useState("すべて"),[search,setSearch]=useState("");
   const [count,setCount]=useState(20),[feedbackEnabled,setFeedbackEnabled]=useState(true),[sourceFilter,setSourceFilter]=useState("all");
@@ -59,9 +59,9 @@ export default function App(){
       const [q,s,d,m,g,h,se,l]=await Promise.all([
         request<Question[]>("/questions/full?limit=2000"),request<any>("/stats"),request<Question[]>("/review/queue?exam=all&limit=500"),
         request<any[]>("/mistakes"),request<any[]>("/glossary?limit=2000"),request<any[]>("/history?limit=500"),
-        request<any[]>("/sessions?limit=200"),request<any>("/legacy/status")
+        request<any[]>("/sessions?limit=200"),request<any>("/legacy/status"),request<any>("/legacy/archive")
       ]);
-      setQuestions(q);setStats(s);setDue(d);setMistakes(m);setGlossary(g);setHistory(h);setSessions(se);setLegacy(l);setLegacyStatus(l);
+      setQuestions(q);setStats(s);setDue(d);setMistakes(m);setGlossary(g);setHistory(h);setSessions(se);setLegacy(l);setLegacyStatus(l);setLegacyArchive(arguments[0] as any);
       setMemos(await request<Memo[]>("/memos?limit=1000"));setError("");
     }catch(e:any){setError("APIに接続できません。backendが起動しているか確認してください。 "+e.message)}
     finally{setLoading(false)}
