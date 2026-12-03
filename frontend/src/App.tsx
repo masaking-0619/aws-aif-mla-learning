@@ -107,7 +107,7 @@ export default function App(){
     try{
       const pool=await makePool(exam,domain);
       const eligible=pool.filter(q=>q.approved&&(mockSource==="all"||(mockSource==="terms"&&q.source==="glossary-generated")||(mockSource==="original"&&q.source!=="glossary-generated")));const selected=shuffle(eligible).slice(0,count);
-      await beginSession("mock",selected,{domain,count:count,source:sourceFilter,passLine:70},feedbackEnabled);
+      await beginSession("mock",selected,{domain,count:count,source:mockSource,passLine:70},feedbackEnabled);
     }catch(e:any){notify(e.message)}
   }
   async function startIntegrated(){
