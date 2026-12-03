@@ -274,7 +274,7 @@ def list_history(limit: int = 100):
 def full_backup():
     with Session() as s:
         questions=[pack(q) for q in s.scalars(select(Question))]
-        attempts=[{"question_id":a.question_id,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()} for a in s.scalars(select(Attempt))]
+        attempts=[{"id":a.id,"question_id":a.question_id,"user_answer":a.user_answer,"correct":a.correct,"answered_at":a.answered_at.isoformat()} for a in s.scalars(select(Attempt))]
         reviews=[{"question_id":r.question_id,"interval_days":r.interval_days,"streak":r.streak,
                   "next_review_at":r.next_review_at.isoformat() if r.next_review_at else None,
                   "last_seen_at":r.last_seen_at.isoformat() if r.last_seen_at else None} for r in s.scalars(select(Review))]
@@ -298,7 +298,7 @@ def restore_backup(payload: Dict[str, Any] = Body(...)):
         for x in payload.get("attempts",[]):
             if s.get(Question,x["question_id"]):
                 stamp=datetime.fromisoformat(x["answered_at"].replace("Z","+00:00")) if x.get("answered_at") else datetime.now(timezone.utc)
-                s.add(Attempt(question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp));counts["attempts"]+=1
+                s.add(Attempt(id=x.get("id"),question_id=x["question_id"],user_answer=x["user_answer"],correct=x["correct"],answered_at=stamp));counts["attempts"]+=1
         for x in payload.get("reviews",[]):
             if not s.get(Question,x["question_id"]): continue
             if s.get(Review,x["question_id"]): continue
