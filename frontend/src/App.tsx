@@ -56,12 +56,12 @@ export default function App(){
   async function refresh(){
     setLoading(true);
     try{
-      const [q,s,d,m,g,h,se,l]=await Promise.all([
+      const [q,s,d,m,g,h,se,l,la]=await Promise.all([
         request<Question[]>("/questions/full?limit=2000"),request<any>("/stats"),request<Question[]>("/review/queue?exam=all&limit=500"),
         request<any[]>("/mistakes"),request<any[]>("/glossary?limit=2000"),request<any[]>("/history?limit=500"),
         request<any[]>("/sessions?limit=200"),request<any>("/legacy/status"),request<any>("/legacy/archive")
       ]);
-      setQuestions(q);setStats(s);setDue(d);setMistakes(m);setGlossary(g);setHistory(h);setSessions(se);setLegacy(l);setLegacyStatus(l);setLegacyArchive(arguments[0] as any);
+      setQuestions(q);setStats(s);setDue(d);setMistakes(m);setGlossary(g);setHistory(h);setSessions(se);setLegacy(l);setLegacyStatus(l);setLegacyArchive(la);
       setMemos(await request<Memo[]>("/memos?limit=1000"));setError("");
     }catch(e:any){setError("APIに接続できません。backendが起動しているか確認してください。 "+e.message)}
     finally{setLoading(false)}
